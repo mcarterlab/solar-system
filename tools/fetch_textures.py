@@ -34,7 +34,7 @@ RELEASE_URL = ("https://github.com/mcarterlab/solar-system/releases/download/"
 SHA256 = "925895a08cf728a977cf03e418227d431a87d41ac4ad6d90c6761c4b36e6c8aa"
 # Flip to True in the same commit that publishes the release asset, so a plain
 # run does not chase a URL that is not live yet.
-PUBLISHED = False
+PUBLISHED = True
 
 MEMBERS = [
     "8k_earth_clouds.jpg", "8k_earth_daymap.jpg", "8k_earth_nightmap.jpg",
