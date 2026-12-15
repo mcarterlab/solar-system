@@ -187,10 +187,13 @@
 
   beltLoad();
 
-  /* Phones reach the belt through ONE icon in the dock — there is no G key, so
-     the brightness cycle is unreachable. The default "lighting: real" mode draws
-     a 500 m rock 1 AU away at ~0.0002 brightness, i.e. black: the icon would
-     toggle something invisible. Start phones on the last (brightest) mode so the
-     toggle does what it says; the settings modal still names the mode in use. */
-  if (window.matchMedia('(max-width:720px)').matches) setBeltMode(BELT_MODES.length - 1);
+  /* The default "lighting: real" mode draws a 500 m rock 1 AU away at ~0.0002
+     brightness, i.e. black, so the belt icon toggled something invisible: on a
+     desktop wide view the belt-on frame differed from the belt-off frame by 772
+     px, all of it the icon's own state change (measured, paused, 4.2e11 m out).
+     The brightness cycle was reachable only on G, which a phone does not have
+     and a user does not know about. Boot on the last (brightest) mode on EVERY
+     viewport so the toggle does what it says; G still cycles down to the
+     fidelity modes, and the pill names the mode in use. */
+  setBeltMode(BELT_MODES.length - 1);
 
