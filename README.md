@@ -227,8 +227,12 @@ frame is current.
     python tools/bake_weather.py 365     # resumable, ~0.35 s/request
     python tools/bake_weather.py sync    # rebuild manifest.json from disk
 
-Without it the page still runs: live weather works, time-travel shows the static
-cloud deck.
+Without either layer the page still makes itself useful: it asks NASA for the
+newest day it has a true-colour composite for, fetches that one image (about
+150 KB, CORS-open) and uses it as the cloud deck, labelled `weather LATEST ·
+<date> · NASA daily composite`. Nothing is shipped, so the demo and a fresh
+clone show real weather on the first load; time-travel still falls back to the
+static cloud texture when there is no matching frame.
 
 ## Files
 

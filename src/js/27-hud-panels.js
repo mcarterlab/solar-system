@@ -83,6 +83,9 @@
         // live.json carries the build that produced the frame: a commercial
         // build drops the EUMETSAT source, and the readout has to say so
         if (st.meta && st.meta.build === 'commercial') s += ' \u00b7 commercial build, NASA GIBS only';
+      } else if (st.state === 'EXT') {
+        s = 'weather ' + (st.today ? 'LIVE' : 'LATEST') + ' \u00b7 ' + (st.date || '?') +
+            ' \u00b7 NASA daily composite';
       } else if (st.state === 'LIVE') {
         s = 'weather LIVE \u00b7 ' + (st.date || st.newest || '?');
         if (!st.date) s += ' \u00b7 frame not archived';
@@ -289,6 +292,78 @@
     liveMeta: null,
     liveTimer: 0,
 
+    // --- current-day composite fetched by the page itself ------------------
+    // For a copy with no baked layer - the public demo, a fresh clone - the
+    // page asks NASA for the newest real true-colour composite and uses it as
+    // the cloud deck. Nothing is shipped, nothing goes stale in git, and it
+    // says which day it is showing instead of pretending to be a live feed.
+    nasa: null,
+    nasaDate: null,
+    nasaBusy: false,
+
+    fetchNasa: function (date) {
+      var self = this;
+      if (!window.fetch || this.nasaBusy) return;
+      this.nasaBusy = true;
+      var url = 'https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot'
+        + '&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&CRS=EPSG:4326'
+        + '&WIDTH=1024&HEIGHT=512&BBOX=-90,-180,90,180&FORMAT=image/jpeg&TIME='
+        + date + 'T00:00:00Z';
+      fetch(url, { mode: 'cors', cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          if (r.headers.get('Data-Present') !== 'true') throw new Error('no data for ' + date);
+          return r.blob();
+        })
+        .then(function (b) {
+          if (b.size < 40000) throw new Error('frame too small: ' + b.size + ' B');
+          return createImageBitmap(b);
+        })
+        .then(function (bmp) {
+          var cv = document.createElement('canvas');
+          cv.width = 1024; cv.height = 512;
+          var g = cv.getContext('2d');
+          g.imageSmoothingEnabled = true;
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(bmp, 0, 0, 1024, 512);
+          var tex = new THREE.CanvasTexture(cv);
+          if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = maxAniso;
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.needsUpdate = true;
+          var old = self.nasa;
+          self.nasa = tex;
+          self.nasaDate = date;
+          self.nasaBusy = false;
+          if (old) old.dispose();
+          self.apply(TIME.simMs);
+        })
+        .catch(function (e) {
+          self.nasaBusy = false;
+          self.nasaErr = String((e && e.message) || e);
+        });
+    },
+
+    /* the frame is its own alpha map, exactly like a baked true-colour frame:
+       bright pixels are cloud and ground, black is space and night side */
+    swapNasa: function (tex) {
+      var self = this, old = this.tex;
+      this.swapping = 'nasa';
+      this.shown = null;
+      cloudMat.opacity = 0;
+      setTimeout(function () {
+        cloudMat.map = tex;
+        cloudMat.alphaMap = tex;
+        cloudMat.needsUpdate = true;
+        self.tex = tex;
+        cloudMat.opacity = 0.95;
+        if (old && old !== self.staticTex && old !== self.nasa) old.dispose();
+        self.swapping = null;
+        self.apply(TIME.simMs);
+      }, 180);
+    },
+
     initLive: function () {
       var self = this;
       var tick = function () {
@@ -371,6 +446,17 @@
         if (this.tex !== this.live.t) this.swapLive(this.live.t);
         return;
       }
+      /* the composite the page fetched itself: shown while the clock is near
+         now, because it is a real frame for a real date */
+      if (this.nasa && this.nasaDate && Math.abs(simMs - Date.now()) < 43200000) {
+        this.state = 'EXT';
+        this.updateLine({
+          state: 'EXT', date: this.nasaDate,
+          today: this.nasaDate === new Date().toISOString().slice(0, 10)
+        });
+        if (this.tex !== this.nasa) this.swapNasa(this.nasa);
+        return;
+      }
       var st = this.current(simMs);
       this.state = st.state;
       this.updateLine(st);
@@ -416,18 +502,24 @@
 
     probe: function () {
       if (this.probing || !window.fetch) return;
+      /* a copy with a baked archive does not need NASA's catalogue probed */
+      if (this.dates.length) return;
       this.probing = true;
       var self = this;
       var base = 'https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot'
         + '&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&CRS=EPSG:4326'
         + '&WIDTH=256&HEIGHT=128&BBOX=-90,-180,90,180&FORMAT=image/jpeg&TIME=';
+      /* newest first, then coarser: the catalogue's newest real day is not
+         always today - it can lag by days or months behind a clock that runs
+         ahead - so step back in widening strides and take the first hit */
+      var OFFS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 14, 21, 30, 45, 60, 90, 120, 180, 240, 300, 365];
       var attempt = function (i) {
-        if (i >= 5) {
+        if (i >= OFFS.length) {
           self.probing = false;
           self.apply(TIME.simMs);
           return;
         }
-        var iso = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        var iso = new Date(Date.now() - OFFS[i] * 86400000).toISOString().slice(0, 10);
         fetch(base + iso + 'T00:00:00Z').then(function (r) {
           var pres = r.headers.get('Data-Present');
           return r.arrayBuffer().then(function (buf) {
@@ -435,6 +527,7 @@
               self.newest = iso;
               self.newestSource = 'api';
               self.probing = false;
+              self.fetchNasa(iso);
               self.apply(TIME.simMs);
             } else {
               attempt(i + 1);

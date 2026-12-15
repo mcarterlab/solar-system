@@ -48,14 +48,20 @@
     flyEnter();
   }
 
-  canvas.addEventListener('pointerdown', function (e) {
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  function onDown(e) {
+    /* pointer capture is harmless and useful for a mouse. On a touch pointer
+       Safari's capture has been known to swallow every move after the first,
+       which reads on a phone as "the page does not answer my finger" - so a
+       touch is never captured. */
+    if (e.pointerType !== 'touch') {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     pinchDist = 0;
     downPos = { x: e.clientX, y: e.clientY, t: Date.now() };
     if (flyMode && pointers.size === 1) flyStickBegin(e);
-  });
-  canvas.addEventListener('pointermove', function (e) {
+  }
+  function onMove(e) {
     var p = pointers.get(e.pointerId);
     if (!p) return;
     var dx = e.clientX - p.x, dy = e.clientY - p.y;
@@ -86,7 +92,13 @@
       }
       pinchDist = d;
     }
+  }
+  var pSeen = 0;                                   // ms of the last pointer event
+  canvas.addEventListener('pointerdown', function (e) {
+    pSeen = Date.now();
+    onDown(e);
   });
+  canvas.addEventListener('pointermove', function (e) { onMove(e); });
   var lastTap = null;
   var TAP_GAP = 400;        // ms between two taps that still count as a double
   var TAP_SLOP = 18;        // px a tap may wander and still be a tap
@@ -119,6 +131,34 @@
   canvas.addEventListener('pointerup', function (e) { release(e, true); });
   canvas.addEventListener('pointercancel', function (e) { release(e, false); });
   canvas.addEventListener('pointerleave', function (e) { release(e, false); });
+
+  /* ---- touch mirror -------------------------------------------------------
+     A phone can deliver no pointer events at all (an in-app webview) or lose
+     them after the first move (pointer capture on a touch pointer). Touch
+     events therefore drive the same three functions, and stay out of the way
+     of any gesture a pointer event has just claimed - so a browser that has
+     both paths never moves the camera twice. */
+  var TOUCH_QUIET = 400;                 // ms after a pointerdown that touch is ignored
+  function tEv(t) {
+    return { pointerId: -1 - t.identifier, clientX: t.clientX, clientY: t.clientY, pointerType: 'touch' };
+  }
+  canvas.addEventListener('touchstart', function (e) {
+    if (Date.now() - pSeen < TOUCH_QUIET) return;
+    /* a stale captured pointer id would count as a second finger: drop it */
+    pointers.forEach(function (v, k) { if (k >= 0) pointers.delete(k); });
+    for (var i = 0; i < e.changedTouches.length; i++) onDown(tEv(e.changedTouches[i]));
+  }, { passive: true });
+  canvas.addEventListener('touchmove', function (e) {
+    if (Date.now() - pSeen < TOUCH_QUIET) return;
+    e.preventDefault();                  // no page scroll, no iOS rubber band
+    for (var i = 0; i < e.changedTouches.length; i++) onMove(tEv(e.changedTouches[i]));
+  }, { passive: false });
+  function touchEnd(e, allowTap) {
+    if (Date.now() - pSeen < TOUCH_QUIET) return;
+    for (var i = 0; i < e.changedTouches.length; i++) release(tEv(e.changedTouches[i]), allowTap);
+  }
+  canvas.addEventListener('touchend', function (e) { touchEnd(e, true); }, { passive: true });
+  canvas.addEventListener('touchcancel', function (e) { touchEnd(e, false); }, { passive: true });
 
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();

@@ -6,9 +6,13 @@
 <title>Earth — 1:1, lit by the Sun</title>
 <style>
   html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;
+    overscroll-behavior:none;-webkit-user-select:none;user-select:none;
     font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
     color:#c9dcee;-webkit-text-size-adjust:100%}
-  #scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  /* the scene owns every gesture: no scroll chain, no double-tap zoom, no iOS
+     long-press callout stealing the second tap of the flight toggle */
+  #scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab;
+    -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   #scene:active{cursor:grabbing}
   .panel{position:fixed;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.9)}
   #hud{top:0;left:0;padding:14px 18px;max-width:min(94vw,400px)}
@@ -149,6 +153,7 @@
     background:rgba(2,6,11,.62);backdrop-filter:blur(2px);pointer-events:auto}
   #modal.on,#about.on,#credits.on{display:grid}
   #modal .card,#about .card,#credits .card{width:min(430px,90vw);max-height:86vh;
+    user-select:text;-webkit-user-select:text;
     display:flex;flex-direction:column;
     background:rgba(8,18,28,.97);border:1px solid #2b4a60;border-radius:8px;
     box-shadow:0 18px 50px rgba(0,0,0,.6);text-shadow:none}
@@ -3845,14 +3850,20 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
     flyEnter();
   }
 
-  canvas.addEventListener('pointerdown', function (e) {
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  function onDown(e) {
+    /* pointer capture is harmless and useful for a mouse. On a touch pointer
+       Safari's capture has been known to swallow every move after the first,
+       which reads on a phone as "the page does not answer my finger" - so a
+       touch is never captured. */
+    if (e.pointerType !== 'touch') {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     pinchDist = 0;
     downPos = { x: e.clientX, y: e.clientY, t: Date.now() };
     if (flyMode && pointers.size === 1) flyStickBegin(e);
-  });
-  canvas.addEventListener('pointermove', function (e) {
+  }
+  function onMove(e) {
     var p = pointers.get(e.pointerId);
     if (!p) return;
     var dx = e.clientX - p.x, dy = e.clientY - p.y;
@@ -3883,7 +3894,13 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
       }
       pinchDist = d;
     }
+  }
+  var pSeen = 0;                                   // ms of the last pointer event
+  canvas.addEventListener('pointerdown', function (e) {
+    pSeen = Date.now();
+    onDown(e);
   });
+  canvas.addEventListener('pointermove', function (e) { onMove(e); });
   var lastTap = null;
   var TAP_GAP = 400;        // ms between two taps that still count as a double
   var TAP_SLOP = 18;        // px a tap may wander and still be a tap
@@ -3916,6 +3933,34 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
   canvas.addEventListener('pointerup', function (e) { release(e, true); });
   canvas.addEventListener('pointercancel', function (e) { release(e, false); });
   canvas.addEventListener('pointerleave', function (e) { release(e, false); });
+
+  /* ---- touch mirror -------------------------------------------------------
+     A phone can deliver no pointer events at all (an in-app webview) or lose
+     them after the first move (pointer capture on a touch pointer). Touch
+     events therefore drive the same three functions, and stay out of the way
+     of any gesture a pointer event has just claimed - so a browser that has
+     both paths never moves the camera twice. */
+  var TOUCH_QUIET = 400;                 // ms after a pointerdown that touch is ignored
+  function tEv(t) {
+    return { pointerId: -1 - t.identifier, clientX: t.clientX, clientY: t.clientY, pointerType: 'touch' };
+  }
+  canvas.addEventListener('touchstart', function (e) {
+    if (Date.now() - pSeen < TOUCH_QUIET) return;
+    /* a stale captured pointer id would count as a second finger: drop it */
+    pointers.forEach(function (v, k) { if (k >= 0) pointers.delete(k); });
+    for (var i = 0; i < e.changedTouches.length; i++) onDown(tEv(e.changedTouches[i]));
+  }, { passive: true });
+  canvas.addEventListener('touchmove', function (e) {
+    if (Date.now() - pSeen < TOUCH_QUIET) return;
+    e.preventDefault();                  // no page scroll, no iOS rubber band
+    for (var i = 0; i < e.changedTouches.length; i++) onMove(tEv(e.changedTouches[i]));
+  }, { passive: false });
+  function touchEnd(e, allowTap) {
+    if (Date.now() - pSeen < TOUCH_QUIET) return;
+    for (var i = 0; i < e.changedTouches.length; i++) release(tEv(e.changedTouches[i]), allowTap);
+  }
+  canvas.addEventListener('touchend', function (e) { touchEnd(e, true); }, { passive: true });
+  canvas.addEventListener('touchcancel', function (e) { touchEnd(e, false); }, { passive: true });
 
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();
@@ -5765,6 +5810,9 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
         // live.json carries the build that produced the frame: a commercial
         // build drops the EUMETSAT source, and the readout has to say so
         if (st.meta && st.meta.build === 'commercial') s += ' \u00b7 commercial build, NASA GIBS only';
+      } else if (st.state === 'EXT') {
+        s = 'weather ' + (st.today ? 'LIVE' : 'LATEST') + ' \u00b7 ' + (st.date || '?') +
+            ' \u00b7 NASA daily composite';
       } else if (st.state === 'LIVE') {
         s = 'weather LIVE \u00b7 ' + (st.date || st.newest || '?');
         if (!st.date) s += ' \u00b7 frame not archived';
@@ -5971,6 +6019,78 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
     liveMeta: null,
     liveTimer: 0,
 
+    // --- current-day composite fetched by the page itself ------------------
+    // For a copy with no baked layer - the public demo, a fresh clone - the
+    // page asks NASA for the newest real true-colour composite and uses it as
+    // the cloud deck. Nothing is shipped, nothing goes stale in git, and it
+    // says which day it is showing instead of pretending to be a live feed.
+    nasa: null,
+    nasaDate: null,
+    nasaBusy: false,
+
+    fetchNasa: function (date) {
+      var self = this;
+      if (!window.fetch || this.nasaBusy) return;
+      this.nasaBusy = true;
+      var url = 'https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot'
+        + '&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&CRS=EPSG:4326'
+        + '&WIDTH=1024&HEIGHT=512&BBOX=-90,-180,90,180&FORMAT=image/jpeg&TIME='
+        + date + 'T00:00:00Z';
+      fetch(url, { mode: 'cors', cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          if (r.headers.get('Data-Present') !== 'true') throw new Error('no data for ' + date);
+          return r.blob();
+        })
+        .then(function (b) {
+          if (b.size < 40000) throw new Error('frame too small: ' + b.size + ' B');
+          return createImageBitmap(b);
+        })
+        .then(function (bmp) {
+          var cv = document.createElement('canvas');
+          cv.width = 1024; cv.height = 512;
+          var g = cv.getContext('2d');
+          g.imageSmoothingEnabled = true;
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(bmp, 0, 0, 1024, 512);
+          var tex = new THREE.CanvasTexture(cv);
+          if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = maxAniso;
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.needsUpdate = true;
+          var old = self.nasa;
+          self.nasa = tex;
+          self.nasaDate = date;
+          self.nasaBusy = false;
+          if (old) old.dispose();
+          self.apply(TIME.simMs);
+        })
+        .catch(function (e) {
+          self.nasaBusy = false;
+          self.nasaErr = String((e && e.message) || e);
+        });
+    },
+
+    /* the frame is its own alpha map, exactly like a baked true-colour frame:
+       bright pixels are cloud and ground, black is space and night side */
+    swapNasa: function (tex) {
+      var self = this, old = this.tex;
+      this.swapping = 'nasa';
+      this.shown = null;
+      cloudMat.opacity = 0;
+      setTimeout(function () {
+        cloudMat.map = tex;
+        cloudMat.alphaMap = tex;
+        cloudMat.needsUpdate = true;
+        self.tex = tex;
+        cloudMat.opacity = 0.95;
+        if (old && old !== self.staticTex && old !== self.nasa) old.dispose();
+        self.swapping = null;
+        self.apply(TIME.simMs);
+      }, 180);
+    },
+
     initLive: function () {
       var self = this;
       var tick = function () {
@@ -6053,6 +6173,17 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
         if (this.tex !== this.live.t) this.swapLive(this.live.t);
         return;
       }
+      /* the composite the page fetched itself: shown while the clock is near
+         now, because it is a real frame for a real date */
+      if (this.nasa && this.nasaDate && Math.abs(simMs - Date.now()) < 43200000) {
+        this.state = 'EXT';
+        this.updateLine({
+          state: 'EXT', date: this.nasaDate,
+          today: this.nasaDate === new Date().toISOString().slice(0, 10)
+        });
+        if (this.tex !== this.nasa) this.swapNasa(this.nasa);
+        return;
+      }
       var st = this.current(simMs);
       this.state = st.state;
       this.updateLine(st);
@@ -6098,18 +6229,24 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
 
     probe: function () {
       if (this.probing || !window.fetch) return;
+      /* a copy with a baked archive does not need NASA's catalogue probed */
+      if (this.dates.length) return;
       this.probing = true;
       var self = this;
       var base = 'https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot'
         + '&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&CRS=EPSG:4326'
         + '&WIDTH=256&HEIGHT=128&BBOX=-90,-180,90,180&FORMAT=image/jpeg&TIME=';
+      /* newest first, then coarser: the catalogue's newest real day is not
+         always today - it can lag by days or months behind a clock that runs
+         ahead - so step back in widening strides and take the first hit */
+      var OFFS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 14, 21, 30, 45, 60, 90, 120, 180, 240, 300, 365];
       var attempt = function (i) {
-        if (i >= 5) {
+        if (i >= OFFS.length) {
           self.probing = false;
           self.apply(TIME.simMs);
           return;
         }
-        var iso = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        var iso = new Date(Date.now() - OFFS[i] * 86400000).toISOString().slice(0, 10);
         fetch(base + iso + 'T00:00:00Z').then(function (r) {
           var pres = r.headers.get('Data-Present');
           return r.arrayBuffer().then(function (buf) {
@@ -6117,6 +6254,7 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
               self.newest = iso;
               self.newestSource = 'api';
               self.probing = false;
+              self.fetchNasa(iso);
               self.apply(TIME.simMs);
             } else {
               attempt(i + 1);
