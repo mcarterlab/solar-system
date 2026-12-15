@@ -300,8 +300,10 @@ The code is licensed under the **GNU Affero General Public License v3.0 or later
 as a network service, you must offer that version's source to the people using it.
 
 If you need terms the AGPL does not give you — a closed-source product, or a hosted
-service whose changes you would rather not publish — a commercial licence is available
-from the author.
+service whose changes you would rather not publish — a commercial licence is available.
+See `LICENSE-COMMERCIAL.md` for the terms and price tiers; for a quote (closed-source
+product, hosted service, museum/education/kiosk deployment) contact
+**mcarterlab@gmail.com**.
 
 Third-party assets are not covered by that licence; they keep their own terms, listed in
 full in `assets/textures/CREDITS.md`:

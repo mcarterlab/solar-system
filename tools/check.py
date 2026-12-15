@@ -64,7 +64,9 @@ def main():
     markers = page.count(b"{{#")
     # Attribution links are the one place an absolute URL may live: an <a href>
     # is inert - it fetches nothing - so the page still renders with no network.
-    # Every src, and every URL in markup or CSS, stays relative.
+    # A mailto: is the same kind of inert link and is allowed there for the one
+    # contact address. Every src, and every other URL in markup or CSS, stays
+    # relative.
     i_cred = shell.find(b'<div id="credits"')
     i_cred_end = shell.find(b'<div id="err"', i_cred)
     has_cred = i_cred >= 0 and i_cred_end > i_cred
@@ -73,7 +75,8 @@ def main():
     urls = len(re.findall(rb"(?:https?:)?//[a-z0-9.-]+\.[a-z]{2,}", rest))
     cred_links = re.findall(rb'href="([^"]+)"', credits)
     cred_srcs = re.findall(rb'src="([^"]+)"', credits)
-    bad_links = [l for l in cred_links if not l.startswith(b"https://")]
+    bad_links = [l for l in cred_links
+                 if not (l.startswith(b"https://") or l.startswith(b"mailto:"))]
     fonts = shell.count(b"@font-face") + shell.count(b"fonts.googleapis")
     gate("shell", markers == 0 and urls == 0 and fonts == 0 and not cred_srcs and not bad_links,
          "markers %d, absolute urls outside credits %d, webfonts %d, %d credits links %s"
