@@ -6,4 +6,4 @@
   td.n{text-align:right;padding-left:14px;color:#e9f3ff;font-variant-numeric:tabular-nums}
   .sec{margin:10px 0 3px;font-size:9.5px;letter-spacing:.15em;color:#6f9dc4;text-transform:uppercase}
   .dim{color:#7d93a8}
-  #ruler{display:flex;align-items:center;gap:12px}
+  #ruler{display:flex;align-items:center;gap:6px;width:100%;justify-content:space-between}

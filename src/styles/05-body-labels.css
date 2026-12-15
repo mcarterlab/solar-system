@@ -1,8 +1,7 @@
-  /* hide everything except the hide button itself */
+  /* hide everything except the hide button itself: the dock row keeps one icon */
   body.ui-hidden #hud, body.ui-hidden #rightcol, body.ui-hidden #clock,
   body.ui-hidden #labels, body.ui-hidden #topbar, body.ui-hidden #credits,
-  body.ui-hidden #gearBtn, body.ui-hidden #clockIconBtn,
-  body.ui-hidden #beltIconBtn{display:none!important}
+  body.ui-hidden #dockmain #ruler button:not(#hideUiBtn){display:none!important}
   #hint{right:18px;bottom:18px;font-size:10.5px;color:#5f7488;text-align:right;line-height:1.6}
   #moonBtn,#beltBtn{pointer-events:auto;background:rgba(30,60,90,.55);
     border:1px solid #2b4a60;color:#cfe3f4;font-size:10.5px;letter-spacing:.04em;

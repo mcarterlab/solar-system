@@ -1,9 +1,17 @@
   /* the two scroll columns live in one wrapper so mobile can set them side by side */
   #lists{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:10px}
-  #bodies .hd{font-size:9.5px;letter-spacing:.15em;color:#6f9dc4;text-transform:uppercase;
-    margin-bottom:5px;text-shadow:0 1px 4px #000}
+  /* the column heading rides the top of its own scroller: sticky, so BODIES and
+     BELT · LARGEST stay put while the rows run underneath. It is a rounded chip
+     with the label centred in it, inset from the scrollbar, on an opaque
+     backdrop so rows pass cleanly beneath. */
+  #bodies .hd,#beltlist .hd{position:sticky;top:0;z-index:2;
+    display:flex;align-items:center;justify-content:flex-end;
+    min-height:26px;box-sizing:border-box;margin:0;padding:0 7px;
+    font-size:9.5px;letter-spacing:.15em;color:#6f9dc4;text-transform:uppercase;
+    line-height:1;text-shadow:0 1px 4px #000;
+    border:1px solid rgba(60,95,125,.22);border-radius:5px;
+    background:rgba(4,11,18,.97);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 5px 10px -8px rgba(0,0,0,.9)}
   #beltlist{flex:1 1 50%;min-height:0;overflow-y:auto;text-align:right;scrollbar-width:thin;
-    scrollbar-color:rgba(120,176,224,.35) transparent;padding-top:2px}
-  #beltlist .hd{font-size:9.5px;letter-spacing:.15em;color:#6f9dc4;text-transform:uppercase;
-    margin-bottom:5px;text-shadow:0 1px 4px #000}
+    scrollbar-color:rgba(120,176,224,.35) transparent}
 

@@ -6,11 +6,54 @@
   var pinchDist = 0;
   var downPos = null;
 
+  /* ---- touch free flight -------------------------------------------------
+     A double tap on the scene toggles free flight; while flying, a finger drag
+     becomes a virtual stick (screen direction -> thrust direction), and two
+     fingers keep the pinch zoom while their shared centroid steers the orbit.
+     Picking a body leaves flight, exactly as the keyboard does. */
+  var FLY_DEAD = 14;        // px of drag before a direction engages
+  var FLY_BOOST_PX = 220;   // drag past this and the x10 boost engages
+  var flyStick = { id: -1, x: 0, y: 0 };
+  var flyReturnTo = 'earth';
+
+  function flyKeysClear() {
+    flyKeys.w = flyKeys.a = flyKeys.s = flyKeys.d = 0;
+    flyKeys.r = flyKeys.f = 0;
+    flyKeys.boost = 0;
+  }
+  function flyStickBegin(e) {
+    flyStick.id = e.pointerId;
+    flyStick.x = e.clientX; flyStick.y = e.clientY;
+    flyKeysClear();
+  }
+  function flyStickMove(e) {
+    var dx = e.clientX - flyStick.x, dy = e.clientY - flyStick.y;
+    flyKeys.d = dx > FLY_DEAD ? 1 : 0;
+    flyKeys.a = dx < -FLY_DEAD ? 1 : 0;
+    flyKeys.w = dy < -FLY_DEAD ? 1 : 0;      // drag up = forward
+    flyKeys.s = dy > FLY_DEAD ? 1 : 0;
+    flyKeys.boost = (Math.abs(dx) > FLY_BOOST_PX || Math.abs(dy) > FLY_BOOST_PX) ? 1 : 0;
+  }
+  function flyStickEnd() {
+    flyStick.id = -1;
+    flyKeysClear();
+  }
+  function flyToggleTouch() {
+    if (flyMode) {
+      flyStickEnd();
+      if (typeof setFocus === 'function' && BODY_REG[flyReturnTo]) setFocus(flyReturnTo);
+      return;
+    }
+    if (focusName && focusName !== 'free' && BODY_REG[focusName]) flyReturnTo = focusName;
+    flyEnter();
+  }
+
   canvas.addEventListener('pointerdown', function (e) {
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     pinchDist = 0;
     downPos = { x: e.clientX, y: e.clientY, t: Date.now() };
+    if (flyMode && pointers.size === 1) flyStickBegin(e);
   });
   canvas.addEventListener('pointermove', function (e) {
     var p = pointers.get(e.pointerId);
@@ -19,6 +62,10 @@
     p.x = e.clientX; p.y = e.clientY;
 
     if (pointers.size === 1) {
+      if (flyMode) {
+        if (e.pointerId === flyStick.id) flyStickMove(e);
+        return;
+      }
       // drag sets the orbit target; smoothView() eases the camera onto it each frame
       view.azT -= dx * 0.006;
       view.elT = clamp(view.elT + dy * 0.006, -1.53, 1.53);
@@ -31,16 +78,47 @@
         if (lock) lock.d1 = clamp(lock.d1 * mul, MIN_DIST, MAX_DIST);
         else view.distT = clamp(view.distT * mul, MIN_DIST, MAX_DIST);
       }
+      /* two fingers still steer while flying: their centroid turns the view, so
+         the stick hand is free for thrust */
+      if (flyMode) {
+        view.azT -= dx * 0.003;
+        view.elT = clamp(view.elT + dy * 0.003, -1.53, 1.53);
+      }
       pinchDist = d;
     }
   });
-  function release(e) {
+  var lastTap = null;
+  var TAP_GAP = 400;        // ms between two taps that still count as a double
+  var TAP_SLOP = 18;        // px a tap may wander and still be a tap
+  var TAP_HOLD = 320;       // ms a tap may last
+  var TAP_NEAR = 44;        // px between the two taps
+  function release(e, allowTap) {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinchDist = 0;
+    if (e.pointerId === flyStick.id) flyStickEnd();
+    /* pointerup is the end of a gesture and may be a tap; pointercancel and
+       pointerleave also fire around a touch and must not rewrite the tap state,
+       otherwise the second tap of a double never sees the first one */
+    if (!allowTap) return;
+    if (!downPos || pointers.size > 0) { lastTap = null; return; }
+    var moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+    var held = Date.now() - downPos.t;
+    if (moved > TAP_SLOP || held > TAP_HOLD) { lastTap = null; return; }
+    var now = Date.now();
+    if (lastTap && now - lastTap.t < TAP_GAP &&
+        Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < TAP_NEAR) {
+      lastTap = null;
+      /* this release belongs to the double tap, not to a body pick: clearing
+         downPos makes the picking handler in 19-lockon treat it as consumed */
+      downPos = null;
+      flyToggleTouch();
+    } else {
+      lastTap = { x: e.clientX, y: e.clientY, t: now };
+    }
   }
-  canvas.addEventListener('pointerup', release);
-  canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('pointerleave', release);
+  canvas.addEventListener('pointerup', function (e) { release(e, true); });
+  canvas.addEventListener('pointercancel', function (e) { release(e, false); });
+  canvas.addEventListener('pointerleave', function (e) { release(e, false); });
 
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();

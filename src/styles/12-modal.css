@@ -1,27 +1,44 @@
-  /* --- options / legend modal --- */
-  #modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;
+  /* --- options / credits / legend / about: one shared card shell --- */
+  #modal,#about,#credits{position:fixed;inset:0;display:none;place-items:center;z-index:60;
     background:rgba(2,6,11,.62);backdrop-filter:blur(2px);pointer-events:auto}
-  #modal.on{display:grid}
-  #modal .card{width:min(430px,90vw);max-height:86vh;display:flex;flex-direction:column;
+  #modal.on,#about.on,#credits.on{display:grid}
+  #modal .card,#about .card,#credits .card{width:min(430px,90vw);max-height:86vh;
+    display:flex;flex-direction:column;
     background:rgba(8,18,28,.97);border:1px solid #2b4a60;border-radius:8px;
     box-shadow:0 18px 50px rgba(0,0,0,.6);text-shadow:none}
-  #modal .mh{display:flex;align-items:center;justify-content:space-between;
+  #modal .mh,#about .mh,#credits .mh{display:flex;align-items:center;justify-content:space-between;
     padding:10px 12px 8px;border-bottom:1px solid rgba(60,95,125,.35)}
-  #modal .mh span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8fb8d8}
-  #modal .mh button{background:none;border:0;color:#8fa9c0;font-size:18px;line-height:1;
-    cursor:pointer;padding:0 2px}
-  #modal .mh button:hover{color:#eaf4ff}
+  #modal .mh span,#about .mh span,#credits .mh span{font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:#8fb8d8}
+  #modal .mh button,#about .mh button,#credits .mh button{background:none;border:0;color:#8fa9c0;
+    font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+  #modal .mh button:hover,#about .mh button:hover,#credits .mh button:hover{color:#eaf4ff}
   #modal .tabs{display:flex;gap:2px;padding:8px 12px 0}
   #modal .tab{flex:1;background:none;border:0;border-bottom:1px solid transparent;
     color:#7d93a8;font:inherit;font-size:10.5px;letter-spacing:.08em;padding:5px 0 6px;
     cursor:pointer;text-transform:uppercase}
   #modal .tab.on{color:#eaf4ff;border-bottom-color:#7fc4ff}
-  #modal .pane{display:none;padding:12px}
-  #modal .pane.on{display:block}
-  #modal .legend{font-size:11px;line-height:1.85;color:#a9c2d8}
-  #modal .legend b{color:#eaf4ff;font-weight:600;display:inline-block;min-width:86px}
-  #modal .legend .grp{margin-top:10px;font-size:9px;letter-spacing:.15em;color:#6f9dc4;
-    text-transform:uppercase}
+  #modal .pane,#about .pane,#credits .pane{display:none;padding:12px;overflow-y:auto;min-height:0}
+  #modal .pane.on,#about .pane.on,#credits .pane.on{display:block}
+  #about .lead{margin:0 0 10px;font-size:11.5px;line-height:1.6;color:#cfe3f5}
+  #credits .cred p{margin:0 0 9px;font-size:11px;line-height:1.7;color:#a9c2d8}
+  #credits .cred p:last-child{margin:0}
+  #credits .cred b{color:#eaf4ff;font-weight:600}
+  #modal .legend,#about .legend{font-size:11px;line-height:1.85;color:#a9c2d8}
+  /* one line per entry with the name in a fixed left column, so a description
+     never butts against the name and any wrap stays in its own column */
+  #modal .legend > div:not(.grp),#about .legend > div:not(.grp){display:flex;gap:10px;
+    align-items:baseline}
+  #modal .legend b,#about .legend b{color:#eaf4ff;font-weight:600;flex:0 0 104px}
+  #modal .legend .grp,#about .legend .grp{margin-top:10px;font-size:9px;letter-spacing:.15em;
+    color:#6f9dc4;text-transform:uppercase}
+  #about .legend .grp:first-child{margin-top:0}
+  /* the legend speaks the language of the device reading it */
+  #modal .legend > div.touch{display:none}
+  @media (max-width:760px),(pointer:coarse){
+    #modal .legend > div.desk{display:none}
+    #modal .legend > div.touch{display:flex}
+  }
   #modal select{width:100%;margin-top:8px;background:rgba(20,40,60,.62);border:1px solid #2b4a66;
     color:#bcd6ee;font:inherit;font-size:11px;padding:5px 6px;border-radius:4px}
   #moonBtn,#beltBtn,#expBtn{pointer-events:auto;background:rgba(30,60,90,.55);

@@ -15,7 +15,10 @@
                       which is what the eye does when it dark-adapts. */
   var EXPOSURE_MODE = { COMP: 0, TRUE: 1, EYE: 2 };
   var EXPOSURE_NAMES = ['compensated', 'true light level', 'eye adaptation'];
-  var exposureMode = 0;
+  /* default is eye adaptation: the honest light level, kept on screen by a
+     gamma response instead of rounding the outer planets to black. The settings
+     button cycles from here. */
+  var exposureMode = EXPOSURE_MODE.EYE;
   function exposureComp() { return exposureMode === 0; }
 
   function sunDistanceFrom(p) { return p.distanceTo(sunWorld); }

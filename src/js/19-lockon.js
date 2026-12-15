@@ -409,6 +409,10 @@
   }
   canvas.addEventListener('pointerup', function (e) {
     if (!downPos) return;
+    /* in free flight the scene is a control surface, not a picker: the tap that
+       ends the drag would otherwise grab a body and drop the flight. Bodies are
+       still picked from the list, the labels and the belt rows. */
+    if (flyMode) { downPos = null; return; }
     var moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
     var held = Date.now() - downPos.t;
     downPos = null;

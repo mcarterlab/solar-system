@@ -136,4 +136,80 @@
     });
   })();
 
+  /* The clock tile is a fixed column: the weather and belt readouts show one
+     short state chip each, and the full sentences they already write sit behind
+     the detail toggle. The chips are derived from those same lines through a
+     MutationObserver, so each readout keeps exactly one source of truth and the
+     long text never widens the tile. */
+  (function bindClockDetail() {
+    var clock = document.getElementById('clock');
+    var toggle = document.getElementById('clock-detail-toggle');
+    var wxLine = document.getElementById('wxline');
+    var beltLine = document.getElementById('beltline');
+    var beltWarn = document.getElementById('beltwarn');
+    var wxChip = document.getElementById('wxstate');
+    var beltChip = document.getElementById('beltstate');
+    if (!clock || !toggle || !wxChip || !beltChip) return;
+
+    function wxShort(s) {
+      var m = /^weather\s+(\S+)/.exec(s);
+      if (!m) return 'wx \u2013';
+      var out = 'wx ' + m[1];
+      var d = /\d{4}-(\d{2}-\d{2})/.exec(s);
+      if (d) out += ' ' + d[1];
+      else {
+        var t = /(\d{2}:\d{2})\s+UTC/.exec(s);
+        if (t) out += ' ' + t[1];
+      }
+      if (s.indexOf('clouds held') >= 0) out += ' \u00b7 held';
+      return out;
+    }
+
+    function beltShort(s) {
+      var warn = !!(beltWarn && beltWarn.textContent.trim());
+      var out;
+      if (/on JPL Horizons elements/.test(s)) {
+        var t = /\(([^)]*)\)/.exec(s);
+        out = 'belt Horizons' + (t ? ' ' + t[1] : '');
+      } else if (/two-body/.test(s)) {
+        out = 'belt two-body';
+      } else if (!s) {
+        return 'belt \u2013';
+      } else {
+        out = s.replace(/^belt:\s*/, 'belt ');
+      }
+      if (warn) out += ' \u00b7 off-track';
+      return out;
+    }
+
+    function sync() {
+      var wxText = wxLine ? wxLine.textContent.trim() : '';
+      var beltText = beltLine ? beltLine.textContent.trim() : '';
+      var warnText = beltWarn ? beltWarn.textContent.trim() : '';
+      wxChip.textContent = wxShort(wxText);
+      wxChip.parentNode.title = wxText;
+      beltChip.textContent = beltShort(beltText);
+      beltChip.classList.toggle('warn', !!warnText);
+      beltChip.parentNode.title = warnText ? beltText + ' \u00b7 ' + warnText : beltText;
+    }
+
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(sync);
+      [wxLine, beltLine, beltWarn].forEach(function (el) {
+        if (el) mo.observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    }
+
+    function setOpen(on) {
+      clock.classList.toggle('open', on);
+      toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+      toggle.setAttribute('aria-label', (on ? 'Hide' : 'Show') + ' weather and belt detail');
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(!clock.classList.contains('open'));
+    });
+    setOpen(false);
+    sync();
+  })();
+
 

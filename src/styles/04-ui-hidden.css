@@ -1,25 +1,2 @@
-  /* --- credits (CC BY 4.0 needs attribution a visitor can see) ---
-     text only - no font, image or link anywhere in the block - so showing it
-     costs the page no request. Bottom-centre is the one strip clear of the
-     left dock and the right column. Dismissible; the © chip it leaves behind
-     brings it back, so a dismissed notice is still reachable. */
-  #credits{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;
-    width:min(520px,calc(100vw - 420px));min-width:230px;pointer-events:auto;z-index:5;
-    font-size:10px;line-height:1.5;color:#9fbad2;text-shadow:0 1px 4px rgba(0,0,0,.9)}
-  #credits .cbody{position:relative;padding:8px 28px 8px 11px;
-    background:rgba(8,18,28,.8);border:1px solid rgba(95,155,205,.32);border-radius:5px;
-    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-  #credits p{margin:0 0 3px}
-  #credits p:last-child{margin:0}
-  #credits b{color:#cfe3f5;font-weight:600}
-  #credits .cx{position:absolute;top:2px;right:2px;width:22px;height:22px;padding:0;
-    display:grid;place-items:center;font:inherit;font-size:14px;line-height:1;
-    background:none;border:0;border-radius:3px;color:#8fb0c9;cursor:pointer}
-  #credits .cx:hover{background:rgba(40,70,100,.6);color:#fff}
-  #credits .chip{display:none;pointer-events:auto;font:inherit;font-size:10px;
-    padding:3px 8px;border-radius:4px;cursor:pointer;
-    background:rgba(8,18,28,.8);border:1px solid rgba(95,155,205,.32);color:#9fc3e2}
-  #credits .chip:hover{background:rgba(28,58,86,.9);color:#eaf4ff;border-color:#3f6d94}
-  body.credits-off #credits .cbody{display:none}
-  body.credits-off #credits{width:auto;min-width:0;left:50%}
-  body.credits-off #credits .chip{display:inline-block}
+  /* credits and about share the card shell in 12-modal.css; nothing local here */
+

@@ -1,16 +1,24 @@
-  /* bottom-left dock: the two icons above, the clock below */
+  /* bottom-left dock: the icon row above, the clock below */
   #dock{position:fixed;left:18px;bottom:18px;display:flex;flex-direction:column;
     align-items:flex-start;gap:9px;pointer-events:none;z-index:4}
+  /* #dockmain is the invisible column the tile and its icon row share. Its width
+     is the clock's, and the row fills it with space-between, so the first and
+     last icons sit flush with the clock's two sides and the gaps come out equal.
+     The tile rides on top; the icons sit under it. */
+  #dockmain{display:flex;flex-direction:column;align-items:flex-start;gap:9px;
+    pointer-events:none}
+  #dockmain #clock{order:1}
+  #dockmain #ruler{order:2}
   #dock #ruler,#dock #clock{position:static;left:auto;bottom:auto}
   .rline{display:block}
   #bar{height:9px;border-left:1px solid #8fc2ea;border-right:1px solid #8fc2ea;border-bottom:1px solid #8fb8d8;width:150px}
   #rlabel{margin-top:4px;font-size:11px;color:#a8c8e2}
-  #gearBtn,#hideUiBtn,#clockIconBtn,#beltIconBtn{pointer-events:auto;flex:none;width:28px;height:28px;
+  #gearBtn,#hideUiBtn,#clockIconBtn,#beltIconBtn,#creditsBtn,#aboutBtn,#dataIconBtn,#sheetIconBtn{pointer-events:auto;flex:none;width:28px;height:28px;
     display:grid;place-items:center;
     background:rgba(12,26,40,.72);border:1px solid #2b4a60;border-radius:5px;color:#9fc3e2;
     cursor:pointer;padding:0}
-  #gearBtn:hover,#hideUiBtn:hover,#clockIconBtn:hover,#beltIconBtn:hover{background:rgba(28,58,86,.9);color:#eaf4ff;border-color:#3f6d94}
-  #gearBtn svg,#hideUiBtn svg,#clockIconBtn svg,#beltIconBtn svg{width:15px;height:15px;display:block}
-  #clockIconBtn.on{color:#dcecff;border-color:#4f7fa8;background:rgba(28,58,86,.9)}
+  #gearBtn:hover,#hideUiBtn:hover,#clockIconBtn:hover,#beltIconBtn:hover,#creditsBtn:hover,#aboutBtn:hover,#dataIconBtn:hover,#sheetIconBtn:hover{background:rgba(28,58,86,.9);color:#eaf4ff;border-color:#3f6d94}
+  #gearBtn svg,#hideUiBtn svg,#clockIconBtn svg,#beltIconBtn svg,#creditsBtn svg,#aboutBtn svg,#dataIconBtn svg,#sheetIconBtn svg{width:15px;height:15px;display:block}
+  #clockIconBtn.on,#creditsBtn.on,#aboutBtn.on{color:#dcecff;border-color:#4f7fa8;background:rgba(28,58,86,.9)}
   #beltIconBtn.on{color:#ffc98a;border-color:#6d5330;background:rgba(92,62,30,.5)}
   #beltIconBtn.on:hover{background:rgba(122,82,40,.72)}

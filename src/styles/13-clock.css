@@ -1,15 +1,32 @@
   /* --- clock / time control --- */
-  #clock{left:18px;bottom:58px;pointer-events:auto;min-width:196px;
+  /* A fixed footprint: the tile is one 196px column and never widens with its
+     readouts. Weather and belt detail live behind the details toggle; collapsed
+     they are single-line chips that ellipsis rather than reflow. */
+  #clock{left:18px;bottom:58px;pointer-events:auto;width:196px;max-width:196px;
+    box-sizing:border-box;flex:0 0 auto;
     background:rgba(6,16,26,.55);border:1px solid rgba(70,110,145,.35);
     border-radius:5px;padding:8px 11px 9px}
+  #clock .chead{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
   #clock .kicker{font-size:9px;letter-spacing:.18em;color:#6f9dc4;text-transform:uppercase}
   #clock-time{margin:1px 0 1px;font-size:13px;color:#eaf4ff;font-variant-numeric:tabular-nums;
     letter-spacing:.02em}
-  #clock-rate{font-size:10.5px;color:#8fb8d8;margin-bottom:6px}
-  #clock .tbtns{display:flex;gap:4px}
+  #clock-rate{font-size:10.5px;color:#8fb8d8;margin-bottom:4px}
+  #clock .crow{margin-top:3px;font-size:9px;letter-spacing:.04em;color:#5f7488;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #wxstate{color:#7fc4ff}
+  #beltstate{color:#8fb8d8}
+  #beltstate.warn{color:#ffb454}
+  #clock .tbtns{display:flex;gap:4px;margin-top:6px}
   #clock button{flex:1;background:rgba(20,40,60,.62);border:1px solid #2b4a66;
     color:#bcd6ee;font:inherit;font-size:10.5px;padding:3px 0;border-radius:3px;cursor:pointer}
   #clock button:hover{background:rgba(30,60,90,.85)}
-  #clock .twindow{margin-top:5px;font-size:9px;color:#5f7488;letter-spacing:.04em}
+  /* the details toggle is an icon, not a tile-filling button */
+  #clock .chead button{flex:0 0 auto;background:none;border:0;padding:0 1px;line-height:1;
+    font-size:12px;color:#5f8098;cursor:pointer;border-radius:3px}
+  #clock .chead button:hover,#clock.open .chead button{background:none;color:#bcd6ee}
+  #clock .chead button:hover .car,#clock.open .chead button .car{color:#bcd6ee}
+  #clock-detail{display:none}
+  #clock.open #clock-detail{display:block}
+  #clock .twindow{margin-top:4px;font-size:9px;line-height:1.45;color:#5f7488;letter-spacing:.04em}
   #clock .twindow.warn{color:#ffb454}
   #wxline{color:#7fc4ff}

@@ -8,7 +8,7 @@
 {{#STYLES}}
 </style>
 </head>
-<body>
+<body class="hud-fig-off hud-live-off">
 <canvas id="scene"></canvas>
 
 <div id="boot"><div class="wrap">
@@ -25,8 +25,9 @@
     </svg>
   </button>
   <div class="kicker">True scale &middot; Sun-lit</div>
-  <h1 id="title">Earth, 1:1</h1>
-  <div class="unit">1 engine unit = 1 metre. The Sun is the only light source.</div>
+  <button class="hudline" id="figBtn" title="Show / hide body figures" aria-label="Body figures" aria-expanded="false">
+    <span id="title" class="htitle">Earth, 1:1</span><span class="car"></span>
+  </button>
 
   <div class="bodyinfo" data-body="sun">
     <div class="sec">Sun — NASA</div>
@@ -136,7 +137,10 @@
     </table>
   </div>
 
-  <div class="sec">Live</div>
+  <button class="secbtn" id="liveBtn" aria-expanded="false">
+    <span class="sec">Live</span><span class="car"></span>
+  </button>
+  <div id="livebody">
   <table>
     <tr><td class="dim" id="lv-dist-k">camera &rarr; Earth centre</td><td class="n" id="lv-dist">&ndash;</td></tr>
     <tr><td class="dim" id="lv-alt-l">altitude above surface</td><td class="n" id="lv-alt">&ndash;</td></tr>
@@ -147,8 +151,9 @@
     <tr><td class="dim">camera &rarr; Sun</td><td class="n" id="lv-sun">&ndash;</td></tr>
     <tr><td class="dim">solar irradiance here</td><td class="n" id="lv-irr">&ndash;</td></tr>
     <tr><td class="dim">Sun apparent size</td><td class="n" id="lv-sang">&ndash;</td></tr>
-    <tr><td class="dim">exposure (compensated)</td><td class="n" id="lv-exp">&ndash;</td></tr>
+    <tr><td class="dim">exposure</td><td class="n" id="lv-exp">&ndash;</td></tr>
   </table>
+  </div>
 </div>
 
 <div id="topbar">
@@ -159,6 +164,7 @@
 </div>
 
 <div id="dock">
+  <div id="dockmain">
   <div id="ruler" class="panel">
     <button id="hideUiBtn" title="Hide interface" aria-pressed="false" aria-label="Hide interface">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -166,10 +172,15 @@
         <circle cx="12" cy="12" r="3.1"></circle>
       </svg>
     </button>
-    <button id="gearBtn" title="Options and legend" aria-label="Options and legend">
+    <button id="dataIconBtn" title="Data readout" aria-label="Toggle data readout" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 6.5h16M4 12h16M4 17.5h10"></path>
+      </svg>
+    </button>
+    <button id="sheetIconBtn" title="Bodies and belt" aria-label="Toggle bodies and belt list" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3.2"></circle>
-        <path d="M19.2 12a7.2 7.2 0 0 0-.1-1.2l1.7-1.3-1.7-3-2 .8a7.3 7.3 0 0 0-2-1.2L14.8 4h-3.4l-.3 2.1a7.3 7.3 0 0 0-2 1.2l-2-.8-1.7 3 1.7 1.3a7.2 7.2 0 0 0 0 2.4l-1.7 1.3 1.7 3 2-.8a7.3 7.3 0 0 0 2 1.2l.3 2.1h3.4l.3-2.1a7.3 7.3 0 0 0 2-1.2l2 .8 1.7-3-1.7-1.3c.06-.4.1-.8.1-1.2z"></path>
+        <path d="M6 14.4l6-6 6 6"></path>
+        <path d="M5 19.6h14"></path>
       </svg>
     </button>
     <button id="clockIconBtn" title="Clock" aria-label="Toggle clock" aria-pressed="false">
@@ -187,22 +198,49 @@
         <circle cx="12" cy="12" r="1"></circle>
       </svg>
     </button>
+    <button id="gearBtn" title="Options and legend" aria-label="Options and legend">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"></circle>
+        <path d="M19.2 12a7.2 7.2 0 0 0-.1-1.2l1.7-1.3-1.7-3-2 .8a7.3 7.3 0 0 0-2-1.2L14.8 4h-3.4l-.3 2.1a7.3 7.3 0 0 0-2 1.2l-2-.8-1.7 3 1.7 1.3a7.2 7.2 0 0 0 0 2.4l-1.7 1.3 1.7 3 2-.8a7.3 7.3 0 0 0 2 1.2l.3 2.1h3.4l.3-2.1a7.3 7.3 0 0 0 2-1.2l2 .8 1.7-3-1.7-1.3c.06-.4.1-.8.1-1.2z"></path>
+      </svg>
+    </button>
+    <button id="creditsBtn" title="Image credits" aria-label="Image credits" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="8.6"></circle>
+        <path d="M15.2 9.3a4.1 4.1 0 1 0 0 5.4"></path>
+      </svg>
+    </button>
+    <button id="aboutBtn" title="About" aria-label="About this page" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="8.6"></circle>
+        <path d="M12 10.6v6"></path>
+        <circle cx="12" cy="7.7" r="0.9" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </button>
   </div>
 
 <div id="clock" class="panel">
-  <div class="kicker">Clock &middot; UTC</div>
+  <div class="chead">
+    <div class="kicker">Clock &middot; UTC</div>
+    <button id="clock-detail-toggle" title="Data" aria-label="Toggle detail" aria-expanded="false"><span class="car"></span></button>
+  </div>
   <div id="clock-time">&ndash;</div>
   <div id="clock-rate">1&times; &middot; running</div>
-  <div class="twindow" id="wxline">weather: &ndash;</div>
-  <div class="twindow" id="beltline">belt: &ndash;</div>
-  <div class="twindow" id="beltwarn"></div>
+  <div class="crow"><span id="wxstate">wx &ndash;</span></div>
+  <div class="crow"><span id="beltstate">belt &ndash;</span></div>
   <div class="tbtns">
     <button id="clock-slow" title="slower">&#8722;</button>
     <button id="clock-pause" title="pause / resume">Pause</button>
     <button id="clock-fast" title="faster">+</button>
     <button id="clock-now" title="now">Now</button>
   </div>
-  <div class="twindow">ephemeris window 1800&ndash;2200</div>
+  <div id="clock-detail">
+    <div class="twindow" id="wxline">weather: &ndash;</div>
+    <div class="twindow" id="beltline">belt: &ndash;</div>
+    <div class="twindow" id="beltwarn"></div>
+    <div class="twindow">ephemeris window 1800&ndash;2200</div>
+  </div>
+</div>
 </div>
 </div>
 <div id="labels">
@@ -264,45 +302,83 @@
         <option value="4k">textures: 4K</option>
         <option value="8k">textures: 8K</option>
       </select>
-      <button id="expBtn" title="compensated = keeps the exposure you would use at 1 AU; true = one fixed exposure everywhere">
-        <span>Exposure</span><span class="v">compensated</span>
+      <button id="expBtn" title="eye adaptation = the true light level on a dark-adapted curve; compensated = keeps the exposure you would use at 1 AU; true = one fixed exposure everywhere">
+        <span>Exposure</span><span class="v">eye adaptation</span>
       </button>
     </div>
     <div class="pane" data-pane="legend">
+    <div class="legend">
+      <div class="grp">Camera</div>
+      <div class="desk"><b>drag</b>orbit around the focus</div>
+      <div class="touch"><b>one finger</b>orbit around the focus</div>
+      <div class="desk"><b>wheel</b>zoom</div>
+      <div class="touch"><b>pinch</b>zoom</div>
+      <div class="desk"><b>click a body</b>centre on it</div>
+      <div class="touch"><b>tap a body</b>centre on it</div>
+      <div class="touch"><b>double tap</b>free flight &mdash; drag to thrust</div>
+      <div class="touch"><b>two fingers</b>zoom and steer while flying</div>
+      <div><b>Orbit / Look at</b>two independent camera targets</div>
+      <div class="grp desk">Flight</div>
+      <div class="desk"><b>W A S D</b>fly &nbsp;<span class="dim">(shift = &times;10)</span></div>
+      <div class="desk"><b>R / F</b>up / down</div>
+      <div class="grp">Layers</div>
+      <div class="desk"><b>B</b>belt on / off</div>
+      <div class="desk"><b>G</b>dust brightness</div>
+      <div class="desk"><b>M</b>moons on / off</div>
+      <div class="touch"><b>belt icon</b>belt on / off</div>
+      <div class="touch"><b>clock icon</b>clock, speed and Now</div>
+      <div class="touch"><b>&copy; / &#9432;</b>credits and about</div>
+      <div class="touch"><b>eye icon</b>hide the interface</div>
+      <div class="touch"><b>chevron icon</b>raise the Bodies · Belt sheet</div>
+      <div class="grp">Time</div>
+      <div class="desk"><b>space</b>pause / resume</div>
+      <div class="desk"><b>N</b>jump to now</div>
+      <div class="desk"><b>+ / &minus;</b>speed</div>
+      <div class="touch"><b>&minus; / +</b>speed, in the clock row</div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div id="about" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-label="About this page">
+    <div class="mh"><span>About</span><button id="aclose" aria-label="Close">&times;</button></div>
+    <div class="pane on">
+      <p class="lead">1 engine unit = 1 metre. The Sun is the only light source.</p>
       <div class="legend">
-        <div class="grp">Camera</div>
-        <div><b>drag</b>orbit around the focus</div>
-        <div><b>wheel / pinch</b>zoom</div>
-        <div><b>click a body</b>centre on it</div>
-        <div><b>Orbit / Look at</b>two independent targets (right column)</div>
-        <div class="grp">Flight</div>
-        <div><b>W A S D</b>fly &nbsp;<span class="dim">(shift = &times;10)</span></div>
-        <div><b>R / F</b>up / down</div>
-        <div class="grp">Layers</div>
-        <div><b>B</b>belt on / off</div>
-        <div><b>G</b>dust brightness</div>
-        <div><b>M</b>moons on / off</div>
-        <div class="grp">Time</div>
-        <div><b>space</b>pause / resume</div>
-        <div><b>N</b>jump to now</div>
-        <div><b>+ / &minus;</b>speed</div>
+        <div class="grp">Ephemeris</div>
+        <div><b>planets</b>VSOP87A theory, evaluated at the simulated epoch</div>
+        <div><b>agreement</b>0.08&Prime;&ndash;2.1&Prime; against JPL Horizons</div>
+        <div><b>window</b>1800&ndash;2200, with pause and speed control</div>
+        <div class="grp">Surfaces</div>
+        <div><b>textures</b>Solar System Scope, CC BY 4.0 &mdash; full list under &copy;</div>
+        <div><b>clouds</b>NASA GIBS geostationary mosaics, replayed by date</div>
+        <div><b>belt</b>189 bodies on JPL SBDB elements, meshed to Horizons tiers</div>
+        <div class="grp">In the open</div>
+        <div>The Uranian moons and Proteus are proxy surfaces &mdash; stand-ins, not
+          measurements of those worlds.</div>
       </div>
     </div>
   </div>
 </div>
-<div id="credits" role="note" aria-label="Image credits">
-  <div class="cbody">
-    <button class="cx" id="creditsX" aria-label="Dismiss credits" title="Dismiss">&times;</button>
-    <p><b>Planet, moon and cloud textures</b> &copy; Solar System Scope
-      (solarsystemscope.com/textures), CC BY 4.0.</p>
-    <p><b>Moon mosaics</b> NASA / JPL / USGS. <b>Star positions</b> HYG database
-      (AstroNexus), CC BY-SA 4.0.</p>
-    <p><b>Milky Way</b> NASA/Goddard Deep Star Maps 2020 (public domain).
-      Live cloud imagery: NASA GIBS.</p>
-    <p>The Uranian moons and Proteus are proxy surfaces derived from other bodies
-      &mdash; stand-ins, not measurements of those worlds.</p>
+
+<div id="credits" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-label="Image credits">
+    <div class="mh"><span>Credits</span><button id="creditsX" aria-label="Close">&times;</button></div>
+    <div class="pane on">
+      <div class="cred">
+        <p><b>Planet, moon and cloud textures</b> &copy; Solar System Scope
+          (solarsystemscope.com/textures), CC BY 4.0.</p>
+        <p><b>Moon mosaics</b> NASA / JPL / USGS. <b>Star positions</b> HYG database
+          (AstroNexus), CC BY-SA 4.0.</p>
+        <p><b>Milky Way</b> NASA/Goddard Deep Star Maps 2020 (public domain).
+          Live cloud imagery: NASA GIBS.</p>
+        <p><b>In the open</b> The Uranian moons and Proteus are proxy surfaces
+          derived from other bodies &mdash; stand-ins, not measurements of those
+          worlds.</p>
+      </div>
+    </div>
   </div>
-  <button class="chip" id="creditsChip" aria-label="Show image credits" title="Image credits">&copy; credits</button>
 </div>
 
 <div id="err"></div>

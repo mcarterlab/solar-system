@@ -1,6 +1,6 @@
-    /* credits: full width, lifted clear of the dock row and the sheet handle */
-    #credits{left:10px;right:10px;transform:none;width:auto;min-width:0;bottom:100px;
-      font-size:9.5px}
-    body.sheet-open #credits{display:none}
+    /* credits open as a centred card in the dock's © icon; the card itself is
+       styled with the settings/about shell, so only the phone's type size needs
+       a nudge here */
+    #credits .cred p{font-size:10px}
     #hint{display:none}
     #clockIconBtn{display:grid}
