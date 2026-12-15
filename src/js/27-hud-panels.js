@@ -450,21 +450,35 @@
       });
     },
 
+    /* the loading note: one element in the readout, visible in every layout */
+    note: function (text) {
+      var el = document.getElementById('wxnote');
+      if (!el) return;
+      if (text) {
+        if (el.textContent !== text) el.textContent = text;
+        if (!el.classList.contains('on')) el.classList.add('on');
+      } else if (el.classList.contains('on')) {
+        el.classList.remove('on');
+      }
+    },
+
     apply: function (simMs) {
       /* a fetch in flight is not "no record": while the page is waiting on NASA
          the line says so, with animated dots, so a slow frame reads as loading
          instead of as a page with no weather */
       if (this.loading && !this.tex && !this.live) {
         this.state = 'LOADING';
+        var dots = '..........'.slice(0, 1 + (Math.floor(Date.now() / 350) % 3));
         var wxEl = document.getElementById('wxline');
-        if (wxEl) {
-          var dots = '..........'.slice(0, 1 + (Math.floor(Date.now() / 350) % 3));
-          var txt = 'weather \u00b7 fetching the latest NASA composite' + dots;
-          if (wxEl.textContent !== txt) wxEl.textContent = txt;
-          this.msg = txt;
-        }
+        var txt = 'weather \u00b7 fetching the latest NASA composite' + dots;
+        if (wxEl && wxEl.textContent !== txt) wxEl.textContent = txt;
+        this.msg = txt;
+        this.note('weather \u00b7 fetching the latest composite from NASA' + dots);
         return;
       }
+      /* the note is the always-visible copy of that state: the clock tile it
+         normally lives in is hidden on phones */
+      this.note(this.building || this.swapping ? 'weather \u00b7 building the cloud frame\u2026' : '');
       // live geostationary layer wins while it is fresh and the clock is near now
       var nearNow = Math.abs(simMs - Date.now()) < 43200000;
       if (this.live && this.live.t && Math.abs((Date.now() - Date.parse(this.live.utc)) / 60000) < 45 && Math.abs(simMs - Date.now()) < 43200000) {

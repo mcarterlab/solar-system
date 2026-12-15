@@ -5,4 +5,6 @@
       background:rgba(18,28,40,.72);border:1px solid #3a4e63;color:#cfdae7}
     #hudHandle:hover,#hudHandle.on{background:rgba(30,48,68,.9);color:#fff;border-color:#5b7f9e}
     #hudHandle svg{width:15px;height:15px;display:block}
-    body.hud-collapsed #hud > *:not(#hudHandle){display:none}
+    /* the weather note survives the fold: it is a status, not a figure, and the
+       folded readout would otherwise hide the only sign that weather is coming */
+    body.hud-collapsed #hud > *:not(#hudHandle):not(#wxnote){display:none}

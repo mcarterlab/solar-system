@@ -17,6 +17,12 @@
   .panel{position:fixed;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.9)}
   #hud{top:0;left:0;padding:14px 18px;max-width:min(94vw,400px)}
   #hud .kicker{font-size:10px;letter-spacing:.18em;color:#6f9dc4;text-transform:uppercase}
+  /* the weather line lives in the clock tile, and the clock tile is hidden on
+     phones: a note in the readout says what is in flight wherever you are */
+  #hud #wxnote{display:none;margin:3px 0 0;font-size:10px;letter-spacing:.06em;
+    color:#9fc6e6;text-transform:none}
+  #hud #wxnote.on{display:block;animation:wxpulse 1.1s ease-in-out infinite}
+  @keyframes wxpulse{0%,100%{opacity:.45}50%{opacity:1}}
   /* one fold caret everywhere: same glyph, size and colour as the clock's, at
      the end of a full-width label so the whole line is the hit target */
   .car{display:inline-block;flex:none;font-size:12px;line-height:1;color:#5f8098;
@@ -338,7 +344,9 @@
       background:rgba(18,28,40,.72);border:1px solid #3a4e63;color:#cfdae7}
     #hudHandle:hover,#hudHandle.on{background:rgba(30,48,68,.9);color:#fff;border-color:#5b7f9e}
     #hudHandle svg{width:15px;height:15px;display:block}
-    body.hud-collapsed #hud > *:not(#hudHandle){display:none}
+    /* the weather note survives the fold: it is a status, not a figure, and the
+       folded readout would otherwise hide the only sign that weather is coming */
+    body.hud-collapsed #hud > *:not(#hudHandle):not(#wxnote){display:none}
     /* clock: an icon in the dock row shows the panel; hidden by default on phones */
     #dock #clock{display:none}
     body.clock-shown #dock #clock{display:block}
@@ -363,6 +371,7 @@
     </svg>
   </button>
   <div class="kicker">True scale &middot; Sun-lit</div>
+  <div id="wxnote" class="on" role="status" aria-live="polite">weather &middot; checking&hellip;</div>
   <button class="hudline" id="figBtn" title="Show / hide body figures" aria-label="Body figures" aria-expanded="false">
     <span id="title" class="htitle">Earth, 1:1</span><span class="car"></span>
   </button>
@@ -6195,21 +6204,35 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
       });
     },
 
+    /* the loading note: one element in the readout, visible in every layout */
+    note: function (text) {
+      var el = document.getElementById('wxnote');
+      if (!el) return;
+      if (text) {
+        if (el.textContent !== text) el.textContent = text;
+        if (!el.classList.contains('on')) el.classList.add('on');
+      } else if (el.classList.contains('on')) {
+        el.classList.remove('on');
+      }
+    },
+
     apply: function (simMs) {
       /* a fetch in flight is not "no record": while the page is waiting on NASA
          the line says so, with animated dots, so a slow frame reads as loading
          instead of as a page with no weather */
       if (this.loading && !this.tex && !this.live) {
         this.state = 'LOADING';
+        var dots = '..........'.slice(0, 1 + (Math.floor(Date.now() / 350) % 3));
         var wxEl = document.getElementById('wxline');
-        if (wxEl) {
-          var dots = '..........'.slice(0, 1 + (Math.floor(Date.now() / 350) % 3));
-          var txt = 'weather \u00b7 fetching the latest NASA composite' + dots;
-          if (wxEl.textContent !== txt) wxEl.textContent = txt;
-          this.msg = txt;
-        }
+        var txt = 'weather \u00b7 fetching the latest NASA composite' + dots;
+        if (wxEl && wxEl.textContent !== txt) wxEl.textContent = txt;
+        this.msg = txt;
+        this.note('weather \u00b7 fetching the latest composite from NASA' + dots);
         return;
       }
+      /* the note is the always-visible copy of that state: the clock tile it
+         normally lives in is hidden on phones */
+      this.note(this.building || this.swapping ? 'weather \u00b7 building the cloud frame\u2026' : '');
       // live geostationary layer wins while it is fresh and the clock is near now
       var nearNow = Math.abs(simMs - Date.now()) < 43200000;
       if (this.live && this.live.t && Math.abs((Date.now() - Date.parse(this.live.utc)) / 60000) < 45 && Math.abs(simMs - Date.now()) < 43200000) {
