@@ -208,7 +208,14 @@ is not live data.
 
 ### Keeping it running
 
-Any scheduler works. On Windows:
+Any scheduler works. On this machine both layers already have tasks, created by
+`tools/install_weather_tasks.ps1` (re-runnable; it resolves the interpreter
+itself):
+
+    space-earth live weather   every 10 min   tools/weather_live.py
+    space-earth bake weather   daily 06:20    tools/bake_weather.py 3
+
+Both run under `pythonw.exe`, so no console window appears. Elsewhere:
 
     schtasks /create /tn "earth-live-weather" /sc minute /mo 10 ^
       /tr "C:\path\to\python.exe C:\path\to\earth\tools\weather_live.py"
@@ -223,6 +230,14 @@ day for a year (~200 MB) into a directory you choose, normally junctioned in
 as `assets/weather/`. The page probes NASA for the newest real date and labels
 simulated dates LIVE / REPLAY / FUTURE / NO RECORD rather than pretending a
 frame is current.
+
+The true-colour frame comes from whichever sensor has data that day - NOAA-20,
+NOAA-21, Suomi-NPP, then MODIS Terra - because a single feed can stop
+publishing: VIIRS on SNPP stopped after 2026-10-31 and silently froze the
+archive there. The cloud fraction falls back from Terra to Aqua for the same
+reason. A day whose mosaic is still being assembled comes back with whole black
+columns, so any frame more than 10% black columns is refused and re-tried on the
+next run, and the manifest records which sensor answered.
 
     python tools/bake_weather.py 365     # resumable, ~0.35 s/request
     python tools/bake_weather.py sync    # rebuild manifest.json from disk

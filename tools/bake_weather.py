@@ -12,10 +12,42 @@ MAN = OUT / "manifest.json"
 BASE = ("https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot"
         "&CRS=EPSG:4326&WIDTH=1024&HEIGHT=512&BBOX=-90,-180,90,180&TIME=")
 TC_LAYER = "&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&FORMAT=image/jpeg"
+# The true-colour feed is not one satellite. VIIRS on Suomi-NPP stopped
+# publishing after 2026-10-31 (every later day answers Data-Present: false), so
+# a single hard-coded layer freezes the archive at that day. The operational
+# VIIRS platforms carry the same product; MODIS Terra is the last resort.
+TC_LAYERS = (
+    ("NOAA-20", "&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&FORMAT=image/jpeg"),
+    ("NOAA-21", "&LAYERS=VIIRS_NOAA21_CorrectedReflectance_TrueColor&FORMAT=image/jpeg"),
+    ("SNPP", TC_LAYER),
+    ("Terra", "&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&FORMAT=image/jpeg"),
+)
 CF_LAYER = "&LAYERS=MODIS_Terra_Cloud_Fraction_Day&FORMAT=image/png"
 # Terra and Aqua carry the same product on different orbits; each has its own
 # ~4% swath gaps, and the two gap sets barely overlap, so the pair fills them
 CF2_LAYER = "&LAYERS=MODIS_Aqua_Cloud_Fraction_Day&FORMAT=image/png"
+# a frame whose mosaic is still being assembled comes back with whole columns of
+# pure black (measured 384 of 1024 on the western edge). That is not weather, it
+# is a black wall down the globe, so such a day is refused and asked again later.
+MAX_DEAD_COLS = 100
+
+
+def dead_columns(body):
+    """Fraction of columns that are pure black top to bottom, or None."""
+    try:
+        from PIL import Image
+        im = Image.open(__import__("io").BytesIO(body)).convert("L")
+        w, h = im.size
+        px = im.load()
+        step = max(1, h // 64)
+        dead = 0
+        for x in range(w):
+            if all(px[x, y] == 0 for y in range(0, h, step)):
+                dead += 1
+        return dead / float(w)
+    except Exception:
+        return None
+
 
 
 def get(url, timeout=60):
@@ -27,16 +59,46 @@ def fetch_tc(day):
     dst = OUT / f"{day}.jpg"
     if dst.exists() and dst.stat().st_size > 5000:
         return "cached"
-    try:
-        body, present = get(BASE + day + "T00:00:00Z" + TC_LAYER)
-    except urllib.error.URLError as e:
-        return f"error {e}"
-    if len(body) < 5000:
-        if dst.exists():
-            dst.unlink()
-        return f"empty (present={present})"
-    dst.write_bytes(body)
-    return f"{len(body)//1024} KB"
+    tried = []
+    for name, layer in TC_LAYERS:
+        try:
+            body, present = get(BASE + day + "T00:00:00Z" + layer)
+        except urllib.error.URLError as e:
+            tried.append(f"{name}: error {e}")
+            continue
+        if len(body) < 5000 or present != "true":
+            tried.append(f"{name}: empty")
+            continue
+        frac = dead_columns(body)
+        if frac is not None and frac > 0.10:
+            tried.append(f"{name}: partial {int(frac*100)}% black columns")
+            continue
+        dst.write_bytes(body)
+        return f"{len(body)//1024} KB ({name})"
+    if dst.exists():
+        dst.unlink()
+    return "empty (" + ", ".join(tried) + ")"
+
+
+def fetch_cf(day):
+    dst = FRAC / f"{day}.png"
+    if dst.exists() and dst.stat().st_size > 1000:
+        return "cached"
+    # Terra first, Aqua second: Terra's cloud-fraction product stopped answering
+    # on the same days the SNPP mosaic did, and one dead product must not cost
+    # the day its mask (the page max()es whatever the two files carry)
+    for layer in (CF_LAYER, CF2_LAYER):
+        try:
+            body, present = get(BASE + day + "T00:00:00Z" + layer)
+        except urllib.error.URLError:
+            continue
+        if not cf_has_data(body):
+            continue
+        dst.write_bytes(body)
+        return f"{len(body)//1024} KB"
+    if dst.exists():
+        dst.unlink()
+    return "empty"
 
 
 def cf_has_data(body):
@@ -48,22 +110,6 @@ def cf_has_data(body):
         return len(im.getcolors(1 << 20) or []) > 1
     except Exception:
         return len(body) > 5000
-
-
-def fetch_cf(day):
-    dst = FRAC / f"{day}.png"
-    if dst.exists() and dst.stat().st_size > 1000:
-        return "cached"
-    try:
-        body, present = get(BASE + day + "T00:00:00Z" + CF_LAYER)
-    except urllib.error.URLError as e:
-        return f"error {e}"
-    if not cf_has_data(body):
-        if dst.exists():
-            dst.unlink()
-        return f"empty (present={present})"
-    dst.write_bytes(body)
-    return f"{len(body)//1024} KB"
 
 
 def fetch_cf2(day):
