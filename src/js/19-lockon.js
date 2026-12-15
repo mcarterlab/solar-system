@@ -95,7 +95,7 @@
     var name = BODY_REG[focusName] ? BODY_REG[focusName].label : 'Space';
     if (focusName.indexOf('belt:') === 0) {
       var r = BELT.byIdx[+focusName.slice(5)];
-      name = r ? beltShortName(r.name) : 'Asteroid';
+      name = r ? beltListName(r.name) : 'Asteroid';
     }
     var aim = lookLabel();
     document.getElementById('title').textContent = name + ', 1:1' +
@@ -286,8 +286,12 @@
       b.tOn = false;
       el = b.el;
       mesh = b.def.mesh;
-      if (!mesh || !mesh.visible || isOccluded(b.key)) continue;
+      /* a belt label exists while its layer is on or its body is focused, and
+         only for rocks close enough to read as a body rather than a speck */
+      if (b.focusKey && !(BELT.on || focusName === b.focusKey)) continue;
+      if (!mesh || !mesh.visible || (!b.focusKey && isOccluded(b.key))) continue;
       dist = mesh.position.length();
+      if (b.focusKey && dist > 6e9) continue;
       p = TMPV.copy(mesh.position).applyMatrix4(camera.matrixWorldInverse);
       if (p.z > -0.001) continue;
       p.applyMatrix4(camera.projectionMatrix);
@@ -315,7 +319,8 @@
           slot = badgeSlot(v, LBL_LEADS[j], W, H, placed, budget);
         }
       }
-      if (!slot) continue;
+      if (!slot) { if (b.focusKey) BELT_LBL_OCCL++; continue; }
+      if (b.focusKey) BELT_LBL_SHOWN++;
       v.b.tOn = true; v.b.tx = slot.x; v.b.ty = slot.y;
       if (hoveredLabel === v.b) v.b.sub.textContent = fmtDist(v.dist) + ' away';
       placed.push({ x: slot.x, y: slot.y, w: v.w, h: v.h, el: v.el, dist: v.dist });
@@ -355,30 +360,36 @@
   });
 
   for (var li = 0; li < LABELS.length; li++) {
-    (function (entry) {
-      entry.el.style.display = 'none';       // the animator reveals it on its first target
-      var leadEl = document.createElement('div');
-      leadEl.className = 'lead';
-      entry.el.appendChild(leadEl);
-      entry.leadEl = leadEl;
-      var sub = document.createElement('div');
-      sub.className = 'ldist';
-      entry.el.appendChild(sub);
-      entry.sub = sub;
-      entry.el.addEventListener('mouseenter', function () {
-        hoveredLabel = entry;
-        sub.textContent = fmtDist(entry.def.mesh.position.length()) + ' away';
-        sub.style.display = 'block';
-      });
-      entry.el.addEventListener('mouseleave', function () {
-        if (hoveredLabel === entry) hoveredLabel = null;
-        sub.style.display = 'none';
-      });
-      entry.el.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        setFocus(entry.el.getAttribute('data-body'));
-      });
-    })(LABELS[li]);
+    decorateLabel(LABELS[li]);
+  }
+
+  /* a badge carries its leader line, its distance readout and its click. Belt
+     labels are built later (once the catalogue has loaded) but get exactly the
+     same furniture, so a rock's tag behaves like a planet's. */
+  function decorateLabel(entry, onClick) {
+    entry.el.style.display = 'none';       // the animator reveals it on its first target
+    var leadEl = document.createElement('div');
+    leadEl.className = 'lead';
+    entry.el.appendChild(leadEl);
+    entry.leadEl = leadEl;
+    var sub = document.createElement('div');
+    sub.className = 'ldist';
+    entry.el.appendChild(sub);
+    entry.sub = sub;
+    entry.el.addEventListener('mouseenter', function () {
+      hoveredLabel = entry;
+      sub.textContent = fmtDist(entry.def.mesh.position.length()) + ' away';
+      sub.style.display = 'block';
+    });
+    entry.el.addEventListener('mouseleave', function () {
+      if (hoveredLabel === entry) hoveredLabel = null;
+      sub.style.display = 'none';
+    });
+    entry.el.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (onClick) onClick();
+      else setFocus(entry.el.getAttribute('data-body'));
+    });
   }
   document.getElementById('bodies').addEventListener('click', function (ev) {
     var row = ev.target.closest ? ev.target.closest('.brow') : null;

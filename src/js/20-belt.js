@@ -22,6 +22,7 @@
     bin: null, nums: null, big: [], els: [], byIdx: {},
     on: false, boost: 5e6, gain: 5e6, points: null, mat: null,
     col: null, colAttr: null, modeIdx: 1,
+    pxIdx: -1, pxEl: null,
     pixelAngle: 1.4e-3, lastCam: null, passLeft: 0, passColour: false
   };
 
@@ -446,7 +447,15 @@
     return s || String(full || 'asteroid');
   }
 
+  /* the right-hand list keeps the catalogue number: a bare "Europa" or "Dione"
+     reads as the moon, and 52 Europa is not the moon Europa */
+  function beltListName(full) {
+    var s = String(full || '').replace(/\(.*?\)/g, '').trim();
+    return s || String(full || 'asteroid');
+  }
+
   var BELT_SCRATCH = new THREE.Vector3();
+  var _SUN_DIR = new THREE.Vector3();
 
   /* Heliocentric positions in slices: a full 133,670-object pass costs ~10 ms,
      so a sixth of the catalogue is refreshed per frame and the whole cloud is
@@ -584,7 +593,7 @@
 
       var el = document.createElement('div');
       el.className = 'lbl belt';
-      el.innerHTML = '<span class="d"></span><span>' + beltShortName(def.name) + '</span>';
+      el.innerHTML = '<span class="d"></span><span>' + beltListName(def.name) + '</span>';
       host.appendChild(el);
 
       var rec = {
@@ -595,10 +604,15 @@
       };
       BELT.els.push(rec);
       BELT.byIdx[def.idx] = rec;
+      /* one badge per rock, admitted by the shared solver in 18-lockon so a
+         rock's tag is placed, tethered and eased exactly like a planet's */
       (function (r0) {
-        el.addEventListener('click', function (ev) {
-          ev.stopPropagation(); focusBeltIndex(r0.idx);
-        });
+        var badge = {
+          el: el, key: 'belt:' + r0.idx, focusKey: 'belt:' + r0.idx,
+          def: { mesh: mesh, radius: rad }
+        };
+        decorateLabel(badge, function () { focusBeltIndex(r0.idx); });
+        LABELS.push(badge);
       })(rec);
     }
 
@@ -647,7 +661,7 @@
       var btn = document.createElement('button');
       btn.className = 'brow';
       btn.setAttribute('data-body', 'belt:' + r.idx);
-      btn.innerHTML = '<span class="dot"></span><span class="nm">' + r.shortName +
+      btn.innerHTML = '<span class="dot"></span><span class="nm">' + beltListName(r.def.name) +
         '</span><span class="rr">' + Math.round(r.def.diam).toLocaleString('en-US') + ' km</span>';
       host.appendChild(btn);
     }
@@ -753,7 +767,10 @@
       }
       r.mesh.position.copy(r.world).sub(camWorld);
       var d = r.mesh.position.length();
-      r.mesh.visible = BELT.on && d < 2e10;
+      if (r.idx === BELT.pxIdx && BELT.pxEl) BELT.pxEl.innerHTML = beltPxText(d, r.radius);
+      /* the list, the title and the info card all offer a belt body, so the
+         focused one is drawn whether or not the whole layer is on */
+      r.mesh.visible = (BELT.on || focusName === 'belt:' + r.idx) && d < 2e10;
       if (r.rotHours > 0) {
         r.mesh.rotation.y = ((jd - BELT.epoch) * 24.0 / r.rotHours) * Math.PI * 2;
       }
@@ -808,52 +825,22 @@
     return false;
   }
 
+  /* placement belongs to the shared badge solver in 18-lockon: every label,
+     planet or rock, goes through the same slot search, leader and easing. This
+     only publishes the discs a badge must not land on. */
   function beltLabelUpdate() {
     if (!BELT.ready) return;
-    var W = canvas.clientWidth, H = canvas.clientHeight;
-    var tanV = Math.tan(FOV * D2R / 2);
-    var vis = [], i, j, r, el, dist, p, rpx, sx, sy;
     BELT_LBL_OCCL = 0; BELT_LBL_SHOWN = 0;
     OCC.length = 0;
     /* what is on screen and solid enough to hide a tag: planets, moons, rocks */
-    for (i = 0; i < LABELS.length; i++) {
+    for (var i = 0; i < LABELS.length; i++) {
+      if (LABELS[i].focusKey) continue;          // rocks are pushed below, gated
       var lm = LABELS[i].def.mesh;
       if (lm && lm.visible) occPush(lm, LABELS[i].def.radius, lm.position.length());
     }
     for (i = 0; i < BELT.els.length; i++) {
-      r = BELT.els[i];
-      if (BELT.on && r.mesh.visible) occPush(r.mesh, r.radius, r.mesh.position.length());
-    }
-    /* pass 1: who could be drawn at all */
-    for (i = 0; i < BELT.els.length; i++) {
-      r = BELT.els[i]; el = r.el;
-      if (!BELT.on || !r.mesh.visible) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
-      dist = r.mesh.position.length();
-      if (dist > 6e9) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
-      p = TMPV.copy(r.mesh.position).applyMatrix4(camera.matrixWorldInverse);
-      if (p.z > -0.001) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
-      p.applyMatrix4(camera.projectionMatrix);
-      if (Math.abs(p.x) > 1.02 || Math.abs(p.y) > 1.02) {
-        if (el.style.display !== 'none') el.style.display = 'none'; continue;
-      }
-      rpx = Math.tan(Math.asin(Math.min(1, r.radius / Math.max(dist, 1)))) / tanV * (H * 0.5);
-      sx = (p.x * 0.5 + 0.5) * W;
-      sy = (0.5 - p.y * 0.5) * H;
-      vis.push({ r: r, el: el, dist: dist, sx: sx, sy: sy, rpx: rpx });
-    }
-    /* pass 2: a nearer disc covering the anchor means the tag would be seen
-       through rock, so it is not drawn */
-    for (i = 0; i < vis.length; i++) {
-      var v = vis[i];
-      if (occHit(v.sx, v.sy, v.dist)) {
-        if (v.el.style.display !== 'none') v.el.style.display = 'none';
-        BELT_LBL_OCCL++;
-        continue;
-      }
-      v.el.style.display = 'block';
-      v.el.style.left = Math.max(34, Math.min(W - 34, v.sx)) + 'px';
-      v.el.style.top = Math.max(6, Math.min(H - 22, v.sy - v.rpx - 12)) + 'px';
-      BELT_LBL_SHOWN++;
+      var r = BELT.els[i];
+      if ((BELT.on || focusName === 'belt:' + r.idx) && r.mesh.visible) occPush(r.mesh, r.radius, r.mesh.position.length());
     }
   }
 
@@ -867,6 +854,13 @@
     MIN_DIST = Math.max(1, r.radius * 1.006);
     MAX_DIST = Math.max(9e12, r.radius * 600);
     var d1 = clamp(r.radius * 4.2, MIN_DIST, MAX_DIST);
+    /* arrive on the sunlit face: the camera ends up between the Sun and the
+       body, so you land looking at the lit side instead of the night side.
+       The Sun is the origin of the heliocentric frame, so body -> Sun is
+       -normalize(r.world). */
+    anglesFromDir(_SUN_DIR.copy(r.world).normalize().negate(), view);
+    view.azT = view.az;
+    view.elT = view.el;
     var fromOff = camWorld.clone().sub(r.world);
     var fromDist = Math.max(1, fromOff.length());
     fromOff.normalize();
@@ -913,6 +907,15 @@
       tier.boundKm.toLocaleString('en-US') + ' km';
   }
 
+  /* the card is written once when a body is focused, but the camera is still in
+     transit then: the apparent size is refreshed every frame so it stops
+     reading 0.0 px while the rock fills the screen */
+  function beltPxText(d, radius) {
+    var ang = 2 * Math.asin(Math.min(1, radius / Math.max(d, 1)));
+    var px = (Math.tan(ang / 2) / Math.tan(FOV * D2R / 2)) * renderer.domElement.clientHeight;
+    return ang.toFixed(4) + '&deg; (' + (px >= 10 ? Math.round(px) : px.toFixed(1)) + ' px)';
+  }
+
   function beltShowInfo(r) {
     if (!beltInfoEl) {
       beltInfoEl = document.createElement('div');
@@ -922,8 +925,6 @@
     }
     var b = BELT.bin, o = r.idx * 8;
     var d = r.mesh.position.length();
-    var ang = 2 * Math.asin(Math.min(1, r.radius / Math.max(d, 1)));
-    var px = (Math.tan(ang / 2) / Math.tan(FOV * D2R / 2)) * renderer.domElement.clientHeight;
     var nut = BELT.k / Math.pow(b[o], 1.5);
     var sh = r.shape, shapeTxt, surfTxt;
     if (sh && sh.source && sh.source.kind === 'damit') {
@@ -953,11 +954,13 @@
       ((2 * Math.PI / nut) / 365.25).toFixed(2) + ' yr</td></tr>' +
       '<tr><td>rotation period</td><td class="n">' +
       (r.rotHours > 0 ? r.rotHours.toFixed(2) + ' h' : '&ndash;') + '</td></tr>' +
-      '<tr><td>apparent size</td><td class="n">' + ang.toFixed(4) + '&deg; (' +
-      (px >= 10 ? Math.round(px) : px.toFixed(1)) + ' px)</td></tr>' +
+      '<tr><td>apparent size</td><td class="n" id="beltpx">' +
+      beltPxText(d, r.radius) + '</td></tr>' +
       '<tr><td class="dim">ephemeris</td><td class="n">' + beltEphText(r.idx) +
       '</td></tr></table>';
     beltInfoEl.classList.add('on');
+    BELT.pxIdx = r.idx;
+    BELT.pxEl = beltInfoEl.querySelector('#beltpx');
   }
 
   /* screen-space pick for the focusable 189 — never the dust */
