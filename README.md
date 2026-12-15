@@ -9,6 +9,9 @@ the directory and open it.
 
 (`file://` will not work - the page fetches textures and JSON.)
 
+Live demo: **https://mcarterlab.github.io/solar-system/** — the same build, published
+by CI from this repo, with the 4k texture set. Nothing to install.
+
 `index.html` is the shipped artefact and is committed; it is BUILT, not hand-edited.
 Edit `src/` and run the build - it writes `index.html` in place, atomically, and
 reproduces the committed file byte for byte:
