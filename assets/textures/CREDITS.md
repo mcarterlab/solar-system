@@ -69,6 +69,29 @@ year, so they are **not tracked**. A fresh clone renders from the tracked `2k/` 
     python tools/fetch_textures.py           # download + verify + extract
     python tools/fetch_textures.py --make    # rebuild the zip, print its sha256
 
+Or skip the release asset entirely and pull the nine originals from the pack
+itself, which is where they came from — one URL per map, each verified against
+the sha256 this repo was built with (per-file values in `tools/fetch_textures.py`):
+
+    python tools/fetch_textures.py --source
+    python tools/fetch_textures.py --source --only 8k_saturn_ring_alpha.png
+
+    https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg
+    https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg
+    https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg
+    https://www.solarsystemscope.com/textures/download/8k_mercury.jpg
+    https://www.solarsystemscope.com/textures/download/8k_moon.jpg
+    https://www.solarsystemscope.com/textures/download/8k_mars.jpg
+    https://www.solarsystemscope.com/textures/download/8k_jupiter.jpg
+    https://www.solarsystemscope.com/textures/download/8k_saturn.jpg
+    https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png
+
+Either way the page never offers a set the copy does not have: each of 2k/4k/8k
+is probed once at boot with a HEAD request, a missing set is disabled in the
+picker ("textures: 8K — not installed"), and the page falls back to the nearest
+set it does have instead of rendering untextured planets. That is why the public
+demo reads 4K on a desktop even though its default would be 8K.
+
 The zip is stored uncompressed with fixed timestamps, so a rebuild from the same
 inputs is byte-identical, and `fetch_textures.py` refuses to extract anything whose
 sha256 does not match the value above. Publishing it as the GitHub release asset

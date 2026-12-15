@@ -62,13 +62,27 @@ def main():
         gate("shell", False, "could not locate the three.js / app script boundaries")
     shell = page[:i_three] + page[i_three_end:i_app]
     markers = page.count(b"{{#")
-    urls = len(re.findall(rb"(?:https?:)?//[a-z0-9.-]+\.[a-z]{2,}", shell))
+    # Attribution links are the one place an absolute URL may live: an <a href>
+    # is inert - it fetches nothing - so the page still renders with no network.
+    # Every src, and every URL in markup or CSS, stays relative.
+    i_cred = shell.find(b'<div id="credits"')
+    i_cred_end = shell.find(b'<div id="err"', i_cred)
+    has_cred = i_cred >= 0 and i_cred_end > i_cred
+    credits = shell[i_cred:i_cred_end] if has_cred else b""
+    rest = (shell[:i_cred] + shell[i_cred_end:]) if has_cred else shell
+    urls = len(re.findall(rb"(?:https?:)?//[a-z0-9.-]+\.[a-z]{2,}", rest))
+    cred_links = re.findall(rb'href="([^"]+)"', credits)
+    cred_srcs = re.findall(rb'src="([^"]+)"', credits)
+    bad_links = [l for l in cred_links if not l.startswith(b"https://")]
     fonts = shell.count(b"@font-face") + shell.count(b"fonts.googleapis")
-    gate("shell", markers == 0 and urls == 0 and fonts == 0,
-         "markers %d, absolute urls %d, webfonts %d" % (markers, urls, fonts))
+    gate("shell", markers == 0 and urls == 0 and fonts == 0 and not cred_srcs and not bad_links,
+         "markers %d, absolute urls outside credits %d, webfonts %d, %d credits links %s"
+         % (markers, urls, fonts, len(cred_links),
+            "all https" if not (bad_links or cred_srcs)
+            else "BAD %r" % (bad_links + cred_srcs)[:2]))
 
     # 4. every external reference in the shell resolves on disk, relative only
-    refs = re.findall(rb'(?:src|href)="([^"]+)"', shell)
+    refs = re.findall(rb'(?:src|href)="([^"]+)"', rest)
     bad = []
     for ref in refs:
         r = ref.decode()

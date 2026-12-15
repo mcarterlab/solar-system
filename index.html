@@ -700,12 +700,21 @@
     <div class="mh"><span>Credits</span><button id="creditsX" aria-label="Close">&times;</button></div>
     <div class="pane on">
       <div class="cred">
-        <p><b>Planet, moon and cloud textures</b> &copy; Solar System Scope
-          (solarsystemscope.com/textures), CC BY 4.0.</p>
-        <p><b>Moon mosaics</b> NASA / JPL / USGS. <b>Star positions</b> HYG database
-          (AstroNexus), CC BY-SA 4.0.</p>
-        <p><b>Milky Way</b> NASA/Goddard Deep Star Maps 2020 (public domain).
-          Live cloud imagery: NASA GIBS.</p>
+        <p><b>Planet, moon and cloud textures</b> &copy;
+          <a href="https://www.solarsystemscope.com/textures/" target="_blank"
+             rel="noopener">Solar System Scope</a>, CC BY 4.0 &mdash; the pack the
+          2K, 4K and 8K sets are built from.</p>
+        <p><b>Moon mosaics</b>
+          <a href="https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m"
+             target="_blank" rel="noopener">NASA / JPL / USGS</a>.
+          <b>Star positions</b>
+          <a href="https://github.com/astronexus/HYG-Database" target="_blank"
+             rel="noopener">HYG database</a> (AstroNexus), CC BY-SA 4.0.</p>
+        <p><b>Milky Way</b>
+          <a href="https://svs.gsfc.nasa.gov/4851" target="_blank" rel="noopener">NASA/Goddard
+          Deep Star Maps 2020</a> (public domain). Live cloud imagery:
+          <a href="https://worldview.earthdata.nasa.gov/" target="_blank"
+             rel="noopener">NASA GIBS / Worldview</a>.</p>
         <p><b>In the open</b> The Uranian moons and Proteus are proxy surfaces
           derived from other bodies &mdash; stand-ins, not measurements of those
           worlds.</p>
@@ -716,11 +725,17 @@
           from one desk: a single RTX 3090 at home, no cluster and no cloud. One
           decided what the page should say; the other measured it into being.</p>
         <p><b>How</b> Nothing here is a round number. Orbits, sizes and albedos are
-          checked against JPL Horizons and SBDB, surfaces against NASA imagery,
+          checked against
+          <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL
+          Horizons</a> and the
+          <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" target="_blank"
+             rel="noopener">Small-Body Database</a>, surfaces against NASA imagery,
           and CI refuses to publish a page whose rebuilt bytes differ from the
           source tree.</p>
-        <p><b>Source</b> <span class="repo">github.com/mcarterlab/solar-system</span>
-          &mdash; the whole build, its tools and its gates.</p>
+        <p><b>Source</b>
+          <a href="https://github.com/mcarterlab/solar-system" target="_blank"
+             rel="noopener">github.com/mcarterlab/solar-system</a> &mdash; the whole
+          build, its tools and its gates.</p>
       </div>
     </div>
   </div>
@@ -2065,7 +2080,8 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
   var TEXV = 12;
   /* the first visit picks a set to fit the device: a phone or small tablet gets
      4k, 2k when the device reports little memory, a desktop gets 8k. An explicit
-     ?tex= in the URL, or a set the visitor already chose, always wins. */
+     ?tex= in the URL, or a set the visitor already chose, always wins - unless
+     this copy of the page does not have that set. */
   function deviceTexset() {
     var w = window.innerWidth || 0;
     var mem = navigator.deviceMemory || 0;
@@ -2074,19 +2090,70 @@ var MOON_ELEMS=[{"key":"phobos","parent":"mars","a_m":9375000.0,"e":0.015,"inc_d
     if (mobile) return (mem && mem <= 3) ? '2k' : '4k';
     return w < 900 ? '2k' : '8k';
   }
+  /* 2k / 4k / 8k, biggest first (the 8k originals sit at the textures root) */
+  var TEXSETS = ['8k', '4k', '2k'];
+  var TEXSET_PROOF = '8k_earth_daymap.jpg';        // any map proves the set is there
+  function texDirOf(k) { return k === '8k' ? TEX : TEX + k + '/'; }
+  /* Does this copy actually have that set? The demo publishes no 8k (it is a
+     release asset) and a clone may be missing any of them, so each candidate is
+     probed once, before the first texture is requested: three HEADs of a map the
+     browser answers from headers alone. A host that cannot be probed (file://,
+     an opaque origin) is taken at its word, so local use keeps every option. */
+  function texHave(k) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('HEAD', texDirOf(k) + TEXSET_PROOF, false);
+      x.send(null);
+      if (x.status >= 200 && x.status < 300) return true;
+      return x.status === 0;                       // status 0: cannot tell, assume present
+    } catch (e) {
+      return true;
+    }
+  }
+  var TEXSET_HAVE = {};
+  (function () {
+    var any = false, i, k;
+    for (i = 0; i < TEXSETS.length; i++) {
+      k = TEXSETS[i];
+      TEXSET_HAVE[k] = texHave(k);
+      any = any || TEXSET_HAVE[k];
+    }
+    /* nothing probes true: this host cannot tell us, so offer everything rather
+       than stranding the page on one set */
+    if (!any) for (i = 0; i < TEXSETS.length; i++) TEXSET_HAVE[TEXSETS[i]] = true;
+  })();
+  /* the nearest set this copy has: smaller if it must be, larger only as a last
+     resort, and the 4k middle ground if nothing is detectable at all */
+  function texNearest(want) {
+    var i = TEXSETS.indexOf(want), d;
+    if (i < 0) i = 0;
+    for (d = i; d < TEXSETS.length; d++) if (TEXSET_HAVE[TEXSETS[d]]) return TEXSETS[d];
+    for (d = i - 1; d >= 0; d--) if (TEXSET_HAVE[TEXSETS[d]]) return TEXSETS[d];
+    return '4k';
+  }
   // texture set: 2k / 4k / 8k (8k originals live at assets/textures/ root)
   var TEXSET = (function () {
     var q, s;
     try { q = (location.search.match(/[?&]tex=(2k|4k|8k)\b/) || [])[1]; } catch (e) {}
-    if (q) { try { localStorage.setItem('earth.texset', q); } catch (e2) {} return q; }
-    try { s = localStorage.getItem('earth.texset'); if (s === '2k' || s === '4k' || s === '8k') return s; } catch (e3) {}
-    return deviceTexset();
+    if (q) { q = texNearest(q); try { localStorage.setItem('earth.texset', q); } catch (e2) {} return q; }
+    try { s = localStorage.getItem('earth.texset'); if (s) return texNearest(s); } catch (e3) {}
+    return texNearest(deviceTexset());
   })();
-  var TEXDIR = TEXSET === '8k' ? TEX : TEX + TEXSET + '/';
+  var TEXDIR = texDirOf(TEXSET);
   (function () {
     var el = document.getElementById('texSel');
     if (!el) return;
+    /* a set this copy does not have is disabled and says so, so choosing it can
+       never land the visitor on untextured planets */
+    for (var i = 0; i < el.options.length; i++) {
+      var o = el.options[i], k = o.value;
+      if (TEXSET_HAVE[k]) continue;
+      o.disabled = true;
+      o.textContent = 'textures: ' + k.toUpperCase() + ' \u2014 not installed';
+    }
     el.value = TEXSET;
+    el.title = 'texture set (reloads)' +
+      (TEXSET_HAVE['8k'] ? '' : ' \u00b7 8K maps are a release asset: python tools/fetch_textures.py');
     el.addEventListener('change', function () { location.search = '?tex=' + this.value; });
   })();
   function img(path, srgb) {

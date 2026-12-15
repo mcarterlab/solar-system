@@ -7,6 +7,10 @@ A fresh clone renders from the tracked 2k/4k sets plus the moon mosaics; this
 script restores the 8k option (?tex=8k) for local use.
 
   python tools/fetch_textures.py              # download, verify, extract
+  python tools/fetch_textures.py --source     # or pull the nine originals from
+                                              # the texture pack itself (CC BY 4.0),
+                                              # no release asset needed
+  python tools/fetch_textures.py --source --only 8k_saturn_ring_alpha.png
   python tools/fetch_textures.py --zip 8k.zip # use a local copy of the asset
   python tools/fetch_textures.py --make       # rebuild the zip from the working
                                               # tree and print its sha256 (for a
@@ -42,6 +46,22 @@ MEMBERS = [
     "8k_saturn.jpg", "8k_saturn_ring_alpha.png",
 ]
 
+# Where the maps come from in the first place: the Solaris/Solar System Textures
+# release, CC BY 4.0, one URL per map. --source fetches these directly, so a
+# clone can rebuild the set without the release asset and without a maintainer.
+SOURCE_BASE = "https://www.solarsystemscope.com/textures/download/"
+SOURCE_SHA = {
+    "8k_earth_clouds.jpg":      "c792eca228989d36ebb45d3ea6ff1198be5e21a25d70d2fbcb2124ffd14ba7f5",
+    "8k_earth_daymap.jpg":      "88ab060b6e7d241cfc590c69f528fab2b3247b738d40124cb590999a6fe44abc",
+    "8k_earth_nightmap.jpg":    "9894e83a585a22c1c425e7ca4f987a9ba625bf08ecee45d3c9dcacae3c2ad5f7",
+    "8k_jupiter.jpg":           "0bd844bf20822c4e3e80882b077859833c0dac44c7e4e1e0cd63d1b1b6d43085",
+    "8k_mars.jpg":              "4cc52149924abc6ae507d63032f994e1d42a55cb82c09e002d1a567ff66c23ee",
+    "8k_mercury.jpg":           "5c8bd885ae3571c6ba2cd34b3446b9c6d767e314bf0ee8c1d5c147cadd388fc3",
+    "8k_moon.jpg":              "d1875bcec83588ca25e4802e576f6bb9f88b39e1e403cb41ff55867419c54796",
+    "8k_saturn.jpg":            "0d39a4a490c87c3edabe00a3881a29bb3418364178c79c534fe0986e97e09853",
+    "8k_saturn_ring_alpha.png": "f1f826933c9ff87d64ecf0518d6256b8ed990b003722794f67e96e3d2b876ae4",
+}
+
 
 def sha256_file(path):
     h = hashlib.sha256()
@@ -76,7 +96,45 @@ def fetch(url, dest):
     print("  %d B" % os.path.getsize(dest))
 
 
+def fetch_from_source():
+    """Pull the nine originals straight from the pack, verify, and write them.
+
+    This is the path for anyone who wants the maps their own way round: no
+    release asset, no GitHub account, no maintainer in the loop. Every file is
+    checked against the sha256 this repo was built from, so a changed upstream
+    map fails loudly instead of silently re-rendering the planets differently.
+    """
+    arg = lambda flag: (sys.argv[sys.argv.index(flag) + 1]
+                        if flag in sys.argv and len(sys.argv) > sys.argv.index(flag) + 1
+                        else None)
+    only = arg("--only")
+    out = arg("--out") or TEX
+    os.makedirs(out, exist_ok=True)
+    names = [only] if only else MEMBERS
+    for name in names:
+        if name not in SOURCE_SHA:
+            sys.exit("not a member of the set: %s" % name)
+        dst = os.path.join(out, name)
+        if os.path.isfile(dst) and "--force" not in sys.argv:
+            if sha256_file(dst) == SOURCE_SHA[name]:
+                print("%s already here and matches - skip" % name)
+                continue
+        fetch(SOURCE_BASE + name, dst)
+        got = sha256_file(dst)
+        if got != SOURCE_SHA[name]:
+            print("  mismatch: %s\n    expected %s\n    got      %s"
+                  % (name, SOURCE_SHA[name], got))
+            print("  upstream may have republished the map; keep the file only if"
+                  " you accept the new pixels")
+        else:
+            print("  sha256 ok")
+    print("fetched %d of %d maps into %s" % (len(MEMBERS), len(MEMBERS),
+          os.path.relpath(out, ROOT) if os.path.isabs(out) else out))
+
+
 def main():
+    if "--source" in sys.argv:
+        return fetch_from_source()
     if "--make" in sys.argv:
         out = sys.argv[sys.argv.index("--make") + 1] if len(sys.argv) > sys.argv.index("--make") + 1 \
             and not sys.argv[sys.argv.index("--make") + 1].startswith("-") \

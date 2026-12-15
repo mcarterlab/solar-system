@@ -243,7 +243,8 @@ cloud deck.
     tools/bake_horizons.py     re-bake the Horizons golden set (rate-limited, cached)
     tools/bake_ceilings.mjs    derive the per-body ceilings from measured residuals
     tools/smoke_browser.mjs    boot the built page in headless Chromium over CDP
-    tools/fetch_textures.py    restore the 8k set from its release asset
+    tools/fetch_textures.py    restore the 8k set: from the release asset, or
+                               --source straight from the texture pack
     assets/textures/           8K planet maps (2K/4K sets + moons tracked), credits
     assets/sky, assets/stars   Milky Way plate, HYG star catalogue
     tools/weather_live.py      live geostationary baker
