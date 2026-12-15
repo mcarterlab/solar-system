@@ -121,9 +121,13 @@
         Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < TAP_NEAR) {
       lastTap = null;
       /* this release belongs to the double tap, not to a body pick: clearing
-         downPos makes the picking handler in 19-lockon treat it as consumed */
+         downPos stops the picking handler in 19-lockon firing as well */
       downPos = null;
-      flyToggleTouch();
+      /* two quick taps ON a body are two picks (zoom in twice), not a mode
+         switch: only empty sky toggles flight, so a phone cannot lose its
+         rotate gesture to a double tap on a planet. Leaving flight always
+         works, wherever the tap lands. */
+      if (flyMode || !pickAt(e.clientX, e.clientY)) flyToggleTouch();
     } else {
       lastTap = { x: e.clientX, y: e.clientY, t: now };
     }

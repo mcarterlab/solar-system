@@ -43,7 +43,10 @@
   }
 
   function flyStep(dtMs) {
-    if (!flyMode) return;
+    if (!flyMode) {
+      if (flyEl.style.display !== 'none') flyEl.style.display = 'none';
+      return;
+    }
     var ax = flyKeys.d - flyKeys.a, az = flyKeys.s - flyKeys.w, ay = flyKeys.r - flyKeys.f;
     var moving = ax !== 0 || az !== 0 || ay !== 0;
     var dt = Math.max(1, Math.min(dtMs, 100)) / 1000;
@@ -73,7 +76,11 @@
     if (!moving && v < Math.max(0.01, flyRefSpeed * 0.005)) {
       flyVel.set(0, 0, 0);
       flySpeedNow = 0;
-      flyEl.style.display = 'none';
+      /* stay on screen: the readout IS the flight indicator. Hiding it while
+         the thrust is idle left the mode silent, and a silent mode is how a
+         phone loses its rotate gesture */
+      flyEl.style.display = 'block';
+      flyEl.textContent = 'FLIGHT \u00b7 drag to thrust \u00b7 tap to exit';
       return;
     }
 
@@ -82,8 +89,11 @@
     if (ra > 2e13) flyAnchor.multiplyScalar(2e13 / ra);
     flySpeedNow = v;
     flyEl.style.display = 'block';
-    flyEl.textContent = (flyKeys.boost ? '\u00D710  ' : '') + 'thrust ' +
+    flyEl.textContent = 'FLIGHT \u00b7 ' + (flyKeys.boost ? '\u00D710 ' : '') + 'thrust ' +
       (v >= 1e7 ? Math.round(v / 1e3).toLocaleString('en-US') + ' km/s' :
         Math.round(v) + ' m/s');
   }
+  flyEl.addEventListener('click', function () {
+    if (typeof flyToggleTouch === 'function') flyToggleTouch();
+  });
 
