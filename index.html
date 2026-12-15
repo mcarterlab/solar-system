@@ -170,6 +170,17 @@
   #credits .cred p{margin:0 0 9px;font-size:11px;line-height:1.7;color:#a9c2d8}
   #credits .cred p:last-child{margin:0}
   #credits .cred b{color:#eaf4ff;font-weight:600}
+  #credits .cred .grp{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+    color:#6f9dc4;margin:0 0 6px}
+  #credits .cred + .cred{margin-top:12px;padding-top:11px;
+    border-top:1px solid rgba(120,176,224,.16)}
+  #credits .cred a{color:#8fc4ee;text-decoration:none;
+    border-bottom:1px solid rgba(124,183,232,.35)}
+  #credits .cred a:hover{color:#cfe6ff;border-bottom-color:rgba(160,208,255,.7)}
+  /* the repo address is printed, not linked: the page carries no absolute URL,
+     so it never needs the network to render (see the shell gate) */
+  #credits .cred .repo{color:#8fc4ee;user-select:all;
+    border-bottom:1px solid rgba(124,183,232,.35);word-break:break-all}
   #modal .legend,#about .legend{font-size:11px;line-height:1.85;color:#a9c2d8}
   /* one line per entry with the name in a fixed left column, so a description
      never butts against the name and any wrap stays in its own column */
@@ -698,6 +709,18 @@
         <p><b>In the open</b> The Uranian moons and Proteus are proxy surfaces
           derived from other bodies &mdash; stand-ins, not measurements of those
           worlds.</p>
+      </div>
+      <div class="cred">
+        <p class="grp">Built by</p>
+        <p><b>Matt</b> and <b>Slate</b> &mdash; a person and an AI agent on one repo
+          from one desk: a single RTX 3090 at home, no cluster and no cloud. One
+          decided what the page should say; the other measured it into being.</p>
+        <p><b>How</b> Nothing here is a round number. Orbits, sizes and albedos are
+          checked against JPL Horizons and SBDB, surfaces against NASA imagery,
+          and CI refuses to publish a page whose rebuilt bytes differ from the
+          source tree.</p>
+        <p><b>Source</b> <span class="repo">github.com/mcarterlab/solar-system</span>
+          &mdash; the whole build, its tools and its gates.</p>
       </div>
     </div>
   </div>

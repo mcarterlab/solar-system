@@ -24,6 +24,17 @@
   #credits .cred p{margin:0 0 9px;font-size:11px;line-height:1.7;color:#a9c2d8}
   #credits .cred p:last-child{margin:0}
   #credits .cred b{color:#eaf4ff;font-weight:600}
+  #credits .cred .grp{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+    color:#6f9dc4;margin:0 0 6px}
+  #credits .cred + .cred{margin-top:12px;padding-top:11px;
+    border-top:1px solid rgba(120,176,224,.16)}
+  #credits .cred a{color:#8fc4ee;text-decoration:none;
+    border-bottom:1px solid rgba(124,183,232,.35)}
+  #credits .cred a:hover{color:#cfe6ff;border-bottom-color:rgba(160,208,255,.7)}
+  /* the repo address is printed, not linked: the page carries no absolute URL,
+     so it never needs the network to render (see the shell gate) */
+  #credits .cred .repo{color:#8fc4ee;user-select:all;
+    border-bottom:1px solid rgba(124,183,232,.35);word-break:break-all}
   #modal .legend,#about .legend{font-size:11px;line-height:1.85;color:#a9c2d8}
   /* one line per entry with the name in a fixed left column, so a description
      never butts against the name and any wrap stays in its own column */
