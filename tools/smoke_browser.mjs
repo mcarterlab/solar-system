@@ -135,8 +135,16 @@ async function main() {
 
   const exceptions = events.filter(e => e.method === "Runtime.exceptionThrown")
     .map(e => e.params.exceptionDetails.text + " " + (e.params.exceptionDetails.exception?.description || ""));
-  const consoleErrors = events.filter(e => e.method === "Log.entryAdded" && e.params.entry.level === "error")
-    .map(e => e.params.entry.text);
+  // The daily weather archive and the live geostationary layer are OPTIONAL: the page
+  // degrades to the baked deck when they are absent, and a public clone never has them
+  // (the archive lives on the operator's D:, the live frames are regenerated every ten
+  // minutes). Their absence must not fail the smoke test - any OTHER console error must.
+  const OPTIONAL = ["assets/weather/manifest.json", "assets/weather-live/live.json",
+    "assets/weather-live/live_rgb.jpg", "assets/weather-live/live_alpha.png"];
+  const errEntries = events.filter(e => e.method === "Log.entryAdded" && e.params.entry.level === "error");
+  const optionalAbsent = errEntries.filter(e => OPTIONAL.some(o => String(e.params.entry.url || "").includes(o)));
+  const consoleErrors = errEntries.filter(e => !optionalAbsent.includes(e))
+    .map(e => e.params.entry.text + " [" + (e.params.entry.url || "no url") + "]");
 
   child.kill();
   srv.close();

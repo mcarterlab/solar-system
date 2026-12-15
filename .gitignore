@@ -1,6 +1,14 @@
-# 8k surface maps are a release asset, not repo content (tools/fetch_textures.py)
-assets/textures/8k_*.jpg
-assets/textures/8k_*.png
+# The 8k SURFACE MAPS are a release asset, not repo content (tools/fetch_textures.py
+# restores them). Listed one by one, not globbed: 8k_saturn_ring_alpha.png is only
+# 63 KB and the rings need it at every texture set, so it stays tracked.
+assets/textures/8k_earth_clouds.jpg
+assets/textures/8k_earth_daymap.jpg
+assets/textures/8k_earth_nightmap.jpg
+assets/textures/8k_jupiter.jpg
+assets/textures/8k_mars.jpg
+assets/textures/8k_mercury.jpg
+assets/textures/8k_moon.jpg
+assets/textures/8k_saturn.jpg
 
 # build + dev artefacts
 dist/
