@@ -1,0 +1,10 @@
+  html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;
+    font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+    color:#c9dcee;-webkit-text-size-adjust:100%}
+  #scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  #scene:active{cursor:grabbing}
+  .panel{position:fixed;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  #hud{top:0;left:0;padding:14px 18px;max-width:min(94vw,400px)}
+  #hud .kicker{font-size:10px;letter-spacing:.18em;color:#6f9dc4;text-transform:uppercase}
+  #hud h1{margin:2px 0 8px;font-size:15px;font-weight:600;letter-spacing:.02em;color:#eaf4ff}
+  #hud .unit{color:#8fb8d8;margin-bottom:4px;font-size:11.5px;line-height:1.45}

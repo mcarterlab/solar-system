@@ -1,0 +1,5 @@
+  /* leader: a real element, redrawn every frame from the limb to the badge edge, so
+     the badge can glide and the line stays attached while it moves */
+  .lbl .lead{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(140,190,235,0),rgba(140,190,235,.55));
+    transform-origin:0 0}

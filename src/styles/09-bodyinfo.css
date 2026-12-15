@@ -1,0 +1,4 @@
+  /* --- body list --- */
+  #rightcol{position:fixed;right:18px;top:0;bottom:0;padding:14px 0 18px;display:flex;
+    flex-direction:column;align-items:stretch;gap:10px;pointer-events:auto;
+    width:168px;box-sizing:border-box}

@@ -1,0 +1,11 @@
+  /* --- boot loader --- */
+  #boot{position:fixed;inset:0;z-index:9999;background:#05080c;color:#dbe9f7;
+    display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+  #boot.gone{opacity:0;pointer-events:none}
+  #boot .wrap{width:min(440px,82vw)}
+  #boot .bt{font-size:13px;letter-spacing:.42em;color:#eaf4ff;margin-bottom:20px}
+  #boot .row{display:flex;justify-content:space-between;font-size:11px;color:#8fb3cf;
+    letter-spacing:.06em;margin-bottom:7px}
+  #boot .bbar{height:3px;background:#16232f;border-radius:2px;overflow:hidden}
+  #boot .bbar i{display:block;height:100%;width:0;background:#7fc4ff;transition:width .3s ease}
+  #bootLog{margin-top:16px;font-size:10px;color:#5f7d94;line-height:1.7;height:104px;overflow:hidden}

@@ -1,0 +1,53 @@
+  /* --- options / legend modal --- */
+  #modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;
+    background:rgba(2,6,11,.62);backdrop-filter:blur(2px);pointer-events:auto}
+  #modal.on{display:grid}
+  #modal .card{width:min(430px,90vw);max-height:86vh;display:flex;flex-direction:column;
+    background:rgba(8,18,28,.97);border:1px solid #2b4a60;border-radius:8px;
+    box-shadow:0 18px 50px rgba(0,0,0,.6);text-shadow:none}
+  #modal .mh{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 12px 8px;border-bottom:1px solid rgba(60,95,125,.35)}
+  #modal .mh span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8fb8d8}
+  #modal .mh button{background:none;border:0;color:#8fa9c0;font-size:18px;line-height:1;
+    cursor:pointer;padding:0 2px}
+  #modal .mh button:hover{color:#eaf4ff}
+  #modal .tabs{display:flex;gap:2px;padding:8px 12px 0}
+  #modal .tab{flex:1;background:none;border:0;border-bottom:1px solid transparent;
+    color:#7d93a8;font:inherit;font-size:10.5px;letter-spacing:.08em;padding:5px 0 6px;
+    cursor:pointer;text-transform:uppercase}
+  #modal .tab.on{color:#eaf4ff;border-bottom-color:#7fc4ff}
+  #modal .pane{display:none;padding:12px}
+  #modal .pane.on{display:block}
+  #modal .legend{font-size:11px;line-height:1.85;color:#a9c2d8}
+  #modal .legend b{color:#eaf4ff;font-weight:600;display:inline-block;min-width:86px}
+  #modal .legend .grp{margin-top:10px;font-size:9px;letter-spacing:.15em;color:#6f9dc4;
+    text-transform:uppercase}
+  #modal select{width:100%;margin-top:8px;background:rgba(20,40,60,.62);border:1px solid #2b4a66;
+    color:#bcd6ee;font:inherit;font-size:11px;padding:5px 6px;border-radius:4px}
+  #moonBtn,#beltBtn,#expBtn{pointer-events:auto;background:rgba(30,60,90,.55);
+    border:1px solid #2b4a60;color:#cfe3f4;font:inherit;font-size:10.5px;letter-spacing:.04em;
+    padding:6px 9px;border-radius:4px;cursor:pointer;margin-bottom:8px;display:block;width:100%}
+  #moonBtn:hover,#beltBtn:hover,#expBtn:hover{background:rgba(45,85,120,.8)}
+  #expBtn{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:10px 0 0;letter-spacing:.06em}
+  #expBtn .v{color:#8fc2ea;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  #expBtn:hover .v{color:#dcecff}
+  #expBtn.true{background:rgba(92,62,30,.5);border-color:#6d5330;color:#f0d5b6}
+  #expBtn.true:hover{background:rgba(122,82,40,.72)}
+  #expBtn.true .v{color:#ffc98a}
+  #expBtn.eye{background:rgba(26,72,64,.5);border-color:#2f655b;color:#cfe7df}
+  #expBtn.eye:hover{background:rgba(34,96,84,.72)}
+  #expBtn.eye .v{color:#7fe0c8}
+  .brow{display:flex;align-items:baseline;gap:7px;width:100%;background:none;border:0;
+    padding:2px 0;font:inherit;font-size:11.5px;color:#8fa9c0;cursor:pointer;text-align:left;
+    text-shadow:0 1px 4px #000}
+  .brow:hover{color:#dcecff}
+  .brow .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;
+    flex:none;position:relative;top:-1px}
+  .brow .nm{flex:1}
+  .brow .rr{font-size:10.5px;opacity:.55;font-variant-numeric:tabular-nums}
+  .brow.on{color:#eaf4ff}
+  .brow.on .dot{background:#8fc2ea;opacity:1;box-shadow:0 0 6px rgba(143,194,234,.95)}
+  .brow.moon{padding-left:13px;font-size:10.5px}
+  .brow.moon .rr{opacity:.42}
+

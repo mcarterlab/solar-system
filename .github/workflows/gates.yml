@@ -1,0 +1,73 @@
+name: space-earth
+
+# The page is one committed HTML file built from src/. These gates exist because
+# the artefact and its sources must never disagree, and because the ephemeris is
+# a claim about JPL Horizons that has to stay true.
+
+on:
+  push:
+    paths:
+      - "./**"
+      - ".github/workflows/gates.yml"
+  pull_request:
+    paths:
+      - "./**"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: .
+
+jobs:
+  gates:
+    name: build, gates, ephemeris
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: build src/ -> index.html
+        run: python tools/build.py
+
+      - name: gates (rebuild byte-identical, fresh, shell, links, balance, budget, ephem)
+        run: python tools/check.py
+
+      - name: the committed artefact is the build output
+        run: |
+          git diff --exit-code -- index.html \
+            || { echo "::error::index.html is not the build output - run tools/build.py and commit it"; exit 1; }
+
+      - name: ephemeris vs JPL Horizons (per-body ceilings, 10 epochs)
+        run: node tools/test_ephemeris.mjs
+
+      - name: asteroid belt vs JPL Horizons (offline port of the page pipeline)
+        run: python tools/verify_belt_osc.py
+
+  browser:
+    name: browser smoke
+    # Boots the built page in headless Chromium over CDP - no playwright, no npm
+    # install. Catches the class of defect that only appears at runtime: a missing
+    # asset that makes the IIFE throw, a dead boot overlay, a console error. Needs
+    # the tracked asset tree; the 8k set is not tracked and is not needed to boot.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: chromium
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+      - name: serve and probe
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tools/smoke_browser.mjs

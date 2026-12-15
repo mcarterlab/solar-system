@@ -1,0 +1,9 @@
+  /* top-centre flight/scale readout: thrust on top, distance bar below it */
+  #topbar{position:fixed;top:9px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    pointer-events:none;z-index:6;text-align:center}
+  #topbar .rline{display:block}
+  #topbar #rlabel{text-align:center}
+  #flyreadout{font:11px/1.5 ui-monospace,Consolas,monospace;color:#9fc4e0;
+    text-shadow:0 1px 4px rgba(0,0,0,.9);display:none;text-align:center;white-space:nowrap}
+  #topbar #flyreadout{order:-1}

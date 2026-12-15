@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.bin binary
+*.zip binary
+
+# the product artefact is generated; keep it out of diff noise
+index.html -diff linguist-generated

@@ -1,0 +1,38 @@
+{
+ "_comment": "arcsecond ceilings for tools/test_ephemeris.mjs, derived by tools/bake_ceilings.mjs from the measured residuals against horizons-expected.json",
+ "rule": "ceil_to_0.05( max(1.5 x measured, measured + 0.25\") )",
+ "epochs": 10,
+ "measured_arcsec": {
+  "mercury": 0.173,
+  "venus": 0.143,
+  "earth": 0.155,
+  "mars": 0.22,
+  "jupiter": 0.646,
+  "saturn": 0.485,
+  "uranus": 2.342,
+  "neptune": 4.003,
+  "moon": 13.365
+ },
+ "worst_epoch": {
+  "earth": "1800-01-03",
+  "jupiter": "2199-12-29",
+  "mars": "2199-12-29",
+  "mercury": "2199-12-29",
+  "moon": "1800-01-03",
+  "neptune": "2199-12-29",
+  "saturn": "2199-12-29",
+  "uranus": "2199-12-29",
+  "venus": "1800-01-03"
+ },
+ "arcsec": {
+  "mercury": 0.45,
+  "venus": 0.4,
+  "earth": 0.45,
+  "mars": 0.5,
+  "jupiter": 1,
+  "saturn": 0.75,
+  "uranus": 3.55,
+  "neptune": 6.05,
+  "moon": 20.05
+ }
+}

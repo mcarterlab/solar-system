@@ -1,0 +1,9 @@
+  /* the two scroll columns live in one wrapper so mobile can set them side by side */
+  #lists{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:10px}
+  #bodies .hd{font-size:9.5px;letter-spacing:.15em;color:#6f9dc4;text-transform:uppercase;
+    margin-bottom:5px;text-shadow:0 1px 4px #000}
+  #beltlist{flex:1 1 50%;min-height:0;overflow-y:auto;text-align:right;scrollbar-width:thin;
+    scrollbar-color:rgba(120,176,224,.35) transparent;padding-top:2px}
+  #beltlist .hd{font-size:9.5px;letter-spacing:.15em;color:#6f9dc4;text-transform:uppercase;
+    margin-bottom:5px;text-shadow:0 1px 4px #000}
+

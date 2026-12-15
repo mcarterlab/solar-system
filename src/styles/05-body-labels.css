@@ -1,0 +1,13 @@
+  /* hide everything except the hide button itself */
+  body.ui-hidden #hud, body.ui-hidden #rightcol, body.ui-hidden #clock,
+  body.ui-hidden #labels, body.ui-hidden #topbar, body.ui-hidden #credits,
+  body.ui-hidden #gearBtn, body.ui-hidden #clockIconBtn,
+  body.ui-hidden #beltIconBtn{display:none!important}
+  #hint{right:18px;bottom:18px;font-size:10.5px;color:#5f7488;text-align:right;line-height:1.6}
+  #moonBtn,#beltBtn{pointer-events:auto;background:rgba(30,60,90,.55);
+    border:1px solid #2b4a60;color:#cfe3f4;font-size:10.5px;letter-spacing:.04em;
+    padding:5px 9px;border-radius:4px;cursor:pointer;margin-top:6px;display:block;width:100%}
+  #moonBtn:hover,#beltBtn:hover{background:rgba(45,85,120,.8)}
+  #err{position:fixed;inset:0;display:none;place-items:center;color:#ff9a9a;font-size:13px;padding:24px;text-align:center}
+  @media (max-height:700px){#hud{font-size:11px;padding:10px 14px}}
+

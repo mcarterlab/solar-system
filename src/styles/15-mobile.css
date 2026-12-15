@@ -1,0 +1,38 @@
+  /* ---- mobile: the desktop HUD is fixed for a wide screen; at phone width the
+     top-left readout and the right-hand column stack on top of each other. Mobile
+     model: the column (#rightcol) becomes a bottom sheet. Tap the handle bar to
+     raise/lower it; picking a body lowers it automatically. No DOM is duplicated —
+     #bodies and #beltlist stay where they are, only the column is re-skinned. */
+  #rcHandle{display:none}
+  #hudHandle{display:none}
+  #clockIconBtn{display:none}
+  @media (max-width:720px){
+    #rightcol{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62vh;
+      padding:0 14px 18px;background:rgba(6,12,20,.9);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      border-top:1px solid rgba(95,155,205,.4);
+      transform:translateY(calc(100% - 42px));
+      transition:transform .28s ease;
+      z-index:55}
+    body.sheet-open #rightcol{transform:translateY(0)}
+    #rcHandle{display:flex;flex:none;height:42px;align-items:center;
+      justify-content:center;gap:9px;cursor:pointer;pointer-events:auto;
+      user-select:none;-webkit-user-select:none;
+      margin:0 -14px;padding:0 14px;
+      background:rgba(10,20,32,.7);border-bottom:1px solid rgba(95,155,205,.25)}
+    #rcHandle span{font-size:9px;letter-spacing:.22em;color:#6f9dc4;text-transform:uppercase}
+    #rcHandle i{flex:1;height:1px;background:rgba(95,155,205,.3)}
+    #rcHandle svg{width:14px;height:14px;display:block;color:#9fc3e2;
+      transition:transform .28s ease}
+    body.sheet-open #rcHandle svg{transform:rotate(180deg)}
+    #rightcol #lists{flex-direction:row;gap:14px}
+    #rightcol #bodies,#rightcol #beltlist{flex:1 1 0;width:auto;min-width:0;min-height:0;
+      overflow-y:auto;text-align:left;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #rightcol #bodies::-webkit-scrollbar,#rightcol #beltlist::-webkit-scrollbar{display:none}
+    #rightcol .brow{padding:8px 2px;font-size:12.5px}
+    #aimbar{text-align:left;gap:7px}
+    #aimbar label{justify-content:flex-start;font-size:12px}
+    #aimbar select{font-size:12.5px;padding:6px 5px;max-width:none}
+    #hud{max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:none}
+    #hud::-webkit-scrollbar{display:none}
+    #dock{bottom:52px}

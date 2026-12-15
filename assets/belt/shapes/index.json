@@ -1,0 +1,6065 @@
+{
+"1": {
+"albedo": 0.0923,
+"albedo_scale": 0.431501,
+"diam_km": 939.4,
+"hi": {
+"file": "shapes/0001.hi.bin",
+"tris": 27649,
+"verts": 13827
+},
+"lo": {
+"file": "shapes/0001.lo.bin",
+"tris": 5953,
+"verts": 2977
+},
+"map_size": [
+4096,
+2048
+],
+"map_src": "NASA/JPL/DLR Dawn FC global mosaic, 20 ppd",
+"mean_linear_luma": 0.213904,
+"mesh_aspect": [
+1.0,
+0.997166,
+0.928581
+],
+"scale_delta": 0.999969,
+"source": {
+"file": "ceres/CERES_SPC181019_0128.ICQ.obj",
+"kind": "pds",
+"licence": "NASA PDS, public domain",
+"url": "https://sbn.psi.edu/pds/shape-models/files/ceres/CERES_SPC181019_0128.ICQ.obj"
+},
+"spin_beta": null,
+"spin_h": 9.07417,
+"spin_lambda": null,
+"spin_period_h": null,
+"src_D_km": 939.429,
+"src_aspect": [
+1.0,
+0.997073,
+0.92873
+],
+"texture": "textures/ceres_4096.jpg",
+"tier": "A",
+"tris_src": 196608
+},
+"10": {
+"albedo": 0.0586,
+"diam_km": 407.12,
+"lo": {
+"file": "shapes/0010.lo.bin",
+"tris": 3200,
+"verts": 1602
+},
+"mesh_aspect": [
+1.0,
+0.943706,
+0.940505
+],
+"scale_delta": 0.938585,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4392,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4392"
+},
+"spin_beta": -29.0,
+"spin_h": 13.828,
+"spin_lambda": 307.0,
+"spin_period_h": 13.82559,
+"src_D_km": 433.759,
+"src_aspect": [
+1.0,
+0.943706,
+0.940505
+],
+"tier": "B",
+"tris_src": 3200
+},
+"1021": {
+"albedo": 0.0433,
+"diam_km": 100.765,
+"lo": {
+"file": "shapes/1021.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.901252,
+0.811861
+],
+"scale_delta": 81.216182,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 862,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/862"
+},
+"spin_beta": 22.0,
+"spin_h": 12.155,
+"spin_lambda": 32.0,
+"spin_period_h": 12.15186,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.901252,
+0.811861
+],
+"tier": "B",
+"tris_src": 2040
+},
+"104": {
+"albedo": 0.037,
+"diam_km": 136.553,
+"lo": {
+"file": "shapes/0104.lo.bin",
+"tris": 2024,
+"verts": 1014
+},
+"mesh_aspect": [
+1.0,
+0.904294,
+0.843915
+],
+"scale_delta": 110.061174,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 798,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/798"
+},
+"spin_beta": -4.0,
+"spin_h": 8.984,
+"spin_lambda": 292.0,
+"spin_period_h": 8.98059,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.904294,
+0.843915
+],
+"tier": "B",
+"tris_src": 2024
+},
+"106": {
+"albedo": 0.0322,
+"diam_km": 207.869,
+"lo": {
+"file": "shapes/0106.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.996062,
+0.814721
+],
+"scale_delta": 167.541568,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5943,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5943"
+},
+"spin_beta": 12.0,
+"spin_h": 16.21,
+"spin_lambda": 57.0,
+"spin_period_h": 16.2126,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.996062,
+0.814721
+],
+"tier": "B",
+"tris_src": 2040
+},
+"1093": {
+"albedo": 0.0314,
+"diam_km": 116.73,
+"lo": {
+"file": "shapes/1093.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.897886,
+0.721791
+],
+"scale_delta": 94.08391,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16543,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16543"
+},
+"spin_beta": 2.0,
+"spin_h": 19.67,
+"spin_lambda": 96.0,
+"spin_period_h": 19.7034,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.897886,
+0.721791
+],
+"tier": "B",
+"tris_src": 1144
+},
+"11": {
+"albedo": 0.1758,
+"diam_km": 142.887,
+"lo": {
+"file": "shapes/0011.lo.bin",
+"tris": 1152,
+"verts": 578
+},
+"mesh_aspect": [
+1.0,
+0.954204,
+0.881033
+],
+"scale_delta": 0.963808,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5908,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5908"
+},
+"spin_beta": 16.0,
+"spin_h": 13.7204,
+"spin_lambda": 312.0,
+"spin_period_h": 13.72205,
+"src_D_km": 148.253,
+"src_aspect": [
+1.0,
+0.954204,
+0.881033
+],
+"tier": "B",
+"tris_src": 1152
+},
+"111": {
+"albedo": 0.0575,
+"diam_km": 126.344,
+"lo": {
+"file": "shapes/0111.lo.bin",
+"tris": 1120,
+"verts": 562
+},
+"mesh_aspect": [
+1.0,
+0.955561,
+0.886451
+],
+"scale_delta": 101.832758,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16350,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16350"
+},
+"spin_beta": 36.0,
+"spin_h": 22.072,
+"spin_lambda": 25.0,
+"spin_period_h": 22.0665,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.955561,
+0.886451
+],
+"tier": "B",
+"tris_src": 1120
+},
+"117": {
+"albedo": 0.0222,
+"diam_km": 208.974,
+"lo": {
+"file": "shapes/0117.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.90981,
+0.636653
+],
+"scale_delta": 168.432194,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 839,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/839"
+},
+"spin_beta": -57.0,
+"spin_h": 9.127,
+"spin_lambda": 323.0,
+"spin_period_h": 9.12418,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.90981,
+0.636653
+],
+"tier": "B",
+"tris_src": 2040
+},
+"12": {
+"albedo": 0.1603,
+"diam_km": 115.087,
+"lo": {
+"file": "shapes/0012.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.82312,
+0.591405
+],
+"scale_delta": 0.995035,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1840,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1840"
+},
+"spin_beta": -28.0,
+"spin_h": 8.6599,
+"spin_lambda": 178.0,
+"spin_period_h": 8.66034,
+"src_D_km": 115.661,
+"src_aspect": [
+1.0,
+0.82312,
+0.591405
+],
+"tier": "B",
+"tris_src": 800
+},
+"120": {
+"albedo": 0.0567,
+"diam_km": 155.132,
+"lo": {
+"file": "shapes/0120.lo.bin",
+"tris": 2032,
+"verts": 1018
+},
+"mesh_aspect": [
+1.0,
+0.908689,
+0.696977
+],
+"scale_delta": 125.035766,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 944,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/944"
+},
+"spin_beta": 55.0,
+"spin_h": 46.551,
+"spin_lambda": 82.0,
+"spin_period_h": 46.5504,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.908689,
+0.696977
+],
+"tier": "B",
+"tris_src": 2032
+},
+"127": {
+"albedo": 0.0455,
+"diam_km": 122.0,
+"lo": {
+"file": "shapes/0127.lo.bin",
+"tris": 1986,
+"verts": 995
+},
+"mesh_aspect": [
+1.0,
+0.942818,
+0.678135
+],
+"scale_delta": 98.331511,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 445,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/445"
+},
+"spin_beta": -70.0,
+"spin_h": 12.7988,
+"spin_lambda": 261.0,
+"spin_period_h": 12.79954,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.942818,
+0.678135
+],
+"tier": "B",
+"tris_src": 1986
+},
+"128": {
+"albedo": 0.0567,
+"diam_km": 162.515,
+"map": null,
+"shape": null,
+"spin_h": 38.9325,
+"tier": "C"
+},
+"129": {
+"albedo": 0.2152,
+"diam_km": 113.0,
+"lo": {
+"file": "shapes/0129.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.800243,
+0.774924
+],
+"scale_delta": 0.957627,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 159,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/159"
+},
+"spin_beta": 58.0,
+"spin_h": 4.9572,
+"spin_lambda": 207.0,
+"spin_period_h": 4.957154,
+"src_D_km": 118.0,
+"src_aspect": [
+1.0,
+0.800243,
+0.774924
+],
+"tier": "B",
+"tris_src": 2040
+},
+"13": {
+"albedo": 0.0734,
+"diam_km": 202.636,
+"lo": {
+"file": "shapes/0013.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.900001,
+0.60478
+],
+"scale_delta": 0.999518,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1828,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1828"
+},
+"spin_beta": 34.0,
+"spin_h": 7.045,
+"spin_lambda": 54.0,
+"spin_period_h": 7.046671,
+"src_D_km": 202.734,
+"src_aspect": [
+1.0,
+0.900001,
+0.60478
+],
+"tier": "B",
+"tris_src": 800
+},
+"130": {
+"albedo": 0.0562,
+"diam_km": 180.652,
+"lo": {
+"file": "shapes/0130.lo.bin",
+"tris": 3192,
+"verts": 1598
+},
+"mesh_aspect": [
+1.0,
+0.79596,
+0.710043
+],
+"scale_delta": 0.945822,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 160,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/160"
+},
+"spin_beta": -88.0,
+"spin_h": 5.225,
+"spin_lambda": 64.0,
+"spin_period_h": 5.224664,
+"src_D_km": 191.0,
+"src_aspect": [
+1.0,
+0.79596,
+0.710043
+],
+"tier": "B",
+"tris_src": 3192
+},
+"134": {
+"albedo": 0.0395,
+"diam_km": 108.0,
+"lo": {
+"file": "shapes/0134.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.954736,
+0.674298
+],
+"scale_delta": 87.047568,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5977,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5977"
+},
+"spin_beta": 7.0,
+"spin_h": 17.196,
+"spin_lambda": 276.0,
+"spin_period_h": 17.1892,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.954736,
+0.674298
+],
+"tier": "B",
+"tris_src": 2040
+},
+"137": {
+"albedo": 0.0497,
+"diam_km": 128.678,
+"lo": {
+"file": "shapes/0137.lo.bin",
+"tris": 2038,
+"verts": 1021
+},
+"mesh_aspect": [
+1.0,
+0.967249,
+0.8693
+],
+"scale_delta": 103.713951,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5984,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5984"
+},
+"spin_beta": 13.0,
+"spin_h": 25.676,
+"spin_lambda": 355.0,
+"spin_period_h": 25.6736,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.967249,
+0.8693
+],
+"tier": "B",
+"tris_src": 2038
+},
+"139": {
+"albedo": 0.047,
+"diam_km": 151.116,
+"lo": {
+"file": "shapes/0139.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.865706,
+0.831532
+],
+"scale_delta": 121.798881,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5986,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5986"
+},
+"spin_beta": -1.0,
+"spin_h": 20.991,
+"spin_lambda": 96.0,
+"spin_period_h": 20.9846,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.865706,
+0.831532
+],
+"tier": "B",
+"tris_src": 2040
+},
+"14": {
+"albedo": 0.1834,
+"diam_km": 152.0,
+"lo": {
+"file": "shapes/0014.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.988941,
+0.942099
+],
+"scale_delta": 0.993604,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1842,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1842"
+},
+"spin_beta": -15.0,
+"spin_h": 15.028,
+"spin_lambda": 91.0,
+"spin_period_h": 15.02987,
+"src_D_km": 152.978,
+"src_aspect": [
+1.0,
+0.988941,
+0.942099
+],
+"tier": "B",
+"tris_src": 800
+},
+"140": {
+"albedo": 0.0611,
+"diam_km": 109.79,
+"lo": {
+"file": "shapes/0140.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.940897,
+0.707384
+],
+"scale_delta": 88.490294,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5988,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5988"
+},
+"spin_beta": -27.0,
+"spin_h": 34.445,
+"spin_lambda": 265.0,
+"spin_period_h": 34.398,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.940897,
+0.707384
+],
+"tier": "B",
+"tris_src": 2040
+},
+"141": {
+"albedo": 0.0565,
+"diam_km": 117.916,
+"lo": {
+"file": "shapes/0141.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.928941,
+0.797318
+],
+"scale_delta": 95.039818,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16353,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16353"
+},
+"spin_beta": 47.0,
+"spin_h": 19.87,
+"spin_lambda": 335.0,
+"spin_period_h": 19.8824,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.928941,
+0.797318
+],
+"tier": "B",
+"tris_src": 1144
+},
+"144": {
+"albedo": 0.0525,
+"diam_km": 142.38,
+"lo": {
+"file": "shapes/0144.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.961307,
+0.775143
+],
+"scale_delta": 0.995466,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1824,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1824"
+},
+"spin_beta": 63.0,
+"spin_h": 13.819,
+"spin_lambda": 251.0,
+"spin_period_h": 13.82517,
+"src_D_km": 143.028,
+"src_aspect": [
+1.0,
+0.961307,
+0.775143
+],
+"tier": "B",
+"tris_src": 800
+},
+"145": {
+"albedo": 0.0472,
+"diam_km": 127.783,
+"map": null,
+"shape": null,
+"spin_h": 15.071,
+"tier": "C"
+},
+"146": {
+"albedo": 0.0274,
+"diam_km": 160.31,
+"lo": {
+"file": "shapes/0146.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.966301,
+0.88801
+],
+"scale_delta": 1.041554,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1837,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1837"
+},
+"spin_beta": -41.0,
+"spin_h": 18.557,
+"spin_lambda": 304.0,
+"spin_period_h": 18.5538,
+"src_D_km": 153.914,
+"src_aspect": [
+1.0,
+0.966301,
+0.88801
+],
+"tier": "B",
+"tris_src": 800
+},
+"147": {
+"albedo": 0.0325,
+"diam_km": 132.93,
+"lo": {
+"file": "shapes/0147.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.822579,
+0.690072
+],
+"scale_delta": 107.141049,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 558,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/558"
+},
+"spin_beta": 15.0,
+"spin_h": 7.8528,
+"spin_lambda": 269.0,
+"spin_period_h": 7.85232,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.822579,
+0.690072
+],
+"tier": "B",
+"tris_src": 2040
+},
+"15": {
+"albedo": 0.2235,
+"diam_km": 231.689,
+"lo": {
+"file": "shapes/0015.lo.bin",
+"tris": 2038,
+"verts": 1021
+},
+"mesh_aspect": [
+1.0,
+0.883862,
+0.732568
+],
+"scale_delta": 0.912161,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 112,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/112"
+},
+"spin_beta": -67.0,
+"spin_h": 6.083,
+"spin_lambda": 3.0,
+"spin_period_h": 6.082753,
+"src_D_km": 254.0,
+"src_aspect": [
+1.0,
+0.883862,
+0.732568
+],
+"tier": "B",
+"tris_src": 2038
+},
+"150": {
+"albedo": 0.046,
+"diam_km": 119.128,
+"lo": {
+"file": "shapes/0150.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.937098,
+0.803564
+],
+"scale_delta": 96.016691,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1186,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1186"
+},
+"spin_beta": 22.0,
+"spin_h": 8.1347,
+"spin_lambda": 177.0,
+"spin_period_h": 8.13456,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.937098,
+0.803564
+],
+"tier": "B",
+"tris_src": 2040
+},
+"154": {
+"albedo": 0.0415,
+"diam_km": 192.611,
+"lo": {
+"file": "shapes/0154.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.92793,
+0.821243
+],
+"scale_delta": 155.243693,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 940,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/940"
+},
+"spin_beta": 34.0,
+"spin_h": 25.224,
+"spin_lambda": 28.0,
+"spin_period_h": 25.2285,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.92793,
+0.821243
+],
+"tier": "B",
+"tris_src": 2040
+},
+"156": {
+"albedo": 0.026,
+"diam_km": 143.346,
+"lo": {
+"file": "shapes/0156.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.842153,
+0.817158
+],
+"scale_delta": 115.536295,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4644,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4644"
+},
+"spin_beta": 15.0,
+"spin_h": 22.132,
+"spin_lambda": 22.0,
+"spin_period_h": 22.1157,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.842153,
+0.817158
+],
+"tier": "B",
+"tris_src": 1144
+},
+"159": {
+"albedo": 0.0554,
+"diam_km": 125.236,
+"lo": {
+"file": "shapes/0159.lo.bin",
+"tris": 2002,
+"verts": 1003
+},
+"mesh_aspect": [
+1.0,
+0.910998,
+0.80002
+],
+"scale_delta": 0.894543,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1869,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1869"
+},
+"spin_beta": 68.0,
+"spin_h": 24.476,
+"spin_lambda": 139.0,
+"spin_period_h": 24.47869,
+"src_D_km": 140.0,
+"src_aspect": [
+1.0,
+0.910998,
+0.80002
+],
+"tier": "B",
+"tris_src": 2002
+},
+"16": {
+"albedo": 0.1187,
+"diam_km": 222.0,
+"lo": {
+"file": "shapes/0016.lo.bin",
+"tris": 1352,
+"verts": 678
+},
+"mesh_aspect": [
+1.0,
+0.846721,
+0.581161
+],
+"scale_delta": 0.992449,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1806,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1806"
+},
+"spin_beta": -10.0,
+"spin_h": 4.196,
+"spin_lambda": 36.0,
+"spin_period_h": 4.195948,
+"src_D_km": 223.689,
+"src_aspect": [
+1.0,
+0.846721,
+0.581161
+],
+"tier": "B",
+"tris_src": 1352
+},
+"164": {
+"albedo": 0.0546,
+"diam_km": 100.254,
+"lo": {
+"file": "shapes/0164.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.866401,
+0.829562
+],
+"scale_delta": 80.80432,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1021,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1021"
+},
+"spin_beta": -10.0,
+"spin_h": 13.66,
+"spin_lambda": 54.0,
+"spin_period_h": 13.6638,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.866401,
+0.829562
+],
+"tier": "B",
+"tris_src": 2040
+},
+"165": {
+"albedo": 0.0409,
+"diam_km": 180.083,
+"lo": {
+"file": "shapes/0165.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.983189,
+0.946728
+],
+"scale_delta": 1.017617,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1809,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1809"
+},
+"spin_beta": 31.0,
+"spin_h": 7.226,
+"spin_lambda": 180.0,
+"spin_period_h": 7.22439,
+"src_D_km": 176.965,
+"src_aspect": [
+1.0,
+0.983189,
+0.946728
+],
+"tier": "B",
+"tris_src": 800
+},
+"171": {
+"albedo": 0.0365,
+"diam_km": 130.808,
+"lo": {
+"file": "shapes/0171.lo.bin",
+"tris": 2030,
+"verts": 1017
+},
+"mesh_aspect": [
+1.0,
+0.854484,
+0.821206
+],
+"scale_delta": 105.430723,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1170,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1170"
+},
+"spin_beta": 23.0,
+"spin_h": 6.66535,
+"spin_lambda": 329.0,
+"spin_period_h": 6.664541,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.854484,
+0.821206
+],
+"tier": "B",
+"tris_src": 2030
+},
+"173": {
+"albedo": 0.0765,
+"diam_km": 125.821,
+"lo": {
+"file": "shapes/0173.lo.bin",
+"tris": 3528,
+"verts": 1766
+},
+"mesh_aspect": [
+1.0,
+0.928258,
+0.700524
+],
+"scale_delta": 0.871765,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5913,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5913"
+},
+"spin_beta": -17.0,
+"spin_h": 6.15,
+"spin_lambda": 28.0,
+"spin_period_h": 6.110939,
+"src_D_km": 144.329,
+"src_aspect": [
+1.0,
+0.928258,
+0.700524
+],
+"tier": "B",
+"tris_src": 3528
+},
+"176": {
+"albedo": 0.0668,
+"diam_km": 106.976,
+"lo": {
+"file": "shapes/0176.lo.bin",
+"tris": 2012,
+"verts": 1008
+},
+"mesh_aspect": [
+1.0,
+0.894805,
+0.500766
+],
+"scale_delta": 86.222229,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1339,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1339"
+},
+"spin_beta": 79.0,
+"spin_h": 11.2877,
+"spin_lambda": 156.0,
+"spin_period_h": 11.28783,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.894805,
+0.500766
+],
+"tier": "B",
+"tris_src": 2012
+},
+"18": {
+"albedo": 0.2614,
+"diam_km": 139.594,
+"lo": {
+"file": "shapes/0018.lo.bin",
+"tris": 1152,
+"verts": 578
+},
+"mesh_aspect": [
+1.0,
+0.936981,
+0.890312
+],
+"scale_delta": 0.988612,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5911,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5911"
+},
+"spin_beta": 19.0,
+"spin_h": 11.57,
+"spin_lambda": 12.0,
+"spin_period_h": 11.57031,
+"src_D_km": 141.202,
+"src_aspect": [
+1.0,
+0.936981,
+0.890312
+],
+"tier": "B",
+"tris_src": 1152
+},
+"181": {
+"albedo": 0.0792,
+"diam_km": 115.383,
+"lo": {
+"file": "shapes/0181.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.980978,
+0.870444
+],
+"scale_delta": 92.998238,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16364,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16364"
+},
+"spin_beta": 27.0,
+"spin_h": 52.23,
+"spin_lambda": 238.0,
+"spin_period_h": 62.137,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.980978,
+0.870444
+],
+"tier": "B",
+"tris_src": 1144
+},
+"185": {
+"albedo": 0.0614,
+"diam_km": 160.464,
+"lo": {
+"file": "shapes/0185.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.959104,
+0.948526
+],
+"scale_delta": 129.333343,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16366,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16366"
+},
+"spin_beta": 27.0,
+"spin_h": 21.797,
+"spin_lambda": 338.0,
+"spin_period_h": 21.8044,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.959104,
+0.948526
+],
+"tier": "B",
+"tris_src": 1144
+},
+"187": {
+"albedo": 0.0365,
+"diam_km": 147.294,
+"lo": {
+"file": "shapes/0187.lo.bin",
+"tris": 1800,
+"verts": 902
+},
+"mesh_aspect": [
+1.0,
+0.978444,
+0.798974
+],
+"scale_delta": 1.043944,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5914,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5914"
+},
+"spin_beta": -80.0,
+"spin_h": 10.67,
+"spin_lambda": 115.0,
+"spin_period_h": 10.66703,
+"src_D_km": 141.094,
+"src_aspect": [
+1.0,
+0.978444,
+0.798974
+],
+"tier": "B",
+"tris_src": 1800
+},
+"19": {
+"albedo": 0.0446,
+"diam_km": 200.0,
+"lo": {
+"file": "shapes/0019.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.860518,
+0.805708
+],
+"scale_delta": 0.952381,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 117,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/117"
+},
+"spin_beta": 57.0,
+"spin_h": 7.4432,
+"spin_lambda": 98.0,
+"spin_period_h": 7.443224,
+"src_D_km": 210.0,
+"src_aspect": [
+1.0,
+0.860518,
+0.805708
+],
+"tier": "B",
+"tris_src": 2040
+},
+"194": {
+"albedo": 0.0499,
+"diam_km": 161.667,
+"lo": {
+"file": "shapes/0194.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.966282,
+0.913198
+],
+"scale_delta": 130.302954,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16369,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16369"
+},
+"spin_beta": 20.0,
+"spin_h": 15.679,
+"spin_lambda": 343.0,
+"spin_period_h": 15.6763,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.966282,
+0.913198
+],
+"tier": "B",
+"tris_src": 1144
+},
+"196": {
+"albedo": 0.1732,
+"diam_km": 144.626,
+"lo": {
+"file": "shapes/0196.lo.bin",
+"tris": 3190,
+"verts": 1597
+},
+"mesh_aspect": [
+1.0,
+0.950067,
+0.785666
+],
+"scale_delta": 116.56798,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 179,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/179"
+},
+"spin_beta": -49.0,
+"spin_h": 8.334,
+"spin_lambda": 276.0,
+"spin_period_h": 8.332827,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.950067,
+0.785666
+],
+"tier": "B",
+"tris_src": 3190
+},
+"2": {
+"albedo": 0.1509,
+"diam_km": 513.0,
+"lo": {
+"file": "shapes/0002.lo.bin",
+"tris": 3200,
+"verts": 1602
+},
+"mesh_aspect": [
+1.0,
+0.935488,
+0.773403
+],
+"scale_delta": 1.000549,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4395,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4395"
+},
+"spin_beta": -15.0,
+"spin_h": 7.8132214,
+"spin_lambda": 42.0,
+"spin_period_h": 7.81322,
+"src_D_km": 512.719,
+"src_aspect": [
+1.0,
+0.935488,
+0.773403
+],
+"tier": "B",
+"tris_src": 3200
+},
+"20": {
+"albedo": 0.2323,
+"diam_km": 135.68,
+"lo": {
+"file": "shapes/0020.lo.bin",
+"tris": 3192,
+"verts": 1598
+},
+"mesh_aspect": [
+1.0,
+0.877914,
+0.570687
+],
+"scale_delta": 109.357546,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 119,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/119"
+},
+"spin_beta": 40.0,
+"spin_h": 8.098,
+"spin_lambda": 360.0,
+"spin_period_h": 8.09902,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.877914,
+0.570687
+],
+"tier": "B",
+"tris_src": 3192
+},
+"200": {
+"albedo": 0.0447,
+"diam_km": 128.301,
+"lo": {
+"file": "shapes/0200.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.969716,
+0.877081
+],
+"scale_delta": 103.41009,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16374,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16374"
+},
+"spin_beta": 40.0,
+"spin_h": 37.394,
+"spin_lambda": 325.0,
+"spin_period_h": 37.4026,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.969716,
+0.877081
+],
+"tier": "B",
+"tris_src": 1144
+},
+"203": {
+"albedo": 0.0308,
+"diam_km": 124.592,
+"lo": {
+"file": "shapes/0203.lo.bin",
+"tris": 1112,
+"verts": 558
+},
+"mesh_aspect": [
+1.0,
+0.981306,
+0.783222
+],
+"scale_delta": 100.420652,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16376,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16376"
+},
+"spin_beta": 50.0,
+"spin_h": 24.052,
+"spin_lambda": 136.0,
+"spin_period_h": 24.0487,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.981306,
+0.783222
+],
+"tier": "B",
+"tris_src": 1112
+},
+"206": {
+"albedo": 0.0374,
+"diam_km": 113.0,
+"lo": {
+"file": "shapes/0206.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.908524,
+0.89938
+],
+"scale_delta": 91.077543,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 3217,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/3217"
+},
+"spin_beta": 43.0,
+"spin_h": 11.122,
+"spin_lambda": 250.0,
+"spin_period_h": 11.11129,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.908524,
+0.89938
+],
+"tier": "B",
+"tris_src": 1144
+},
+"209": {
+"albedo": 0.0264,
+"diam_km": 179.008,
+"lo": {
+"file": "shapes/0209.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.854097,
+0.609165
+],
+"scale_delta": 144.279734,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 3660,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/3660"
+},
+"spin_beta": -34.0,
+"spin_h": 5.7366,
+"spin_lambda": 43.0,
+"spin_period_h": 5.7356,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.854097,
+0.609165
+],
+"tier": "B",
+"tris_src": 1144
+},
+"211": {
+"albedo": 0.0575,
+"diam_km": 141.125,
+"lo": {
+"file": "shapes/0211.lo.bin",
+"tris": 1136,
+"verts": 570
+},
+"mesh_aspect": [
+1.0,
+0.953877,
+0.913532
+],
+"scale_delta": 113.746178,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16379,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16379"
+},
+"spin_beta": -32.0,
+"spin_h": 18.365,
+"spin_lambda": 337.0,
+"spin_period_h": 18.371,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.953877,
+0.913532
+],
+"tier": "B",
+"tris_src": 1136
+},
+"212": {
+"albedo": 0.039,
+"diam_km": 136.12,
+"lo": {
+"file": "shapes/0212.lo.bin",
+"tris": 2024,
+"verts": 1014
+},
+"mesh_aspect": [
+1.0,
+0.906437,
+0.82859
+],
+"scale_delta": 109.712175,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1092,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1092"
+},
+"spin_beta": -33.0,
+"spin_h": 10.283,
+"spin_lambda": 220.0,
+"spin_period_h": 10.28414,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.906437,
+0.82859
+],
+"tier": "B",
+"tris_src": 2024
+},
+"216": {
+"albedo": 0.1846,
+"diam_km": 122.0,
+"lo": {
+"file": "shapes/0216.lo.bin",
+"tris": 4092,
+"verts": 2048
+},
+"mesh_aspect": [
+1.0,
+0.431411,
+0.375558
+],
+"scale_delta": 1.102819,
+"source": {
+"file": "RADAR/216kleopatra.tab.obj",
+"kind": "pds",
+"licence": "NASA PDS, public domain",
+"url": "https://sbn.psi.edu/pds/shape-models/files/RADAR/216kleopatra.tab.obj"
+},
+"spin_beta": null,
+"spin_h": 5.385,
+"spin_lambda": null,
+"spin_period_h": null,
+"src_D_km": 110.626,
+"src_aspect": [
+1.0,
+0.431411,
+0.375558
+],
+"tier": "B",
+"tris_src": 4092
+},
+"22": {
+"albedo": 0.121,
+"diam_km": 167.536,
+"lo": {
+"file": "shapes/0022.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.757276,
+0.595548
+],
+"scale_delta": 1.069813,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1827,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1827"
+},
+"spin_beta": 2.0,
+"spin_h": 4.1483,
+"spin_lambda": 196.0,
+"spin_period_h": 4.1482,
+"src_D_km": 156.603,
+"src_aspect": [
+1.0,
+0.757276,
+0.595548
+],
+"tier": "B",
+"tris_src": 800
+},
+"227": {
+"albedo": 0.0256,
+"diam_km": 123.891,
+"lo": {
+"file": "shapes/0227.lo.bin",
+"tris": 2584,
+"verts": 1294
+},
+"mesh_aspect": [
+1.0,
+0.948313,
+0.92159
+],
+"scale_delta": 1.147139,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1874,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1874"
+},
+"spin_beta": -1.0,
+"spin_h": 26.468,
+"spin_lambda": 272.0,
+"spin_period_h": 26.4613,
+"src_D_km": 108.0,
+"src_aspect": [
+1.0,
+0.948313,
+0.92159
+],
+"tier": "B",
+"tris_src": 2584
+},
+"23": {
+"albedo": 0.2249,
+"diam_km": 107.53,
+"lo": {
+"file": "shapes/0023.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.956653,
+0.821934
+],
+"scale_delta": 1.004953,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 123,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/123"
+},
+"spin_beta": -69.0,
+"spin_h": 12.312,
+"spin_lambda": 343.0,
+"spin_period_h": 12.31241,
+"src_D_km": 107.0,
+"src_aspect": [
+1.0,
+0.956653,
+0.821934
+],
+"tier": "B",
+"tris_src": 2040
+},
+"230": {
+"albedo": 0.152,
+"diam_km": 111.332,
+"lo": {
+"file": "shapes/0230.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.961645,
+0.895383
+],
+"scale_delta": 0.968104,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 185,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/185"
+},
+"spin_beta": 27.0,
+"spin_h": 24.0055,
+"spin_lambda": 74.0,
+"spin_period_h": 23.9845,
+"src_D_km": 115.0,
+"src_aspect": [
+1.0,
+0.961645,
+0.895383
+],
+"tier": "B",
+"tris_src": 2040
+},
+"238": {
+"albedo": 0.0443,
+"diam_km": 155.659,
+"lo": {
+"file": "shapes/0238.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.971935,
+0.753434
+],
+"scale_delta": 125.460533,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 3845,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/3845"
+},
+"spin_beta": 20.0,
+"spin_h": 8.8749,
+"spin_lambda": 84.0,
+"spin_period_h": 8.87274,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.971935,
+0.753434
+],
+"tier": "B",
+"tris_src": 1144
+},
+"24": {
+"albedo": 0.0588,
+"diam_km": 198.0,
+"lo": {
+"file": "shapes/0024.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.969749,
+0.745632
+],
+"scale_delta": 0.951259,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5916,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5916"
+},
+"spin_beta": 73.0,
+"spin_h": 8.374,
+"spin_lambda": 146.0,
+"spin_period_h": 8.37419,
+"src_D_km": 208.145,
+"src_aspect": [
+1.0,
+0.969749,
+0.745632
+],
+"tier": "B",
+"tris_src": 800
+},
+"241": {
+"albedo": 0.0501,
+"diam_km": 168.9,
+"lo": {
+"file": "shapes/0241.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.967144,
+0.886495
+],
+"scale_delta": 136.13272,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16384,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16384"
+},
+"spin_beta": 36.0,
+"spin_h": 15.51,
+"spin_lambda": 67.0,
+"spin_period_h": 11.49672,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.967144,
+0.886495
+],
+"tier": "B",
+"tris_src": 1144
+},
+"247": {
+"albedo": 0.0571,
+"diam_km": 130.935,
+"lo": {
+"file": "shapes/0247.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.99048,
+0.794322
+],
+"scale_delta": 105.533085,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1207,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1207"
+},
+"spin_beta": -22.0,
+"spin_h": 12.093,
+"spin_lambda": 103.0,
+"spin_period_h": 12.0948,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.99048,
+0.794322
+],
+"tier": "B",
+"tris_src": 2040
+},
+"250": {
+"albedo": 0.1022,
+"diam_km": 120.995,
+"lo": {
+"file": "shapes/0250.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.986253,
+0.874215
+],
+"scale_delta": 1.099004,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1850,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1850"
+},
+"spin_beta": 10.0,
+"spin_h": 5.0545,
+"spin_lambda": 99.0,
+"spin_period_h": 5.05441,
+"src_D_km": 110.095,
+"src_aspect": [
+1.0,
+0.986253,
+0.874215
+],
+"tier": "B",
+"tris_src": 800
+},
+"259": {
+"albedo": 0.0441,
+"diam_km": 174.318,
+"lo": {
+"file": "shapes/0259.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.987305,
+0.942661
+],
+"scale_delta": 140.499611,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16386,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16386"
+},
+"spin_beta": 58.0,
+"spin_h": 8.143,
+"spin_lambda": 89.0,
+"spin_period_h": 8.14326,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.987305,
+0.942661
+],
+"tier": "B",
+"tris_src": 1144
+},
+"266": {
+"albedo": 0.0479,
+"diam_km": 109.494,
+"lo": {
+"file": "shapes/0266.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.951776,
+0.865293
+],
+"scale_delta": 88.251725,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16388,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16388"
+},
+"spin_beta": -5.0,
+"spin_h": 13.018,
+"spin_lambda": 167.0,
+"spin_period_h": 13.0185,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.951776,
+0.865293
+],
+"tier": "B",
+"tris_src": 1144
+},
+"268": {
+"albedo": 0.0307,
+"diam_km": 144.585,
+"lo": {
+"file": "shapes/0268.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.946439,
+0.82207
+],
+"scale_delta": 116.534936,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16390,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16390"
+},
+"spin_beta": 47.0,
+"spin_h": 7.8,
+"spin_lambda": 21.0,
+"spin_period_h": 7.79822,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.946439,
+0.82207
+],
+"tier": "B",
+"tris_src": 1144
+},
+"275": {
+"albedo": 0.0407,
+"diam_km": 103.0,
+"lo": {
+"file": "shapes/0275.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.966585,
+0.952162
+],
+"scale_delta": 1.0,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16284,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16284"
+},
+"spin_beta": -2.0,
+"spin_h": 14.933,
+"spin_lambda": 264.0,
+"spin_period_h": 14.93046,
+"src_D_km": 103.0,
+"src_aspect": [
+1.0,
+0.966585,
+0.952162
+],
+"tier": "B",
+"tris_src": 2036
+},
+"276": {
+"albedo": 0.0506,
+"diam_km": 114.723,
+"lo": {
+"file": "shapes/0276.lo.bin",
+"tris": 3190,
+"verts": 1597
+},
+"mesh_aspect": [
+1.0,
+0.894382,
+0.891492
+],
+"scale_delta": 0.980538,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 190,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/190"
+},
+"spin_beta": -20.0,
+"spin_h": 6.315,
+"spin_lambda": 199.0,
+"spin_period_h": 6.3192,
+"src_D_km": 117.0,
+"src_aspect": [
+1.0,
+0.894382,
+0.891492
+],
+"tier": "B",
+"tris_src": 3190
+},
+"28": {
+"albedo": 0.1578,
+"diam_km": 120.9,
+"lo": {
+"file": "shapes/0028.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.964217,
+0.938275
+],
+"scale_delta": 0.907318,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1839,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1839"
+},
+"spin_beta": -10.0,
+"spin_h": 15.706,
+"spin_lambda": 98.0,
+"spin_period_h": 15.70785,
+"src_D_km": 133.25,
+"src_aspect": [
+1.0,
+0.964217,
+0.938275
+],
+"tier": "B",
+"tris_src": 800
+},
+"283": {
+"albedo": 0.0313,
+"diam_km": 132.385,
+"lo": {
+"file": "shapes/0283.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.70112,
+0.629142
+],
+"scale_delta": 0.898591,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1859,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1859"
+},
+"spin_beta": 23.0,
+"spin_h": 6.896,
+"spin_lambda": 257.0,
+"spin_period_h": 6.895226,
+"src_D_km": 147.325,
+"src_aspect": [
+1.0,
+0.70112,
+0.629142
+],
+"tier": "B",
+"tris_src": 800
+},
+"29": {
+"albedo": 0.2012,
+"diam_km": 189.559,
+"lo": {
+"file": "shapes/0029.lo.bin",
+"tris": 1568,
+"verts": 786
+},
+"mesh_aspect": [
+1.0,
+0.949319,
+0.867425
+],
+"scale_delta": 0.926552,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5918,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5918"
+},
+"spin_beta": -29.0,
+"spin_h": 5.3921,
+"spin_lambda": 323.0,
+"spin_period_h": 5.39012,
+"src_D_km": 204.585,
+"src_aspect": [
+1.0,
+0.949319,
+0.867425
+],
+"tier": "B",
+"tris_src": 1568
+},
+"3": {
+"albedo": 0.2438,
+"diam_km": 246.596,
+"lo": {
+"file": "shapes/0003.lo.bin",
+"tris": 1800,
+"verts": 902
+},
+"mesh_aspect": [
+1.0,
+0.980856,
+0.807643
+],
+"scale_delta": 0.995146,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 786,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/786"
+},
+"spin_beta": 21.0,
+"spin_h": 7.21,
+"spin_lambda": 105.0,
+"spin_period_h": 7.20953,
+"src_D_km": 247.799,
+"src_aspect": [
+1.0,
+0.980856,
+0.807643
+],
+"tier": "B",
+"tris_src": 1800
+},
+"303": {
+"albedo": 0.0264,
+"diam_km": 124.923,
+"lo": {
+"file": "shapes/0303.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.845382,
+0.686052
+],
+"scale_delta": 100.687438,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 10373,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/10373"
+},
+"spin_beta": -54.0,
+"spin_h": 12.497,
+"spin_lambda": 199.0,
+"spin_period_h": 12.499,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.845382,
+0.686052
+],
+"tier": "B",
+"tris_src": 1144
+},
+"308": {
+"albedo": 0.0576,
+"diam_km": 128.578,
+"lo": {
+"file": "shapes/0308.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.97817,
+0.848913
+],
+"scale_delta": 103.633348,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16398,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16398"
+},
+"spin_beta": 24.0,
+"spin_h": 12.031,
+"spin_lambda": 116.0,
+"spin_period_h": 12.02958,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.97817,
+0.848913
+],
+"tier": "B",
+"tris_src": 1144
+},
+"31": {
+"albedo": 0.0459,
+"diam_km": 267.08,
+"lo": {
+"file": "shapes/0031.lo.bin",
+"tris": 1568,
+"verts": 786
+},
+"mesh_aspect": [
+1.0,
+0.942108,
+0.852704
+],
+"scale_delta": 0.995066,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4399,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4399"
+},
+"spin_beta": 68.0,
+"spin_h": 5.53,
+"spin_lambda": 92.0,
+"spin_period_h": 5.529594,
+"src_D_km": 268.404,
+"src_aspect": [
+1.0,
+0.942108,
+0.852704
+],
+"tier": "B",
+"tris_src": 1568
+},
+"324": {
+"albedo": 0.0482,
+"diam_km": 220.691,
+"map": null,
+"shape": null,
+"spin_h": 29.43,
+"tier": "C"
+},
+"328": {
+"albedo": 0.0209,
+"diam_km": 145.68,
+"lo": {
+"file": "shapes/0328.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.76316,
+0.745665
+],
+"scale_delta": 1.348889,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5906,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5906"
+},
+"spin_beta": 11.0,
+"spin_h": 10.992,
+"spin_lambda": 31.0,
+"spin_period_h": 10.98507,
+"src_D_km": 108.0,
+"src_aspect": [
+1.0,
+0.76316,
+0.745665
+],
+"tier": "B",
+"tris_src": 2036
+},
+"34": {
+"albedo": 0.0316,
+"diam_km": 132.992,
+"lo": {
+"file": "shapes/0034.lo.bin",
+"tris": 1796,
+"verts": 900
+},
+"mesh_aspect": [
+1.0,
+0.877534,
+0.773575
+],
+"scale_delta": 1.242916,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 129,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/129"
+},
+"spin_beta": 51.0,
+"spin_h": 12.15,
+"spin_lambda": 275.0,
+"spin_period_h": 12.17458,
+"src_D_km": 107.0,
+"src_aspect": [
+1.0,
+0.877534,
+0.773575
+],
+"tier": "B",
+"tris_src": 1796
+},
+"344": {
+"albedo": 0.0558,
+"diam_km": 124.181,
+"lo": {
+"file": "shapes/0344.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.958017,
+0.822671
+],
+"scale_delta": 100.08938,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16406,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16406"
+},
+"spin_beta": -6.0,
+"spin_h": 10.747,
+"spin_lambda": 86.0,
+"spin_period_h": 10.74649,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.958017,
+0.822671
+],
+"tier": "B",
+"tris_src": 1144
+},
+"349": {
+"albedo": 0.37,
+"diam_km": 139.77,
+"lo": {
+"file": "shapes/0349.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.887325,
+0.705942
+],
+"scale_delta": 0.862778,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 204,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/204"
+},
+"spin_beta": 18.0,
+"spin_h": 4.701,
+"spin_lambda": 322.0,
+"spin_period_h": 4.701204,
+"src_D_km": 162.0,
+"src_aspect": [
+1.0,
+0.887325,
+0.705942
+],
+"tier": "B",
+"tris_src": 2040
+},
+"35": {
+"albedo": 0.0561,
+"diam_km": 103.055,
+"lo": {
+"file": "shapes/0035.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.986735,
+0.803243
+],
+"scale_delta": 83.061917,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 868,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/868"
+},
+"spin_beta": 7.0,
+"spin_h": 31.9,
+"spin_lambda": 15.0,
+"spin_period_h": 31.9009,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.986735,
+0.803243
+],
+"tier": "B",
+"tris_src": 2040
+},
+"350": {
+"albedo": 0.0444,
+"diam_km": 128.729,
+"lo": {
+"file": "shapes/0350.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.899192,
+0.764832
+],
+"scale_delta": 103.75506,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 205,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/205"
+},
+"spin_beta": -29.0,
+"spin_h": 9.178,
+"spin_lambda": 184.0,
+"spin_period_h": 9.18041,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.899192,
+0.764832
+],
+"tier": "B",
+"tris_src": 2040
+},
+"354": {
+"albedo": 0.2709,
+"diam_km": 148.97,
+"lo": {
+"file": "shapes/0354.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.914846,
+0.696397
+],
+"scale_delta": 0.999799,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 343,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/343"
+},
+"spin_beta": 54.0,
+"spin_h": 4.277,
+"spin_lambda": 144.0,
+"spin_period_h": 4.277186,
+"src_D_km": 149.0,
+"src_aspect": [
+1.0,
+0.914846,
+0.696397
+],
+"tier": "B",
+"tris_src": 2040
+},
+"356": {
+"albedo": 0.0374,
+"diam_km": 145.503,
+"lo": {
+"file": "shapes/0356.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.988309,
+0.719963
+],
+"scale_delta": 117.274832,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6079,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6079"
+},
+"spin_beta": -33.0,
+"spin_h": 31.701,
+"spin_lambda": 57.0,
+"spin_period_h": 31.7046,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.988309,
+0.719963
+],
+"tier": "B",
+"tris_src": 2040
+},
+"357": {
+"albedo": 0.0296,
+"diam_km": 124.107,
+"lo": {
+"file": "shapes/0357.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.996625,
+0.907047
+],
+"scale_delta": 100.029741,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16305,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16305"
+},
+"spin_beta": 0.0,
+"spin_h": 35.983,
+"spin_lambda": 49.0,
+"spin_period_h": 35.984,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.996625,
+0.907047
+],
+"tier": "B",
+"tris_src": 2036
+},
+"36": {
+"albedo": 0.0388,
+"diam_km": 132.842,
+"lo": {
+"file": "shapes/0036.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.913246,
+0.682003
+],
+"scale_delta": 107.070121,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 824,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/824"
+},
+"spin_beta": -49.0,
+"spin_h": 9.93,
+"spin_lambda": 45.0,
+"spin_period_h": 9.92692,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.913246,
+0.682003
+],
+"tier": "B",
+"tris_src": 2040
+},
+"360": {
+"albedo": 0.0426,
+"diam_km": 129.125,
+"lo": {
+"file": "shapes/0360.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.804813,
+0.601298
+],
+"scale_delta": 0.944743,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1811,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1811"
+},
+"spin_beta": 55.0,
+"spin_h": 6.183,
+"spin_lambda": 355.0,
+"spin_period_h": 6.189593,
+"src_D_km": 136.677,
+"src_aspect": [
+1.0,
+0.804813,
+0.601298
+],
+"tier": "B",
+"tris_src": 800
+},
+"37": {
+"albedo": 0.1826,
+"diam_km": 108.35,
+"lo": {
+"file": "shapes/0037.lo.bin",
+"tris": 2014,
+"verts": 1009
+},
+"mesh_aspect": [
+1.0,
+0.946142,
+0.799638
+],
+"scale_delta": 0.91822,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 311,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/311"
+},
+"spin_beta": 19.0,
+"spin_h": 7.3335,
+"spin_lambda": 270.0,
+"spin_period_h": 7.332527,
+"src_D_km": 118.0,
+"src_aspect": [
+1.0,
+0.946142,
+0.799638
+],
+"tier": "B",
+"tris_src": 2014
+},
+"372": {
+"albedo": 0.0648,
+"diam_km": 173.642,
+"lo": {
+"file": "shapes/0372.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.960464,
+0.81537
+],
+"scale_delta": 0.928567,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 298,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/298"
+},
+"spin_beta": -47.0,
+"spin_h": 8.567,
+"spin_lambda": 221.0,
+"spin_period_h": 8.58189,
+"src_D_km": 187.0,
+"src_aspect": [
+1.0,
+0.960464,
+0.81537
+],
+"tier": "B",
+"tris_src": 2040
+},
+"375": {
+"albedo": 0.0386,
+"diam_km": 216.0,
+"lo": {
+"file": "shapes/0375.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.984621,
+0.852159
+],
+"scale_delta": 174.095129,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16414,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16414"
+},
+"spin_beta": -12.0,
+"spin_h": 16.899,
+"spin_lambda": 48.0,
+"spin_period_h": 16.8983,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.984621,
+0.852159
+],
+"tier": "B",
+"tris_src": 1144
+},
+"381": {
+"albedo": 0.0482,
+"diam_km": 127.639,
+"lo": {
+"file": "shapes/0381.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.948846,
+0.852204
+],
+"scale_delta": 102.876519,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1133,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1133"
+},
+"spin_beta": 79.0,
+"spin_h": 6.572,
+"spin_lambda": 228.0,
+"spin_period_h": 6.571955,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.948846,
+0.852204
+],
+"tier": "B",
+"tris_src": 2040
+},
+"386": {
+"albedo": 0.052,
+"diam_km": 165.01,
+"lo": {
+"file": "shapes/0386.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.98724,
+0.920389
+],
+"scale_delta": 0.980736,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1815,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1815"
+},
+"spin_beta": 25.0,
+"spin_h": 9.763,
+"spin_lambda": 287.0,
+"spin_period_h": 9.76503,
+"src_D_km": 168.251,
+"src_aspect": [
+1.0,
+0.98724,
+0.920389
+],
+"tier": "B",
+"tris_src": 800
+},
+"387": {
+"albedo": 0.1765,
+"diam_km": 100.51,
+"lo": {
+"file": "shapes/0387.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.955812,
+0.698882
+],
+"scale_delta": 1.002123,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1804,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1804"
+},
+"spin_beta": 46.0,
+"spin_h": 24.144,
+"spin_lambda": 123.0,
+"spin_period_h": 24.14011,
+"src_D_km": 100.297,
+"src_aspect": [
+1.0,
+0.955812,
+0.698882
+],
+"tier": "B",
+"tris_src": 800
+},
+"388": {
+"albedo": 0.0366,
+"diam_km": 125.754,
+"lo": {
+"file": "shapes/0388.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.939146,
+0.899383
+],
+"scale_delta": 101.357221,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 3834,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/3834"
+},
+"spin_beta": 54.0,
+"spin_h": 9.516,
+"spin_lambda": 124.0,
+"spin_period_h": 9.51122,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.939146,
+0.899383
+],
+"tier": "B",
+"tris_src": 1144
+},
+"39": {
+"albedo": 0.2244,
+"diam_km": 179.484,
+"lo": {
+"file": "shapes/0039.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.766305,
+0.596697
+],
+"scale_delta": 1.096022,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1835,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1835"
+},
+"spin_beta": 33.0,
+"spin_h": 5.138,
+"spin_lambda": 323.0,
+"spin_period_h": 5.138238,
+"src_D_km": 163.759,
+"src_aspect": [
+1.0,
+0.766305,
+0.596697
+],
+"tier": "B",
+"tris_src": 800
+},
+"393": {
+"albedo": 0.0587,
+"diam_km": 116.191,
+"lo": {
+"file": "shapes/0393.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.954177,
+0.763622
+],
+"scale_delta": 93.649476,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16415,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16415"
+},
+"spin_beta": 21.0,
+"spin_h": 38.455,
+"spin_lambda": 99.0,
+"spin_period_h": 38.4622,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.954177,
+0.763622
+],
+"tier": "B",
+"tris_src": 1144
+},
+"4": {
+"albedo": 0.3239,
+"albedo_scale": 4.116747,
+"diam_km": 522.77,
+"hi": {
+"file": "shapes/0004.hi.bin",
+"tris": 27837,
+"verts": 13891
+},
+"lo": {
+"file": "shapes/0004.lo.bin",
+"tris": 5926,
+"verts": 2971
+},
+"map_size": [
+4096,
+2048
+],
+"map_src": "NASA/JPL/USGS Dawn FC HAMO global mosaic, 74 ppd",
+"mean_linear_luma": 0.078679,
+"mesh_aspect": [
+1.0,
+0.990467,
+0.817812
+],
+"scale_delta": 0.999552,
+"source": {
+"file": "vesta/Vesta-256V.obj",
+"kind": "pds",
+"licence": "NASA PDS, public domain",
+"url": "https://sbn.psi.edu/pds/shape-models/files/vesta/Vesta-256V.obj"
+},
+"spin_beta": null,
+"spin_h": 5.3421276322,
+"spin_lambda": null,
+"spin_period_h": null,
+"src_D_km": 523.005,
+"src_aspect": [
+1.0,
+0.990627,
+0.820151
+],
+"texture": "textures/vesta_4096.jpg",
+"tier": "A",
+"tris_src": 196608
+},
+"40": {
+"albedo": 0.3361,
+"diam_km": 111.251,
+"lo": {
+"file": "shapes/0040.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.920089,
+0.654489
+],
+"scale_delta": 0.99824,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1855,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1855"
+},
+"spin_beta": 38.0,
+"spin_h": 8.91,
+"spin_lambda": 22.0,
+"spin_period_h": 8.908485,
+"src_D_km": 111.447,
+"src_aspect": [
+1.0,
+0.920089,
+0.654489
+],
+"tier": "B",
+"tris_src": 800
+},
+"405": {
+"albedo": 0.0454,
+"diam_km": 108.894,
+"lo": {
+"file": "shapes/0405.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.781046,
+0.694825
+],
+"scale_delta": 87.768122,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5323,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5323"
+},
+"spin_beta": 1.0,
+"spin_h": 9.95,
+"spin_lambda": 157.0,
+"spin_period_h": 9.9648,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.781046,
+0.694825
+],
+"tier": "B",
+"tris_src": 1144
+},
+"409": {
+"albedo": 0.0526,
+"diam_km": 171.012,
+"lo": {
+"file": "shapes/0409.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.989454,
+0.768304
+],
+"scale_delta": 0.988509,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 215,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/215"
+},
+"spin_beta": 30.0,
+"spin_h": 9.022,
+"spin_lambda": 3.0,
+"spin_period_h": 9.02144,
+"src_D_km": 173.0,
+"src_aspect": [
+1.0,
+0.989454,
+0.768304
+],
+"tier": "B",
+"tris_src": 2040
+},
+"41": {
+"albedo": 0.0389,
+"diam_km": 205.495,
+"lo": {
+"file": "shapes/0041.lo.bin",
+"tris": 1800,
+"verts": 902
+},
+"mesh_aspect": [
+1.0,
+0.832085,
+0.712838
+],
+"scale_delta": 1.097175,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1793,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1793"
+},
+"spin_beta": -32.0,
+"spin_h": 5.988,
+"spin_lambda": 200.0,
+"spin_period_h": 5.987981,
+"src_D_km": 187.295,
+"src_aspect": [
+1.0,
+0.832085,
+0.712838
+],
+"tier": "B",
+"tris_src": 1800
+},
+"410": {
+"albedo": 0.0535,
+"diam_km": 118.929,
+"lo": {
+"file": "shapes/0410.lo.bin",
+"tris": 1140,
+"verts": 572
+},
+"mesh_aspect": [
+1.0,
+0.791374,
+0.762069
+],
+"scale_delta": 95.856296,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4058,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4058"
+},
+"spin_beta": -1.0,
+"spin_h": 32.5,
+"spin_lambda": 261.0,
+"spin_period_h": 32.9963,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.791374,
+0.762069
+],
+"tier": "B",
+"tris_src": 1140
+},
+"419": {
+"albedo": 0.0301,
+"diam_km": 148.701,
+"lo": {
+"file": "shapes/0419.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.969275,
+0.779385
+],
+"scale_delta": 1.189927,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1834,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1834"
+},
+"spin_beta": 36.0,
+"spin_h": 16.784,
+"spin_lambda": 174.0,
+"spin_period_h": 16.7809,
+"src_D_km": 124.966,
+"src_aspect": [
+1.0,
+0.969275,
+0.779385
+],
+"tier": "B",
+"tris_src": 800
+},
+"42": {
+"albedo": 0.1203,
+"diam_km": 110.997,
+"lo": {
+"file": "shapes/0042.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.954273,
+0.799574
+],
+"scale_delta": 0.38824,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1841,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1841"
+},
+"spin_beta": 44.0,
+"spin_h": 13.59,
+"spin_lambda": 108.0,
+"spin_period_h": 13.58364,
+"src_D_km": 285.898,
+"src_aspect": [
+1.0,
+0.954273,
+0.799574
+],
+"tier": "B",
+"tris_src": 800
+},
+"423": {
+"albedo": 0.0632,
+"diam_km": 175.859,
+"lo": {
+"file": "shapes/0423.lo.bin",
+"tris": 3192,
+"verts": 1598
+},
+"mesh_aspect": [
+1.0,
+0.973413,
+0.871026
+],
+"scale_delta": 0.90649,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 217,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/217"
+},
+"spin_beta": 4.0,
+"spin_h": 4.775,
+"spin_lambda": 351.0,
+"spin_period_h": 4.775377,
+"src_D_km": 194.0,
+"src_aspect": [
+1.0,
+0.973413,
+0.871026
+],
+"tier": "B",
+"tris_src": 3192
+},
+"424": {
+"albedo": 0.0215,
+"diam_km": 102.565,
+"lo": {
+"file": "shapes/0424.lo.bin",
+"tris": 1120,
+"verts": 562
+},
+"mesh_aspect": [
+1.0,
+0.785721,
+0.61852
+],
+"scale_delta": 82.666977,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5354,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5354"
+},
+"spin_beta": -6.0,
+"spin_h": 20.063,
+"spin_lambda": 172.0,
+"spin_period_h": 20.06,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.785721,
+0.61852
+],
+"tier": "B",
+"tris_src": 1120
+},
+"426": {
+"albedo": 0.0355,
+"diam_km": 137.562,
+"lo": {
+"file": "shapes/0426.lo.bin",
+"tris": 2016,
+"verts": 1010
+},
+"mesh_aspect": [
+1.0,
+0.979242,
+0.682559
+],
+"scale_delta": 1.066372,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16297,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16297"
+},
+"spin_beta": -49.0,
+"spin_h": 67.52,
+"spin_lambda": 62.0,
+"spin_period_h": 67.5038,
+"src_D_km": 129.0,
+"src_aspect": [
+1.0,
+0.979242,
+0.682559
+],
+"tier": "B",
+"tris_src": 2016
+},
+"431": {
+"albedo": 0.0397,
+"diam_km": 101.9,
+"lo": {
+"file": "shapes/0431.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.990331,
+0.670217
+],
+"scale_delta": 82.130986,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16421,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16421"
+},
+"spin_beta": 10.0,
+"spin_h": 13.53,
+"spin_lambda": 149.0,
+"spin_period_h": 13.52899,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.990331,
+0.670217
+],
+"tier": "B",
+"tris_src": 1144
+},
+"444": {
+"albedo": 0.0415,
+"diam_km": 159.331,
+"lo": {
+"file": "shapes/0444.lo.bin",
+"tris": 1108,
+"verts": 556
+},
+"mesh_aspect": [
+1.0,
+0.924706,
+0.666087
+],
+"scale_delta": 128.420147,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5395,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5395"
+},
+"spin_beta": 38.0,
+"spin_h": 6.214,
+"spin_lambda": 234.0,
+"spin_period_h": 6.21513,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.924706,
+0.666087
+],
+"tier": "B",
+"tris_src": 1108
+},
+"45": {
+"albedo": 0.0346,
+"diam_km": 202.327,
+"lo": {
+"file": "shapes/0045.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.881935,
+0.610503
+],
+"scale_delta": 1.073567,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1812,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1812"
+},
+"spin_beta": -35.0,
+"spin_h": 5.699,
+"spin_lambda": 127.0,
+"spin_period_h": 5.699152,
+"src_D_km": 188.462,
+"src_aspect": [
+1.0,
+0.881935,
+0.610503
+],
+"tier": "B",
+"tris_src": 800
+},
+"451": {
+"albedo": 0.0532,
+"diam_km": 253.9,
+"map": null,
+"shape": null,
+"spin_h": 9.727,
+"tier": "C"
+},
+"46": {
+"albedo": 0.0399,
+"diam_km": 131.471,
+"lo": {
+"file": "shapes/0046.lo.bin",
+"tris": 2028,
+"verts": 1016
+},
+"mesh_aspect": [
+1.0,
+0.973866,
+0.89835
+],
+"scale_delta": 105.965097,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4384,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4384"
+},
+"spin_beta": 7.0,
+"spin_h": 21.04,
+"spin_lambda": 110.0,
+"spin_period_h": 21.0401,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.973866,
+0.89835
+],
+"tier": "B",
+"tris_src": 2028
+},
+"469": {
+"albedo": 0.0343,
+"diam_km": 133.718,
+"map": null,
+"shape": null,
+"spin_h": 17.5727,
+"tier": "C"
+},
+"47": {
+"albedo": 0.0346,
+"diam_km": 168.174,
+"lo": {
+"file": "shapes/0047.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.92985,
+0.894467
+],
+"scale_delta": 135.547574,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 3234,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/3234"
+},
+"spin_beta": 12.0,
+"spin_h": 13.178,
+"spin_lambda": 327.0,
+"spin_period_h": 13.17707,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.92985,
+0.894467
+],
+"tier": "B",
+"tris_src": 1144
+},
+"471": {
+"albedo": 0.2343,
+"diam_km": 148.128,
+"lo": {
+"file": "shapes/0471.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.995085,
+0.483945
+],
+"scale_delta": 1.081226,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 300,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/300"
+},
+"spin_beta": 67.0,
+"spin_h": 7.113,
+"spin_lambda": 223.0,
+"spin_period_h": 7.115394,
+"src_D_km": 137.0,
+"src_aspect": [
+1.0,
+0.995085,
+0.483945
+],
+"tier": "B",
+"tris_src": 2040
+},
+"476": {
+"albedo": 0.0305,
+"diam_km": 138.493,
+"lo": {
+"file": "shapes/0476.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.996693,
+0.755183
+],
+"scale_delta": 1.135189,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6115,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6115"
+},
+"spin_beta": 36.0,
+"spin_h": 27.33,
+"spin_lambda": 218.0,
+"spin_period_h": 27.2404,
+"src_D_km": 122.0,
+"src_aspect": [
+1.0,
+0.996693,
+0.755183
+],
+"tier": "B",
+"tris_src": 2040
+},
+"48": {
+"albedo": 0.0545,
+"diam_km": 216.473,
+"lo": {
+"file": "shapes/0048.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.886079,
+0.70577
+],
+"scale_delta": 1.030296,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1845,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1845"
+},
+"spin_beta": 59.0,
+"spin_h": 11.89,
+"spin_lambda": 298.0,
+"spin_period_h": 11.8901,
+"src_D_km": 210.108,
+"src_aspect": [
+1.0,
+0.886079,
+0.70577
+],
+"tier": "B",
+"tris_src": 800
+},
+"481": {
+"albedo": 0.0524,
+"diam_km": 101.829,
+"lo": {
+"file": "shapes/0481.lo.bin",
+"tris": 2038,
+"verts": 1021
+},
+"mesh_aspect": [
+1.0,
+0.962067,
+0.860865
+],
+"scale_delta": 82.07376,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6119,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6119"
+},
+"spin_beta": 38.0,
+"spin_h": 14.412,
+"spin_lambda": 6.0,
+"spin_period_h": 14.4495,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.962067,
+0.860865
+],
+"tier": "B",
+"tris_src": 2038
+},
+"488": {
+"albedo": 0.0436,
+"diam_km": 168.117,
+"lo": {
+"file": "shapes/0488.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.98293,
+0.814614
+],
+"scale_delta": 135.501627,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16431,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16431"
+},
+"spin_beta": 24.0,
+"spin_h": 32.645,
+"spin_lambda": 99.0,
+"spin_period_h": 32.6477,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.98293,
+0.814614
+],
+"tier": "B",
+"tris_src": 1144
+},
+"489": {
+"albedo": 0.033,
+"diam_km": 139.39,
+"lo": {
+"file": "shapes/0489.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.898777,
+0.809434
+],
+"scale_delta": 112.347778,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 810,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/810"
+},
+"spin_beta": -16.0,
+"spin_h": 9.02,
+"spin_lambda": 265.0,
+"spin_period_h": 9.02321,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.898777,
+0.809434
+],
+"tier": "B",
+"tris_src": 2036
+},
+"49": {
+"albedo": 0.0407,
+"diam_km": 166.252,
+"lo": {
+"file": "shapes/0049.lo.bin",
+"tris": 2038,
+"verts": 1021
+},
+"mesh_aspect": [
+1.0,
+0.97843,
+0.679963
+],
+"scale_delta": 133.998435,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16309,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16309"
+},
+"spin_beta": -89.0,
+"spin_h": 20.705,
+"spin_lambda": 95.0,
+"spin_period_h": 20.70802,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.97843,
+0.679963
+],
+"tier": "B",
+"tris_src": 2038
+},
+"490": {
+"albedo": 0.043,
+"diam_km": 118.803,
+"lo": {
+"file": "shapes/0490.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.90073,
+0.868128
+],
+"scale_delta": 95.754738,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 834,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/834"
+},
+"spin_beta": 43.0,
+"spin_h": 7.93,
+"spin_lambda": 231.0,
+"spin_period_h": 7.92812,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.90073,
+0.868128
+],
+"tier": "B",
+"tris_src": 2040
+},
+"494": {
+"albedo": 0.0337,
+"diam_km": 100.786,
+"lo": {
+"file": "shapes/0494.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.996781,
+0.855944
+],
+"scale_delta": 81.233107,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16435,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16435"
+},
+"spin_beta": -5.0,
+"spin_h": 40.42,
+"spin_lambda": 132.0,
+"spin_period_h": 40.41,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.996781,
+0.855944
+],
+"tier": "B",
+"tris_src": 1144
+},
+"5": {
+"albedo": 0.2575,
+"diam_km": 106.699,
+"lo": {
+"file": "shapes/0005.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.912494,
+0.910908
+],
+"scale_delta": 0.949608,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1816,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1816"
+},
+"spin_beta": 39.0,
+"spin_h": 16.806,
+"spin_lambda": 124.0,
+"spin_period_h": 16.80059,
+"src_D_km": 112.361,
+"src_aspect": [
+1.0,
+0.912494,
+0.910908
+],
+"tier": "B",
+"tris_src": 800
+},
+"505": {
+"albedo": 0.0426,
+"diam_km": 115.0,
+"lo": {
+"file": "shapes/0505.lo.bin",
+"tris": 3176,
+"verts": 1590
+},
+"mesh_aspect": [
+1.0,
+0.924468,
+0.736377
+],
+"scale_delta": 92.689535,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 453,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/453"
+},
+"spin_beta": -44.0,
+"spin_h": 8.1789,
+"spin_lambda": 304.0,
+"spin_period_h": 8.18005,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.924468,
+0.736377
+],
+"tier": "B",
+"tris_src": 3176
+},
+"506": {
+"albedo": 0.041,
+"diam_km": 105.94,
+"lo": {
+"file": "shapes/0506.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.92836,
+0.794148
+],
+"scale_delta": 85.38722,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16436,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16436"
+},
+"spin_beta": -71.0,
+"spin_h": 13.546,
+"spin_lambda": 262.0,
+"spin_period_h": 13.55009,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.92836,
+0.794148
+],
+"tier": "B",
+"tris_src": 1144
+},
+"508": {
+"albedo": 0.0577,
+"diam_km": 117.241,
+"lo": {
+"file": "shapes/0508.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.989568,
+0.790429
+],
+"scale_delta": 94.495776,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 3761,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/3761"
+},
+"spin_beta": 8.0,
+"spin_h": 52.8,
+"spin_lambda": 304.0,
+"spin_period_h": 52.6755,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.989568,
+0.790429
+],
+"tier": "B",
+"tris_src": 1144
+},
+"51": {
+"albedo": 0.0756,
+"diam_km": 138.159,
+"lo": {
+"file": "shapes/0051.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.961617,
+0.793676
+],
+"scale_delta": 0.942017,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1818,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1818"
+},
+"spin_beta": -69.0,
+"spin_h": 7.783,
+"spin_lambda": 172.0,
+"spin_period_h": 7.784839,
+"src_D_km": 146.663,
+"src_aspect": [
+1.0,
+0.961617,
+0.793676
+],
+"tier": "B",
+"tris_src": 800
+},
+"511": {
+"albedo": 0.0654,
+"diam_km": 270.327,
+"lo": {
+"file": "shapes/0511.lo.bin",
+"tris": 1568,
+"verts": 786
+},
+"mesh_aspect": [
+1.0,
+0.862028,
+0.759624
+],
+"scale_delta": 0.90608,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5921,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5921"
+},
+"spin_beta": 26.0,
+"spin_h": 5.1297,
+"spin_lambda": 300.0,
+"spin_period_h": 5.129365,
+"src_D_km": 298.348,
+"src_aspect": [
+1.0,
+0.862028,
+0.759624
+],
+"tier": "B",
+"tris_src": 1568
+},
+"514": {
+"albedo": 0.0256,
+"diam_km": 120.093,
+"lo": {
+"file": "shapes/0514.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.96854,
+0.804882
+],
+"scale_delta": 96.794475,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6128,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6128"
+},
+"spin_beta": 14.0,
+"spin_h": 21.851,
+"spin_lambda": 22.0,
+"spin_period_h": 21.8756,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.96854,
+0.804882
+],
+"tier": "B",
+"tris_src": 2040
+},
+"517": {
+"albedo": 0.0197,
+"diam_km": 111.89,
+"lo": {
+"file": "shapes/0517.lo.bin",
+"tris": 1140,
+"verts": 572
+},
+"mesh_aspect": [
+1.0,
+0.992749,
+0.908513
+],
+"scale_delta": 90.182883,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5503,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5503"
+},
+"spin_beta": 0.0,
+"spin_h": 9.2747,
+"spin_lambda": 277.0,
+"spin_period_h": 9.2744,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.992749,
+0.908513
+],
+"tier": "B",
+"tris_src": 1140
+},
+"52": {
+"albedo": 0.0418,
+"diam_km": 303.918,
+"lo": {
+"file": "shapes/0052.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.966558,
+0.676218
+],
+"scale_delta": 1.037263,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 135,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/135"
+},
+"spin_beta": 35.0,
+"spin_h": 5.6304,
+"spin_lambda": 251.0,
+"spin_period_h": 5.629958,
+"src_D_km": 293.0,
+"src_aspect": [
+1.0,
+0.966558,
+0.676218
+],
+"tier": "B",
+"tris_src": 2040
+},
+"521": {
+"albedo": 0.0573,
+"diam_km": 107.227,
+"lo": {
+"file": "shapes/0521.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.940277,
+0.772919
+],
+"scale_delta": 86.424529,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 13007,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/13007"
+},
+"spin_beta": -33.0,
+"spin_h": 28.479,
+"spin_lambda": 131.0,
+"spin_period_h": 28.484,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.940277,
+0.772919
+],
+"tier": "B",
+"tris_src": 1144
+},
+"532": {
+"albedo": 0.2689,
+"diam_km": 167.791,
+"lo": {
+"file": "shapes/0532.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.79219,
+0.700214
+],
+"scale_delta": 0.889499,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1814,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1814"
+},
+"spin_beta": 11.0,
+"spin_h": 9.405,
+"spin_lambda": 103.0,
+"spin_period_h": 9.404937,
+"src_D_km": 188.635,
+"src_aspect": [
+1.0,
+0.79219,
+0.700214
+],
+"tier": "B",
+"tris_src": 800
+},
+"54": {
+"albedo": 0.0459,
+"diam_km": 160.12,
+"lo": {
+"file": "shapes/0054.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.8153,
+0.695612
+],
+"scale_delta": 1.118579,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1817,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1817"
+},
+"spin_beta": 17.0,
+"spin_h": 7.024,
+"spin_lambda": 154.0,
+"spin_period_h": 7.02264,
+"src_D_km": 143.146,
+"src_aspect": [
+1.0,
+0.8153,
+0.695612
+],
+"tier": "B",
+"tris_src": 800
+},
+"545": {
+"albedo": 0.0424,
+"diam_km": 112.631,
+"lo": {
+"file": "shapes/0545.lo.bin",
+"tris": 1136,
+"verts": 570
+},
+"mesh_aspect": [
+1.0,
+0.999992,
+0.837741
+],
+"scale_delta": 90.780136,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5537,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5537"
+},
+"spin_beta": 46.0,
+"spin_h": 7.2,
+"spin_lambda": 156.0,
+"spin_period_h": 7.4013,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.999992,
+0.837741
+],
+"tier": "B",
+"tris_src": 1136
+},
+"56": {
+"albedo": 0.0473,
+"diam_km": 121.333,
+"lo": {
+"file": "shapes/0056.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.97249,
+0.724741
+],
+"scale_delta": 1.045882,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1852,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1852"
+},
+"spin_beta": -1.0,
+"spin_h": 18.147,
+"spin_lambda": 283.0,
+"spin_period_h": 18.14818,
+"src_D_km": 116.01,
+"src_aspect": [
+1.0,
+0.97249,
+0.724741
+],
+"tier": "B",
+"tris_src": 800
+},
+"57": {
+"albedo": 0.2355,
+"diam_km": 112.59,
+"lo": {
+"file": "shapes/0057.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.97435,
+0.67284
+],
+"scale_delta": 90.747085,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16452,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16452"
+},
+"spin_beta": 38.0,
+"spin_h": 25.324,
+"spin_lambda": 32.0,
+"spin_period_h": 25.3073,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.97435,
+0.67284
+],
+"tier": "B",
+"tris_src": 1144
+},
+"58": {
+"albedo": 0.038,
+"diam_km": 106.517,
+"lo": {
+"file": "shapes/0058.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.968203,
+0.863936
+],
+"scale_delta": 85.852276,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16455,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16455"
+},
+"spin_beta": 51.0,
+"spin_h": 9.895,
+"spin_lambda": 22.0,
+"spin_period_h": 9.89578,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.968203,
+0.863936
+],
+"tier": "B",
+"tris_src": 1144
+},
+"59": {
+"albedo": 0.038,
+"diam_km": 165.119,
+"lo": {
+"file": "shapes/0059.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.940542,
+0.726052
+],
+"scale_delta": 133.085247,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6156,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6156"
+},
+"spin_beta": -55.0,
+"spin_h": 13.671,
+"spin_lambda": 300.0,
+"spin_period_h": 13.6747,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.940542,
+0.726052
+],
+"tier": "B",
+"tris_src": 2040
+},
+"596": {
+"albedo": 0.0187,
+"diam_km": 159.726,
+"lo": {
+"file": "shapes/0596.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.950153,
+0.810228
+],
+"scale_delta": 128.738495,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 849,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/849"
+},
+"spin_beta": -9.0,
+"spin_h": 15.848,
+"spin_lambda": 89.0,
+"spin_period_h": 15.8666,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.950153,
+0.810228
+],
+"tier": "B",
+"tris_src": 2040
+},
+"6": {
+"albedo": 0.291,
+"diam_km": 185.18,
+"lo": {
+"file": "shapes/0006.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.982744,
+0.949637
+],
+"scale_delta": 1.028778,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 106,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/106"
+},
+"spin_beta": 42.0,
+"spin_h": 7.2745,
+"spin_lambda": 340.0,
+"spin_period_h": 7.274471,
+"src_D_km": 180.0,
+"src_aspect": [
+1.0,
+0.982744,
+0.949637
+],
+"tier": "B",
+"tris_src": 2040
+},
+"602": {
+"albedo": 0.0502,
+"diam_km": 110.444,
+"map": null,
+"shape": null,
+"spin_h": 35.195,
+"tier": "C"
+},
+"618": {
+"albedo": 0.0393,
+"diam_km": 131.292,
+"lo": {
+"file": "shapes/0618.lo.bin",
+"tris": 1140,
+"verts": 572
+},
+"mesh_aspect": [
+1.0,
+0.953971,
+0.715096
+],
+"scale_delta": 0.905462,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5625,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5625"
+},
+"spin_beta": 65.0,
+"spin_h": 14.791,
+"spin_lambda": 102.0,
+"spin_period_h": 14.79565,
+"src_D_km": 145.0,
+"src_aspect": [
+1.0,
+0.953971,
+0.715096
+],
+"tier": "B",
+"tris_src": 1140
+},
+"62": {
+"albedo": 0.0429,
+"diam_km": 106.921,
+"lo": {
+"file": "shapes/0062.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.906883,
+0.711195
+],
+"scale_delta": 86.177887,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 318,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/318"
+},
+"spin_beta": 23.0,
+"spin_h": 9.2213,
+"spin_lambda": 269.0,
+"spin_period_h": 9.2182,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.906883,
+0.711195
+],
+"tier": "B",
+"tris_src": 2040
+},
+"63": {
+"albedo": 0.1811,
+"diam_km": 116.044,
+"lo": {
+"file": "shapes/0063.lo.bin",
+"tris": 1152,
+"verts": 578
+},
+"mesh_aspect": [
+1.0,
+0.489135,
+0.488011
+],
+"scale_delta": 1.245839,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5924,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5924"
+},
+"spin_beta": -27.0,
+"spin_h": 9.298,
+"spin_lambda": 121.0,
+"spin_period_h": 9.29759,
+"src_D_km": 93.145,
+"src_aspect": [
+1.0,
+0.489135,
+0.488011
+],
+"tier": "B",
+"tris_src": 1152
+},
+"654": {
+"albedo": 0.0248,
+"diam_km": 160.736,
+"lo": {
+"file": "shapes/0654.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.945022,
+0.886332
+],
+"scale_delta": 129.552563,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16469,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16469"
+},
+"spin_beta": -43.0,
+"spin_h": 31.735,
+"spin_lambda": 134.0,
+"spin_period_h": 31.9404,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.945022,
+0.886332
+],
+"tier": "B",
+"tris_src": 1144
+},
+"663": {
+"albedo": 0.0333,
+"diam_km": 107.795,
+"lo": {
+"file": "shapes/0663.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.925803,
+0.762019
+],
+"scale_delta": 86.882343,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5661,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5661"
+},
+"spin_beta": 31.0,
+"spin_h": 10.251,
+"spin_lambda": 229.0,
+"spin_period_h": 10.2536,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.925803,
+0.762019
+],
+"tier": "B",
+"tris_src": 1144
+},
+"68": {
+"albedo": 0.2045,
+"diam_km": 122.509,
+"lo": {
+"file": "shapes/0068.lo.bin",
+"tris": 2028,
+"verts": 1016
+},
+"mesh_aspect": [
+1.0,
+0.88421,
+0.861499
+],
+"scale_delta": 0.827763,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 290,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/290"
+},
+"spin_beta": 43.0,
+"spin_h": 14.848,
+"spin_lambda": 103.0,
+"spin_period_h": 14.84547,
+"src_D_km": 148.0,
+"src_aspect": [
+1.0,
+0.88421,
+0.861499
+],
+"tier": "B",
+"tris_src": 2028
+},
+"69": {
+"albedo": 0.1209,
+"diam_km": 138.13,
+"lo": {
+"file": "shapes/0069.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.922742,
+0.766182
+],
+"scale_delta": 1.267248,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 320,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/320"
+},
+"spin_beta": -2.0,
+"spin_h": 5.655,
+"spin_lambda": 71.0,
+"spin_period_h": 5.65534,
+"src_D_km": 109.0,
+"src_aspect": [
+1.0,
+0.922742,
+0.766182
+],
+"tier": "B",
+"tris_src": 2040
+},
+"690": {
+"albedo": 0.054,
+"diam_km": 134.65,
+"lo": {
+"file": "shapes/0690.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.937773,
+0.697018
+],
+"scale_delta": 108.527366,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 240,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/240"
+},
+"spin_beta": 45.0,
+"spin_h": 8.64,
+"spin_lambda": 359.0,
+"spin_period_h": 8.61799,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.937773,
+0.697018
+],
+"tier": "B",
+"tris_src": 2040
+},
+"694": {
+"albedo": 0.0237,
+"diam_km": 121.891,
+"lo": {
+"file": "shapes/0694.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.831647,
+0.630772
+],
+"scale_delta": 98.243655,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 241,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/241"
+},
+"spin_beta": 51.0,
+"spin_h": 5.925,
+"spin_lambda": 266.0,
+"spin_period_h": 5.92193,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.831647,
+0.630772
+],
+"tier": "B",
+"tris_src": 2040
+},
+"7": {
+"albedo": 0.2321,
+"diam_km": 199.83,
+"lo": {
+"file": "shapes/0007.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.975071,
+0.745805
+],
+"scale_delta": 0.947062,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 107,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/107"
+},
+"spin_beta": 15.0,
+"spin_h": 7.139,
+"spin_lambda": 16.0,
+"spin_period_h": 7.138843,
+"src_D_km": 211.0,
+"src_aspect": [
+1.0,
+0.975071,
+0.745805
+],
+"tier": "B",
+"tris_src": 2040
+},
+"70": {
+"albedo": 0.0588,
+"diam_km": 127.911,
+"lo": {
+"file": "shapes/0070.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.946553,
+0.888463
+],
+"scale_delta": 0.999305,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6171,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6171"
+},
+"spin_beta": 27.0,
+"spin_h": 15.8052,
+"spin_lambda": 42.0,
+"spin_period_h": 15.8044,
+"src_D_km": 128.0,
+"src_aspect": [
+1.0,
+0.946553,
+0.888463
+],
+"tier": "B",
+"tris_src": 2040
+},
+"702": {
+"albedo": 0.0498,
+"diam_km": 190.98,
+"lo": {
+"file": "shapes/0702.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.969774,
+0.861193
+],
+"scale_delta": 153.929111,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16484,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16484"
+},
+"spin_beta": -53.0,
+"spin_h": 16.7072,
+"spin_lambda": 333.0,
+"spin_period_h": 16.7046,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.969774,
+0.861193
+],
+"tier": "B",
+"tris_src": 1144
+},
+"704": {
+"albedo": 0.0548,
+"diam_km": 306.313,
+"lo": {
+"file": "shapes/0704.lo.bin",
+"tris": 2048,
+"verts": 1026
+},
+"mesh_aspect": [
+1.0,
+0.999251,
+0.885339
+],
+"scale_delta": 0.921262,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 4393,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/4393"
+},
+"spin_beta": 63.0,
+"spin_h": 8.727,
+"spin_lambda": 87.0,
+"spin_period_h": 8.712337,
+"src_D_km": 332.493,
+"src_aspect": [
+1.0,
+0.999251,
+0.885339
+],
+"tier": "B",
+"tris_src": 2048
+},
+"705": {
+"albedo": 0.0413,
+"diam_km": 132.261,
+"lo": {
+"file": "shapes/0705.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.947678,
+0.83655
+],
+"scale_delta": 106.601833,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16485,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16485"
+},
+"spin_beta": -18.0,
+"spin_h": 53.68,
+"spin_lambda": 339.0,
+"spin_period_h": 53.892,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.947678,
+0.83655
+],
+"tier": "B",
+"tris_src": 1144
+},
+"712": {
+"albedo": 0.0424,
+"diam_km": 124.125,
+"lo": {
+"file": "shapes/0712.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.962803,
+0.914292
+],
+"scale_delta": 100.044261,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 14542,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/14542"
+},
+"spin_beta": 56.0,
+"spin_h": 11.7426,
+"spin_lambda": 244.0,
+"spin_period_h": 23.462,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.962803,
+0.914292
+],
+"tier": "B",
+"tris_src": 1144
+},
+"739": {
+"albedo": 0.0466,
+"diam_km": 104.517,
+"lo": {
+"file": "shapes/0739.lo.bin",
+"tris": 1120,
+"verts": 562
+},
+"mesh_aspect": [
+1.0,
+0.874597,
+0.634965
+],
+"scale_delta": 84.240282,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16548,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16548"
+},
+"spin_beta": -18.0,
+"spin_h": 23.92,
+"spin_lambda": 245.0,
+"spin_period_h": 23.9125,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.874597,
+0.634965
+],
+"tier": "B",
+"tris_src": 1120
+},
+"74": {
+"albedo": 0.0345,
+"diam_km": 118.71,
+"lo": {
+"file": "shapes/0074.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.984655,
+0.97269
+],
+"scale_delta": 95.679785,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6182,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6182"
+},
+"spin_beta": 1.0,
+"spin_h": 17.268,
+"spin_lambda": 109.0,
+"spin_period_h": 17.2675,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.984655,
+0.97269
+],
+"tier": "B",
+"tris_src": 2036
+},
+"747": {
+"albedo": 0.0368,
+"diam_km": 171.71,
+"lo": {
+"file": "shapes/0747.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.94652,
+0.866878
+],
+"scale_delta": 1.004152,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 247,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/247"
+},
+"spin_beta": -60.0,
+"spin_h": 9.4146,
+"spin_lambda": 304.0,
+"spin_period_h": 9.4148,
+"src_D_km": 171.0,
+"src_aspect": [
+1.0,
+0.94652,
+0.866878
+],
+"tier": "B",
+"tris_src": 2040
+},
+"751": {
+"albedo": 0.0366,
+"diam_km": 113.699,
+"lo": {
+"file": "shapes/0751.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.816085,
+0.705633
+],
+"scale_delta": 91.640935,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6184,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6184"
+},
+"spin_beta": -10.0,
+"spin_h": 23.678,
+"spin_lambda": 339.0,
+"spin_period_h": 23.673,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.816085,
+0.705633
+],
+"tier": "B",
+"tris_src": 2036
+},
+"762": {
+"albedo": 0.0345,
+"diam_km": 147.343,
+"lo": {
+"file": "shapes/0762.lo.bin",
+"tris": 1124,
+"verts": 564
+},
+"mesh_aspect": [
+1.0,
+0.738995,
+0.7203
+],
+"scale_delta": 118.757868,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 955,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/955"
+},
+"spin_beta": -43.0,
+"spin_h": 5.839,
+"spin_lambda": 194.0,
+"spin_period_h": 5.83977,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.738995,
+0.7203
+],
+"tier": "B",
+"tris_src": 1124
+},
+"772": {
+"albedo": 0.046,
+"diam_km": 126.473,
+"lo": {
+"file": "shapes/0772.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.979194,
+0.842611
+],
+"scale_delta": 101.936722,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5741,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5741"
+},
+"spin_beta": 25.0,
+"spin_h": 17.258,
+"spin_lambda": 147.0,
+"spin_period_h": 17.2595,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.979194,
+0.842611
+],
+"tier": "B",
+"tris_src": 1144
+},
+"776": {
+"albedo": 0.0632,
+"diam_km": 151.711,
+"lo": {
+"file": "shapes/0776.lo.bin",
+"tris": 3192,
+"verts": 1598
+},
+"mesh_aspect": [
+1.0,
+0.883848,
+0.869741
+],
+"scale_delta": 122.278454,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 251,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/251"
+},
+"spin_beta": 12.0,
+"spin_h": 7.668,
+"spin_lambda": 347.0,
+"spin_period_h": 7.66701,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.883848,
+0.869741
+],
+"tier": "B",
+"tris_src": 3192
+},
+"78": {
+"albedo": 0.0535,
+"diam_km": 120.6,
+"lo": {
+"file": "shapes/0078.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.907785,
+0.767668
+],
+"scale_delta": 97.203123,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16492,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16492"
+},
+"spin_beta": -10.0,
+"spin_h": 7.2991,
+"spin_lambda": 210.0,
+"spin_period_h": 7.29352,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.907785,
+0.767668
+],
+"tier": "B",
+"tris_src": 1144
+},
+"780": {
+"albedo": 0.0281,
+"diam_km": 126.263,
+"lo": {
+"file": "shapes/0780.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.955374,
+0.801374
+],
+"scale_delta": 1.237873,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6221,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6221"
+},
+"spin_beta": -23.0,
+"spin_h": 19.891,
+"spin_lambda": 293.0,
+"spin_period_h": 19.8846,
+"src_D_km": 102.0,
+"src_aspect": [
+1.0,
+0.955374,
+0.801374
+],
+"tier": "B",
+"tris_src": 1144
+},
+"786": {
+"albedo": 0.0426,
+"diam_km": 108.309,
+"lo": {
+"file": "shapes/0786.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.933576,
+0.642068
+],
+"scale_delta": 87.296618,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6190,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6190"
+},
+"spin_beta": 18.0,
+"spin_h": 29.434,
+"spin_lambda": 236.0,
+"spin_period_h": 29.8489,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.933576,
+0.642068
+],
+"tier": "B",
+"tris_src": 2036
+},
+"788": {
+"albedo": 0.0439,
+"diam_km": 111.295,
+"lo": {
+"file": "shapes/0788.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.988855,
+0.75412
+],
+"scale_delta": 89.703318,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16555,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16555"
+},
+"spin_beta": -27.0,
+"spin_h": 37.137,
+"spin_lambda": 176.0,
+"spin_period_h": 37.1766,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.988855,
+0.75412
+],
+"tier": "B",
+"tris_src": 1144
+},
+"791": {
+"albedo": 0.0242,
+"diam_km": 116.865,
+"lo": {
+"file": "shapes/0791.lo.bin",
+"tris": 1112,
+"verts": 558
+},
+"mesh_aspect": [
+1.0,
+0.795822,
+0.690439
+],
+"scale_delta": 94.192723,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 2336,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/2336"
+},
+"spin_beta": 4.0,
+"spin_h": 11.174,
+"spin_lambda": 269.0,
+"spin_period_h": 11.16954,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.795822,
+0.690439
+],
+"tier": "B",
+"tris_src": 1112
+},
+"8": {
+"albedo": 0.1826,
+"diam_km": 147.491,
+"lo": {
+"file": "shapes/0008.lo.bin",
+"tris": 1152,
+"verts": 578
+},
+"mesh_aspect": [
+1.0,
+0.963438,
+0.833527
+],
+"scale_delta": 1.030766,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5928,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5928"
+},
+"spin_beta": -2.0,
+"spin_h": 12.865,
+"spin_lambda": 334.0,
+"spin_period_h": 12.86667,
+"src_D_km": 143.089,
+"src_aspect": [
+1.0,
+0.963438,
+0.833527
+],
+"tier": "B",
+"tris_src": 1152
+},
+"804": {
+"albedo": 0.0596,
+"diam_km": 137.952,
+"lo": {
+"file": "shapes/0804.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.852553,
+0.822788
+],
+"scale_delta": 111.188762,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5771,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5771"
+},
+"spin_beta": -35.0,
+"spin_h": 14.845,
+"spin_lambda": 268.0,
+"spin_period_h": 14.848,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.852553,
+0.822788
+],
+"tier": "B",
+"tris_src": 1144
+},
+"81": {
+"albedo": 0.0438,
+"diam_km": 117.727,
+"lo": {
+"file": "shapes/0081.lo.bin",
+"tris": 1096,
+"verts": 550
+},
+"mesh_aspect": [
+1.0,
+0.98826,
+0.847089
+],
+"scale_delta": 94.887487,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16494,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16494"
+},
+"spin_beta": -1.0,
+"spin_h": 10.943,
+"spin_lambda": 204.0,
+"spin_period_h": 10.94464,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.98826,
+0.847089
+],
+"tier": "B",
+"tris_src": 1096
+},
+"814": {
+"albedo": 0.0544,
+"diam_km": 102.229,
+"lo": {
+"file": "shapes/0814.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.886661,
+0.757435
+],
+"scale_delta": 82.396157,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16566,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16566"
+},
+"spin_beta": -84.0,
+"spin_h": 36.081,
+"spin_lambda": 278.0,
+"spin_period_h": 36.0587,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.886661,
+0.757435
+],
+"tier": "B",
+"tris_src": 1144
+},
+"83": {
+"albedo": 0.0466,
+"diam_km": 110.503,
+"lo": {
+"file": "shapes/0083.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.851981,
+0.761841
+],
+"scale_delta": 89.064974,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 6195,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/6195"
+},
+"spin_beta": -9.0,
+"spin_h": 10.111,
+"spin_lambda": 182.0,
+"spin_period_h": 10.1107,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.851981,
+0.761841
+],
+"tier": "B",
+"tris_src": 2036
+},
+"85": {
+"albedo": 0.0496,
+"diam_km": 154.79,
+"lo": {
+"file": "shapes/0085.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.87733,
+0.676199
+],
+"scale_delta": 0.949632,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 292,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/292"
+},
+"spin_beta": -65.0,
+"spin_h": 6.875,
+"spin_lambda": 95.0,
+"spin_period_h": 6.874783,
+"src_D_km": 163.0,
+"src_aspect": [
+1.0,
+0.87733,
+0.676199
+],
+"tier": "B",
+"tris_src": 2040
+},
+"86": {
+"albedo": 0.048,
+"diam_km": 109.929,
+"lo": {
+"file": "shapes/0086.lo.bin",
+"tris": 1140,
+"verts": 572
+},
+"mesh_aspect": [
+1.0,
+0.949303,
+0.822839
+],
+"scale_delta": 88.602336,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5800,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5800"
+},
+"spin_beta": -43.0,
+"spin_h": 16.634,
+"spin_lambda": 44.0,
+"spin_period_h": 16.642,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.949303,
+0.822839
+],
+"tier": "B",
+"tris_src": 1140
+},
+"88": {
+"albedo": 0.0417,
+"diam_km": 232.0,
+"lo": {
+"file": "shapes/0088.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.937052,
+0.802949
+],
+"scale_delta": 1.05482,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1821,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1821"
+},
+"spin_beta": 67.0,
+"spin_h": 6.042,
+"spin_lambda": 81.0,
+"spin_period_h": 6.041321,
+"src_D_km": 219.943,
+"src_aspect": [
+1.0,
+0.937052,
+0.802949
+],
+"tier": "B",
+"tris_src": 800
+},
+"89": {
+"albedo": 0.232,
+"diam_km": 145.483,
+"lo": {
+"file": "shapes/0089.lo.bin",
+"tris": 1980,
+"verts": 992
+},
+"mesh_aspect": [
+1.0,
+0.947188,
+0.92997
+],
+"scale_delta": 1.039164,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 293,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/293"
+},
+"spin_beta": -13.0,
+"spin_h": 11.387,
+"spin_lambda": 8.0,
+"spin_period_h": 11.38834,
+"src_D_km": 140.0,
+"src_aspect": [
+1.0,
+0.947188,
+0.92997
+],
+"tier": "B",
+"tris_src": 1980
+},
+"895": {
+"albedo": 0.0717,
+"diam_km": 109.568,
+"lo": {
+"file": "shapes/0895.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.977799,
+0.779397
+],
+"scale_delta": 88.311369,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16596,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16596"
+},
+"spin_beta": 36.0,
+"spin_h": 9.347,
+"spin_lambda": 44.0,
+"spin_period_h": 9.39437,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.977799,
+0.779397
+],
+"tier": "B",
+"tris_src": 1144
+},
+"9": {
+"albedo": 0.165,
+"diam_km": 190.0,
+"lo": {
+"file": "shapes/0009.lo.bin",
+"tris": 1152,
+"verts": 578
+},
+"mesh_aspect": [
+1.0,
+0.939617,
+0.677726
+],
+"scale_delta": 1.096942,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5927,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5927"
+},
+"spin_beta": 23.0,
+"spin_h": 5.079,
+"spin_lambda": 181.0,
+"spin_period_h": 5.079177,
+"src_D_km": 173.209,
+"src_aspect": [
+1.0,
+0.939617,
+0.677726
+],
+"tier": "B",
+"tris_src": 1152
+},
+"90": {
+"albedo": 0.0563,
+"diam_km": 115.974,
+"map": null,
+"shape": null,
+"spin_h": 16.509,
+"tier": "C"
+},
+"91": {
+"albedo": 0.0372,
+"diam_km": 103.402,
+"lo": {
+"file": "shapes/0091.lo.bin",
+"tris": 1140,
+"verts": 572
+},
+"mesh_aspect": [
+1.0,
+0.931131,
+0.833173
+],
+"scale_delta": 83.34159,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 5832,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/5832"
+},
+"spin_beta": 36.0,
+"spin_h": 6.025,
+"spin_lambda": 218.0,
+"spin_period_h": 6.02817,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.931131,
+0.833173
+],
+"tier": "B",
+"tris_src": 1140
+},
+"92": {
+"albedo": 0.2225,
+"diam_km": 126.42,
+"map": null,
+"shape": null,
+"spin_h": 15.941,
+"tier": "C"
+},
+"93": {
+"albedo": 0.0524,
+"diam_km": 154.155,
+"lo": {
+"file": "shapes/0093.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.972422,
+0.699979
+],
+"scale_delta": 0.961292,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1797,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1797"
+},
+"spin_beta": 21.0,
+"spin_h": 5.982,
+"spin_lambda": 19.0,
+"spin_period_h": 5.981768,
+"src_D_km": 160.362,
+"src_aspect": [
+1.0,
+0.972422,
+0.699979
+],
+"tier": "B",
+"tris_src": 800
+},
+"94": {
+"albedo": 0.035,
+"diam_km": 204.89,
+"lo": {
+"file": "shapes/0094.lo.bin",
+"tris": 800,
+"verts": 402
+},
+"mesh_aspect": [
+1.0,
+0.921336,
+0.771915
+],
+"scale_delta": 1.011095,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1831,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1831"
+},
+"spin_beta": 0.0,
+"spin_h": 7.22,
+"spin_lambda": 244.0,
+"spin_period_h": 7.226189,
+"src_D_km": 202.642,
+"src_aspect": [
+1.0,
+0.921336,
+0.771915
+],
+"tier": "B",
+"tris_src": 800
+},
+"95": {
+"albedo": 0.0528,
+"diam_km": 147.969,
+"lo": {
+"file": "shapes/0095.lo.bin",
+"tris": 2036,
+"verts": 1020
+},
+"mesh_aspect": [
+1.0,
+0.931573,
+0.742132
+],
+"scale_delta": 1.006592,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 294,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/294"
+},
+"spin_beta": 33.0,
+"spin_h": 8.705,
+"spin_lambda": 149.0,
+"spin_period_h": 8.70221,
+"src_D_km": 147.0,
+"src_aspect": [
+1.0,
+0.931573,
+0.742132
+],
+"tier": "B",
+"tris_src": 2036
+},
+"96": {
+"albedo": 0.0482,
+"diam_km": 177.774,
+"lo": {
+"file": "shapes/0096.lo.bin",
+"tris": 1144,
+"verts": 574
+},
+"mesh_aspect": [
+1.0,
+0.9715,
+0.861
+],
+"scale_delta": 143.285126,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 16495,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/16495"
+},
+"spin_beta": 52.0,
+"spin_h": 13.868,
+"spin_lambda": 30.0,
+"spin_period_h": 13.8691,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.9715,
+0.861
+],
+"tier": "B",
+"tris_src": 1144
+},
+"97": {
+"albedo": 0.1345,
+"diam_km": 100.717,
+"lo": {
+"file": "shapes/0097.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.853732,
+0.736042
+],
+"scale_delta": 1.184906,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 321,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/321"
+},
+"spin_beta": 30.0,
+"spin_h": 35.15,
+"spin_lambda": 359.0,
+"spin_period_h": 35.251,
+"src_D_km": 85.0,
+"src_aspect": [
+1.0,
+0.853732,
+0.736042
+],
+"tier": "B",
+"tris_src": 2040
+},
+"98": {
+"albedo": 0.0266,
+"diam_km": 132.788,
+"lo": {
+"file": "shapes/0098.lo.bin",
+"tris": 2040,
+"verts": 1022
+},
+"mesh_aspect": [
+1.0,
+0.91399,
+0.842216
+],
+"scale_delta": 107.026599,
+"source": {
+"kind": "damit",
+"licence": "CC BY 4.0",
+"model_id": 1088,
+"url": "https://damit.cuni.cz/projects/damit/asteroid_models/view/1088"
+},
+"spin_beta": 18.0,
+"spin_h": 16.479,
+"spin_lambda": 286.0,
+"spin_period_h": 16.48013,
+"src_D_km": 1.241,
+"src_aspect": [
+1.0,
+0.91399,
+0.842216
+],
+"tier": "B",
+"tris_src": 2040
+}
+}

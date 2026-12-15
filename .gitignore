@@ -1,0 +1,11 @@
+# 8k surface maps are a release asset, not repo content (tools/fetch_textures.py)
+assets/textures/8k_*.jpg
+assets/textures/8k_*.png
+
+# build + dev artefacts
+dist/
+backups/
+release/
+
+# belt bake caches (reproducible from tools/bake_belt_osc.py)
+assets/belt/osc_cache*/

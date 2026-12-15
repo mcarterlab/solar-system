@@ -1,0 +1,15 @@
+  /* --- clock / time control --- */
+  #clock{left:18px;bottom:58px;pointer-events:auto;min-width:196px;
+    background:rgba(6,16,26,.55);border:1px solid rgba(70,110,145,.35);
+    border-radius:5px;padding:8px 11px 9px}
+  #clock .kicker{font-size:9px;letter-spacing:.18em;color:#6f9dc4;text-transform:uppercase}
+  #clock-time{margin:1px 0 1px;font-size:13px;color:#eaf4ff;font-variant-numeric:tabular-nums;
+    letter-spacing:.02em}
+  #clock-rate{font-size:10.5px;color:#8fb8d8;margin-bottom:6px}
+  #clock .tbtns{display:flex;gap:4px}
+  #clock button{flex:1;background:rgba(20,40,60,.62);border:1px solid #2b4a66;
+    color:#bcd6ee;font:inherit;font-size:10.5px;padding:3px 0;border-radius:3px;cursor:pointer}
+  #clock button:hover{background:rgba(30,60,90,.85)}
+  #clock .twindow{margin-top:5px;font-size:9px;color:#5f7488;letter-spacing:.04em}
+  #clock .twindow.warn{color:#ffb454}
+  #wxline{color:#7fc4ff}

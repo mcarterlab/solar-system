@@ -1,0 +1,5 @@
+    /* clock: an icon in the dock row shows the panel; hidden by default on phones */
+    #dock #clock{display:none}
+    body.clock-shown #dock #clock{display:block}
+  }
+
