@@ -300,16 +300,20 @@
     nasa: null,
     nasaDate: null,
     nasaBusy: false,
+    loading: false,          // a fetch is in flight: the line says so, not "no record"
 
     fetchNasa: function (date) {
       var self = this;
       if (!window.fetch || this.nasaBusy) return;
       this.nasaBusy = true;
+      this.loading = true;
+      var abort = window.AbortController ? new AbortController() : null;
+      var killer = setTimeout(function () { if (abort) abort.abort(); }, 20000);
       var url = 'https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot'
         + '&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&CRS=EPSG:4326'
         + '&WIDTH=1024&HEIGHT=512&BBOX=-90,-180,90,180&FORMAT=image/jpeg&TIME='
         + date + 'T00:00:00Z';
-      fetch(url, { mode: 'cors', cache: 'no-store' })
+      fetch(url, { mode: 'cors', cache: 'no-store', signal: abort ? abort.signal : undefined })
         .then(function (r) {
           if (!r.ok) throw new Error('http ' + r.status);
           if (r.headers.get('Data-Present') !== 'true') throw new Error('no data for ' + date);
@@ -320,6 +324,7 @@
           return createImageBitmap(b);
         })
         .then(function (bmp) {
+          clearTimeout(killer);
           var cv = document.createElement('canvas');
           cv.width = 1024; cv.height = 512;
           var g = cv.getContext('2d');
@@ -336,12 +341,16 @@
           self.nasa = tex;
           self.nasaDate = date;
           self.nasaBusy = false;
+          self.loading = false;
           if (old) old.dispose();
           self.apply(TIME.simMs);
         })
         .catch(function (e) {
+          clearTimeout(killer);
           self.nasaBusy = false;
+          self.loading = false;
           self.nasaErr = String((e && e.message) || e);
+          self.apply(TIME.simMs);
         });
     },
 
@@ -366,6 +375,9 @@
 
     initLive: function () {
       var self = this;
+      /* nothing baked in this copy: the weather line says "checking NASA"
+         from the first paint, instead of "NO RECORD" before we have asked */
+      this.loading = !this.dates.length;
       var tick = function () {
         fetch('assets/weather-live/live.json', { cache: 'no-store' })
           .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
@@ -377,6 +389,7 @@
               var old = self.live;
               self.live = { utc: m.utc, t: tex.map, a: tex.alpha, meta: m };
               self.liveMeta = m;
+              self.loading = false;          // the live layer answers first
               if (old) { if (old.t) old.t.dispose(); if (old.a) old.a.dispose(); }
               self.apply(TIME.simMs);
             });
@@ -438,6 +451,20 @@
     },
 
     apply: function (simMs) {
+      /* a fetch in flight is not "no record": while the page is waiting on NASA
+         the line says so, with animated dots, so a slow frame reads as loading
+         instead of as a page with no weather */
+      if (this.loading && !this.tex && !this.live) {
+        this.state = 'LOADING';
+        var wxEl = document.getElementById('wxline');
+        if (wxEl) {
+          var dots = '..........'.slice(0, 1 + (Math.floor(Date.now() / 350) % 3));
+          var txt = 'weather \u00b7 fetching the latest NASA composite' + dots;
+          if (wxEl.textContent !== txt) wxEl.textContent = txt;
+          this.msg = txt;
+        }
+        return;
+      }
       // live geostationary layer wins while it is fresh and the clock is near now
       var nearNow = Math.abs(simMs - Date.now()) < 43200000;
       if (this.live && this.live.t && Math.abs((Date.now() - Date.parse(this.live.utc)) / 60000) < 45 && Math.abs(simMs - Date.now()) < 43200000) {
@@ -516,6 +543,7 @@
       var attempt = function (i) {
         if (i >= OFFS.length) {
           self.probing = false;
+          self.loading = false;
           self.apply(TIME.simMs);
           return;
         }

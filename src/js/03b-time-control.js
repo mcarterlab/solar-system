@@ -152,6 +152,7 @@
     if (!clock || !toggle || !wxChip || !beltChip) return;
 
     function wxShort(s) {
+      if (/^weather\s*[\u00b7]?\s*(fetching|checking)/i.test(s)) return 'wx loading\u2026';
       var m = /^weather\s+(\S+)/.exec(s);
       if (!m) return 'wx \u2013';
       var out = 'wx ' + m[1];
