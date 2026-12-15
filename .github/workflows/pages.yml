@@ -1,0 +1,63 @@
+name: pages
+
+# The demo: the same artefact this repo builds, published to GitHub Pages.
+# Gates run first, so a page that disagrees with src/ never reaches the URL.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: build src/ -> index.html
+        run: python tools/build.py
+
+      - name: gates (rebuild byte-identical, shell, links, balance, budget, ephem)
+        run: python tools/check.py
+
+      - name: assemble the site (the page plus what it fetches at runtime)
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets _site/assets
+          rm -rf _site/assets/belt/osc_cache*
+
+      - name: report the payload
+        run: du -sh _site && du -sh _site/assets/*
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
