@@ -255,6 +255,7 @@
       return { state: WX.state, shown: WX.shown, newest: WX.newest, newestSource: WX.newestSource,
         dates: WX.dates.length, label: WX.msg, texSet: TEXSET, bootMs: Math.round(BOOT.at || 0),
         tex: WX.tex && WX.tex.image ? WX.tex.image.width + 'x' + WX.tex.image.height : null,
+        nasaDate: WX.nasaDate, nasaDead: WX.nasaDead || 0,
         mapped: cloudMat.map === WX.tex,
         gpuTextures: renderer.info.memory.textures, lastErr: WX.lastErr || null,
         live: WX.live ? WX.live.utc : null, liveCov: WX.live && WX.live.meta ? WX.live.meta.coverage : null,

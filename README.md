@@ -230,9 +230,26 @@ frame is current.
 Without either layer the page still makes itself useful: it asks NASA for the
 newest day it has a true-colour composite for, fetches that one image (about
 150 KB, CORS-open) and uses it as the cloud deck, labelled `weather LATEST ·
-<date> · NASA daily composite`. Nothing is shipped, so the demo and a fresh
-clone show real weather on the first load; time-travel still falls back to the
-static cloud texture when there is no matching frame.
+<date> · NASA daily composite · <sensor>`. Nothing is shipped, so the demo and
+a fresh clone show real weather on the first load; time-travel still falls back
+to the static cloud texture when there is no matching frame.
+
+The same request runs when the archive itself has gone stale (newest frame more
+than two days old), so a collection that stopped updating keeps showing current
+weather instead of freezing on its last day. Sensors are tried in order —
+NOAA-20, then NOAA-21, then SNPP, then Terra MODIS — because a single feed can
+stop publishing (VIIRS on Suomi-NPP did), and one dead layer must not be the
+reason the page shows no weather.
+
+The fetched frame is treated exactly like a baked one: its alpha comes from the
+MODIS Aqua cloud-fraction layer for the same day (falling back to luminance if
+that layer has no data), and both edges of the map are cross-faded across the
+antimeridian, so no vertical seam appears down the globe. A day whose mosaic is
+still being assembled comes back with whole columns of black, so the page counts
+dead columns and steps back a day rather than painting the wall — the label names
+the day it actually used. Requests are bounded: a probe answers at most once
+every six hours, and an offline copy gives up after three network errors rather
+than walking the whole catalogue.
 
 ## Files
 
