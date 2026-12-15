@@ -80,7 +80,7 @@
          the thrust is idle left the mode silent, and a silent mode is how a
          phone loses its rotate gesture */
       flyEl.style.display = 'block';
-      flyEl.textContent = 'FLIGHT \u00b7 drag to thrust \u00b7 tap to exit';
+      flyEl.textContent = 'FLIGHT \u00b7 WASD or drag \u00b7 tap to exit';
       return;
     }
 

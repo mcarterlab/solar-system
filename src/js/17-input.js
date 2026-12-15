@@ -59,7 +59,7 @@
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     pinchDist = 0;
     downPos = { x: e.clientX, y: e.clientY, t: Date.now() };
-    if (flyMode && pointers.size === 1) flyStickBegin(e);
+    if (flyMode && pointers.size === 1 && e.pointerType === 'touch') flyStickBegin(e);
   }
   function onMove(e) {
     var p = pointers.get(e.pointerId);
@@ -68,7 +68,10 @@
     p.x = e.clientX; p.y = e.clientY;
 
     if (pointers.size === 1) {
-      if (flyMode) {
+      /* the drag-to-thrust stick is a finger gesture. A mouse keeps orbiting in
+         flight, which is how flight was defined on the desktop: WASD translates
+         the orbit centre, the mouse still turns it */
+      if (flyMode && e.pointerType === 'touch') {
         if (e.pointerId === flyStick.id) flyStickMove(e);
         return;
       }
