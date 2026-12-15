@@ -17,3 +17,9 @@ release/
 
 # belt bake caches (reproducible from tools/bake_belt_osc.py)
 assets/belt/osc_cache*/
+
+# local runtime layers, never committed: the daily archive lives on the operator's D:
+# (junctioned in as assets/weather) and the live frames are rewritten every ten
+# minutes. A public clone runs without either and says NO RECORD.
+assets/weather/
+assets/weather-live/
